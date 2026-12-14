@@ -23,28 +23,18 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import http from "node:http";
 import puppeteer from "puppeteer-core";
+import { buildRoutes, sitemapXml } from "./routes.mjs";
 
 const ROOT = import.meta.dirname;
 const DIST = path.join(ROOT, "dist", "public");
 const PORT = Number(process.env.PRERENDER_PORT || 4178);
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 
-// Routes to snapshot. Keep in sync with the brief; these are the SEO-priority
-// pages (home, learn index, the six learn articles) plus the two app pages.
-// Note: "/results" is intentionally excluded — it renders nothing on a cold
-// load (it depends on quiz answers held in client state), so a snapshot would
-// be an empty shell with no SEO value.
-const ROUTES = [
-  "/",
-  "/quiz",
-  "/learn",
-  "/learn/best-dog-breeds-for-families",
-  "/learn/dog-breed-quiz",
-  "/learn/golden-retriever-vs-labrador",
-  "/learn/goldendoodle-vs-labradoodle",
-  "/learn/hypoallergenic-dog-breeds",
-  "/learn/low-shedding-dog-breeds",
-];
+// Routes to snapshot come from routes.mjs, which reads the breed, comparison
+// and article data files so new pages are picked up automatically. "/results"
+// and "/find-a-breeder" are intentionally excluded (both noindex).
+const { routes: ROUTE_ENTRIES, brokenCompares } = buildRoutes();
+const ROUTES = ROUTE_ENTRIES.map((r) => r.route);
 
 // Resolve a Chromium/Chrome executable. Prefer an explicit override, then the
 // common system locations on this VPS.
@@ -158,7 +148,24 @@ async function main() {
     console.log(`  wrote ${path.relative(ROOT, outFile)}`);
   }
 
+  // 5. Sitemap from the routes that actually rendered — written to the build
+  //    output (what gets deployed) and to public/ (committed copy).
+  const rendered = new Set(snapshots.map((s) => s.route));
+  const xml = sitemapXml(ROUTE_ENTRIES.filter((r) => rendered.has(r.route)));
+  await writeFile(path.join(DIST, "sitemap.xml"), xml, "utf8");
+  await writeFile(path.join(ROOT, "public", "sitemap.xml"), xml, "utf8");
+  console.log(`  wrote sitemap.xml (${rendered.size} URLs)`);
+
+  if (brokenCompares.length) {
+    console.warn(`  WARNING: comparison links to unknown breeds, not prerendered: ${brokenCompares.join(", ")}`);
+  }
   console.log(`\nprerendered ${snapshots.length}/${ROUTES.length} routes.`);
+  // A skipped route would ship as an empty shell — fail loudly so the deploy stops.
+  if (snapshots.length !== ROUTES.length) {
+    const missing = ROUTES.filter((r) => !rendered.has(r));
+    console.error(`FAILED: ${missing.length} route(s) did not render: ${missing.join(", ")}`);
+    process.exit(1);
+  }
 }
 
 main().catch((err) => {

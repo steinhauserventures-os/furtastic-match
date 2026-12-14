@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
+import { useCanonical } from '../hooks/useCanonical';
 import { PenLine } from '../components/CustomIcons';
 import Nav from '../components/Nav';
 import Footer from '../components/Footer';
@@ -7,6 +8,7 @@ import Icon from '../components/Icon';
 
 export default function AuthorProfile() {
   const { slug } = useParams();
+  useCanonical(`https://furtasticmatch.com/about/author/${slug}`);
 
   useEffect(() => {
     document.title = "Editorial Team | FurtasticMatch";

@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
 import Nav from '../components/Nav';
 import Footer from '../components/Footer';
+import { useCanonical } from '../hooks/useCanonical';
 
 export default function Terms() {
+  useCanonical('https://furtasticmatch.com/terms');
   useEffect(() => {
     document.title = "Terms of Service | FurtasticMatch";
   }, []);

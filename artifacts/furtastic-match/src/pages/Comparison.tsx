@@ -6,9 +6,11 @@ import Footer from '../components/Footer';
 import AdZone from '../components/AdZone';
 import Icon, { BRAND_ACCENT } from '../components/Icon';
 import { getBreedBySlug } from '../lib/matchingEngine';
+import { useCanonical } from '../hooks/useCanonical';
 
 export default function Comparison() {
   const { slug } = useParams();
+  useCanonical(`https://furtasticmatch.com/compare/${slug}`);
   const parts = slug?.split('-vs-');
   const breedA = getBreedBySlug(parts?.[0] || '');
   const breedB = getBreedBySlug(parts?.[1] || '');

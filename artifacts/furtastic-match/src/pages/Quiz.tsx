@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useCanonical } from '../hooks/useCanonical';
 import {
   PawPrint, ArrowLeft, ArrowRight, HelpCircle, Search, Dog, Scale, Users, Heart, User,
   Zap, Sofa, Mountain, Home as HomeIcon, Building2, Trees, Wheat, Scissors, Frown,
@@ -22,6 +23,7 @@ function activityLabel(value: number): string {
 }
 
 export default function Quiz() {
+  useCanonical('https://furtasticmatch.com/quiz');
   const navigate = useNavigate();
   const [currentQ, setCurrentQ] = useState(1);
   const [showLoading, setShowLoading] = useState(false);
