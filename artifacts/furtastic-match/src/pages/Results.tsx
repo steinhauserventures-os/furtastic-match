@@ -20,6 +20,7 @@ export default function Results() {
   const [matches, setMatches] = useState<Breed[]>([]);
   const [wildcard, setWildcard] = useState<Breed | null>(null);
   // Real fit scores from the result link (null on links made before 2026-12-14).
+  const [askedIds, setAskedIds] = useState<string[]>([]);
   const [fits, setFits] = useState<{ matches: (number | null)[]; wildcard: number | null } | null>(null);
   // T1: matches reveal immediately after the loader — no manual reveal wall.
   // Kept as state (true) so the existing `revealed ? fadeInUp : 'none'` card
@@ -65,8 +66,9 @@ export default function Results() {
     }
 
     if (hash) {
-      const { matchIds, wildcardId, fits: decodedFits } = decodeResults(hash);
+      const { matchIds, wildcardId, fits: decodedFits, askedIds: decodedAsked } = decodeResults(hash);
       setFits(decodedFits);
+      setAskedIds(decodedAsked);
       const m = matchIds.map(id => getBreedById(id)).filter(Boolean) as Breed[];
       setMatches(m);
       if (wildcardId) {
@@ -128,6 +130,7 @@ export default function Results() {
                   breed={breed}
                   rank={i}
                   fitPercent={fits?.matches[i] ?? null}
+                  askedAbout={askedIds.includes(breed.id)}
                   revealed={revealed}
                   animationDelayMs={i * 400 + 100}
                   answers={answers}

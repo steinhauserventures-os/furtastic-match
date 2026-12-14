@@ -46,12 +46,14 @@ export interface Breed {
   };
 }
 
-// `score` ranks breeds (it includes the +60 boost for a breed the visitor named
-// in question 1). `fit` is the plain 0-100 match score from scoreBreed, with no
-// boost, and is what the results page shows.
+// `fit` is the plain 0-100 match score from scoreBreed; matches are sorted by
+// it. `asked` marks a breed the visitor named in question 1: it is kept in the
+// top 3 (taking the #3 spot if its score would rank lower) and gets a badge.
+// `score` equals `fit` and is kept for older callers.
+type Scored = Breed & { score: number; fit: number; asked: boolean };
 export interface MatchResult {
-  matches: (Breed & { score: number; fit: number })[];
-  wildcard: (Breed & { score: number; fit: number }) | null;
+  matches: Scored[];
+  wildcard: Scored | null;
 }
 
 function levenshtein(a: string, b: string): number {
@@ -84,6 +86,29 @@ function fuzzyMatchBreed(input: string, breed: Breed): boolean {
       return levenshtein(iw, bw) <= maxDist;
     })
   );
+}
+
+// How strongly a typed name points at a breed: 3 exact, 2 one contains the
+// other, 1 a close spelling of one word, 0 no match.
+function matchStrength(input: string, breed: Breed): number {
+  const inp = input.toLowerCase().trim();
+  const name = breed.name.toLowerCase();
+  if (inp === name || inp.replace(/\s+/g, '-') === breed.slug) return 3;
+  if (name.includes(inp) || inp.includes(name)) return 2;
+  return fuzzyMatchBreed(input, breed) ? 1 : 0;
+}
+
+// The single breed a typed name means, or null. Picking one (not every fuzzy
+// hit) matters for the "You asked about this one" badge: "Golden Retriever"
+// must not also mark Labrador Retriever. Ties go to the first breed in the list.
+function bestBreedFor(input: string, breeds: Breed[]): Breed | null {
+  let best: Breed | null = null;
+  let bestScore = 0;
+  for (const b of breeds) {
+    const sc = matchStrength(input, b);
+    if (sc > bestScore) { best = b; bestScore = sc; }
+  }
+  return best;
 }
 
 // Scoring scale: all breed fields are 1-5.
@@ -247,27 +272,46 @@ export function explainMatch(breed: Breed, answers: QuizAnswers): MatchExplanati
 export function runMatchingEngine(answers: QuizAnswers): MatchResult {
   const breeds = breedsData as Breed[];
   const namedInputs = [answers.q1_breed1, answers.q1_breed2].filter(s => s && s.trim().length > 1);
-  const scored = breeds.map((b) => {
+  const askedIds = new Set(namedInputs.map((inp) => bestBreedFor(inp, breeds)?.id).filter(Boolean));
+  const scored: Scored[] = breeds.map((b) => {
     const fit = Math.max(0, Math.min(100, scoreBreed(b, answers)));
-    let s = fit;
-    if (namedInputs.some((inp) => fuzzyMatchBreed(inp, b))) {
-      s += 60;
-    }
-    return { ...b, score: s, fit };
+    const asked = askedIds.has(b.id);
+    return { ...b, score: fit, fit, asked };
   });
-  scored.sort((a, b) => b.score - a.score);
-  const top3 = scored.slice(0, 3);
+  // Stable sort by real fit, highest first (approved by Chuck 2026-12-14; the
+  // old +60 boost forced a named breed to #1 even above higher scores).
+  scored.sort((a, b) => b.fit - a.fit);
+  // Asked-about breeds always stay in the top 3. One that would fall out takes
+  // the lowest spot; the rest of the top 3 still sorts by score above it.
+  // (Question 1 takes at most two breeds, so both always fit.)
+  const askedAll = scored.filter((b) => b.asked).slice(0, 2);
+  const askedOut = askedAll.filter((b) => scored.indexOf(b) >= 3);
+  const head = scored.slice(0, 3);
+  for (let i = head.length - 1, drop = askedOut.length; i >= 0 && drop > 0; i--) {
+    if (!head[i].asked) { head.splice(i, 1); drop--; }
+  }
+  const top3 = [...head, ...askedOut];
   const top3Ids = new Set(top3.map((b) => b.id));
   const wildcard = scored.find((b) => !top3Ids.has(b.id) && b.wildcard_eligible) || null;
   return { matches: top3, wildcard };
 }
 
-// Result link format: base64 JSON [id1, id2, id3, wildcardId, [fit1, fit2, fit3, wildcardFit]].
-// The 5th element (fit scores) was added 2026-12-14; older links have only 4
-// elements and decode with `fits: null`, so the page hides the percentage
-// rather than showing a made-up number.
-export function encodeResults(matchIds: string[], wildcardId: string | null, fits?: (number | null)[]): string {
-  return btoa(JSON.stringify(fits ? [...matchIds, wildcardId, fits] : [...matchIds, wildcardId]));
+// Result link format: base64 JSON
+//   [id1, id2, id3, wildcardId, [fit1, fit2, fit3, wildcardFit], [askedId, ...]]
+// The 5th element (fit scores) was added 2026-12-14 (batch 1); older links have
+// only 4 elements and decode with `fits: null`, so the page hides the percentage
+// rather than showing a made-up number. The 6th element (ids of the breeds the
+// visitor asked about) was added in batch 2; links without it show no badge.
+export function encodeResults(
+  matchIds: string[],
+  wildcardId: string | null,
+  fits?: (number | null)[],
+  askedIds?: string[],
+): string {
+  const arr: unknown[] = [...matchIds, wildcardId];
+  if (fits) arr.push(fits);
+  if (fits && askedIds && askedIds.length) arr.push(askedIds);
+  return btoa(JSON.stringify(arr));
 }
 
 const cleanFit = (v: unknown): number | null =>
@@ -277,17 +321,20 @@ export function decodeResults(hash: string): {
   matchIds: string[];
   wildcardId: string | null;
   fits: { matches: (number | null)[]; wildcard: number | null } | null;
+  askedIds: string[];
 } {
   try {
     const arr = JSON.parse(atob(hash)) as unknown[];
     const raw = Array.isArray(arr[4]) ? (arr[4] as unknown[]) : null;
+    const asked = Array.isArray(arr[5]) ? (arr[5] as unknown[]).filter((x): x is string => typeof x === 'string') : [];
     return {
       matchIds: arr.slice(0, 3) as string[],
       wildcardId: (arr[3] as string | null) ?? null,
       fits: raw ? { matches: raw.slice(0, 3).map(cleanFit), wildcard: cleanFit(raw[3]) } : null,
+      askedIds: asked,
     };
   } catch {
-    return { matchIds: [], wildcardId: null, fits: null };
+    return { matchIds: [], wildcardId: null, fits: null, askedIds: [] };
   }
 }
 

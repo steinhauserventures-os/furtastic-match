@@ -52,7 +52,7 @@ export default function Home() {
                 transform: 'rotate(-3deg)',
                 boxShadow: '0 26px 34px -16px var(--parchment-shadow), 0 10px 14px -8px var(--parchment-shadow)',
               }}>
-                <BreedImage slug="golden-retriever" emoji="🐶" circular={false} fill />
+                <BreedImage slug="golden-retriever" emoji="🐶" circular={false} fill priority sizes="(max-width: 440px) calc(100vw - 48px), 380px" />
               </div>
               <div style={{
                 position: 'absolute',
@@ -66,7 +66,7 @@ export default function Home() {
                 border: '4px solid var(--parchment)',
                 boxShadow: '0 18px 24px -12px var(--parchment-shadow)',
               }}>
-                <BreedImage slug="pembroke-welsh-corgi" emoji="🐕" circular={false} fill />
+                <BreedImage slug="pembroke-welsh-corgi" emoji="🐕" circular={false} fill priority sizes="200px" />
               </div>
             </div>
           </div>

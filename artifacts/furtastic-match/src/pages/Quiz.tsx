@@ -11,7 +11,8 @@ import CustomSlider from '../components/CustomSlider';
 import PawPrintMark from '../components/PawPrintMark';
 import { trackEvent } from '../lib/analytics';
 import { runMatchingEngine, encodeResults, QuizAnswers } from '../lib/matchingEngine';
-import quizTransitionPuppy from '../assets/illustrations/quiz-transition-puppy.png';
+import quizPuppy440 from '../assets/illustrations/quiz-transition-puppy-440.webp';
+import quizPuppy660 from '../assets/illustrations/quiz-transition-puppy-660.webp';
 
 /** Map the 0-100 activity slider to a human-readable lifestyle label. */
 function activityLabel(value: number): string {
@@ -73,7 +74,8 @@ export default function Quiz() {
       const hash = encodeResults(
         result.matches.map(m => m.id),
         result.wildcard?.id ?? null,
-        [...result.matches.map(m => m.fit), result.wildcard?.fit ?? null]
+        [...result.matches.map(m => m.fit), result.wildcard?.fit ?? null],
+        result.matches.filter(m => m.asked).map(m => m.id)
       );
 
       // quiz_complete fires ONCE per finish (2026-12-14), to GA and PostHog, with the
@@ -122,7 +124,7 @@ export default function Quiz() {
             animation: 'breathe 2.4s ease-in-out infinite',
           }}
         >
-          <img src={quizTransitionPuppy} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+          <img src={quizPuppy440} srcSet={`${quizPuppy440} 440w, ${quizPuppy660} 660w`} sizes="220px" width={440} height={440} decoding="async" alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
         </div>
         <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '32px', color: 'var(--text-primary)', marginBottom: '8px', textAlign: 'center' }}>Sniffing out your matches...</h2>
         <p style={{ color: 'var(--text-secondary)', marginBottom: '32px' }}>Scoring 40 breeds against your answers</p>

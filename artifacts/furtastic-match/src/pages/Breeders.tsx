@@ -4,7 +4,8 @@ import Nav from '../components/Nav';
 import Footer from '../components/Footer';
 import Icon from '../components/Icon';
 import { useCanonical } from '../hooks/useCanonical';
-import breedersHeroPuppies from '../assets/illustrations/breeders-hero-puppies.png';
+import breedersHero900 from '../assets/illustrations/breeders-hero-puppies-900.webp';
+import breedersHero1800 from '../assets/illustrations/breeders-hero-puppies-1800.webp';
 
 export default function Breeders() {
   useCanonical('https://furtasticmatch.com/breeders');
@@ -80,9 +81,14 @@ export default function Breeders() {
         <div style={{ maxWidth: '900px', margin: '0 auto' }}>
           <div style={{ borderRadius: '20px', overflow: 'hidden', boxShadow: '0 26px 34px -16px var(--parchment-shadow), 0 10px 14px -8px var(--parchment-shadow)' }}>
             <img
-              src={breedersHeroPuppies}
+              src={breedersHero900}
+              srcSet={`${breedersHero900} 900w, ${breedersHero1800} 1800w`}
+              sizes="(max-width: 948px) calc(100vw - 48px), 900px"
+              width={1800}
+              height={1012}
+              fetchPriority="high"
               alt="Hands cradling a litter of sleeping puppies"
-              style={{ width: '100%', display: 'block', objectFit: 'cover' }}
+              style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }}
             />
           </div>
         </div>

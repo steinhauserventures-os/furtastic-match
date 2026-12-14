@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Medal, Sparkles } from './CustomIcons';
+import { Medal, Search, Sparkles } from './CustomIcons';
 import Icon from './Icon';
 import BreedImage from './BreedImage';
 import BreederIntentCTA from './BreederIntentCTA';
@@ -8,7 +8,8 @@ import { capturePostHogEvent } from '../lib/analytics';
 import { referralUrl } from '../utils/affiliate';
 import { BREEDER_LINKS } from '../data/breederLinks';
 import { Breed, QuizAnswers, explainMatch } from '../lib/matchingEngine';
-import wildcardTerrier from '../assets/illustrations/results-wildcard-terrier.png';
+import wildcardTerrier96 from '../assets/illustrations/results-wildcard-terrier-96.webp';
+import wildcardTerrier144 from '../assets/illustrations/results-wildcard-terrier-144.webp';
 
 interface MatchCardProps {
   breed: Breed;
@@ -19,9 +20,21 @@ interface MatchCardProps {
   isWildcard?: boolean;
   rank?: number;
   answers?: QuizAnswers | null;
+  /** The visitor named this breed in question 1: show the "You asked about this one" badge. */
+  askedAbout?: boolean;
 }
 
 const MEDAL_COLORS = ['#E0A800', '#94A3B8', '#B07800'];
+
+// Same badge style as the wildcard's "Unexpected match" badge (approved 2026-12-14).
+const BADGE_STYLE = { background: '#FFF8E0', color: '#B07800', borderRadius: '4px', padding: '2px 8px', fontSize: '11px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' } as const;
+function AskedBadge() {
+  return (
+    <div style={{ marginTop: '6px' }} data-testid="badge-asked-about">
+      <span style={BADGE_STYLE}><Icon icon={Search} size={11} /> You asked about this one</span>
+    </div>
+  );
+}
 
 export default function MatchCard({
   breed,
@@ -31,6 +44,7 @@ export default function MatchCard({
   isWildcard = false,
   rank = 0,
   answers = null,
+  askedAbout = false,
 }: MatchCardProps) {
   const animation = revealed ? `fadeInUp 0.5s ease both ${animationDelayMs}ms` : 'none';
   const explanation = answers ? explainMatch(breed, answers) : null;
@@ -72,7 +86,7 @@ export default function MatchCard({
               boxShadow: '0 28px 34px -16px var(--parchment-shadow), 0 10px 14px -8px var(--parchment-shadow)',
             }}
           >
-            <BreedImage slug={breed.slug} emoji={breed.emoji} circular={false} fill />
+            <BreedImage slug={breed.slug} emoji={breed.emoji} circular={false} fill priority sizes="(max-width: 468px) calc(100vw - 96px), 420px" />
           </div>
           <div style={{ position: 'absolute', bottom: '10px', right: '20px', opacity: 0.3, display: 'flex' }}>
             <PawPrintMark size={30} color="var(--cta-text)" />
@@ -97,17 +111,22 @@ export default function MatchCard({
               overflow: 'hidden',
               boxShadow: '0 18px 24px -14px var(--parchment-shadow), 0 7px 10px -8px var(--parchment-shadow)',
             }}>
-              <BreedImage slug={breed.slug} emoji={breed.emoji} circular={false} fill />
+              <BreedImage slug={breed.slug} emoji={breed.emoji} circular={false} fill sizes="190px" />
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
               {isWildcard ? (
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <span style={{ background: '#FFF8E0', color: '#B07800', borderRadius: '4px', padding: '2px 8px', fontSize: '11px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                  <span style={BADGE_STYLE}>
                     <Icon icon={Sparkles} size={11} /> Unexpected match
                   </span>
                   <img
-                    src={wildcardTerrier}
+                    src={wildcardTerrier96}
+                    srcSet={`${wildcardTerrier96} 2x, ${wildcardTerrier144} 3x`}
                     alt=""
+                    width={48}
+                    height={48}
+                    loading="lazy"
+                    decoding="async"
                     style={{
                       width: '48px',
                       height: '48px',
@@ -125,6 +144,7 @@ export default function MatchCard({
                   Match #{rank + 1}
                 </div>
               )}
+              {askedAbout && !isWildcard && <AskedBadge />}
               <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '22px', lineHeight: 1.1, margin: '6px 0 10px', color: 'var(--text-primary)' }}>
                 {breed.name}
               </h2>
@@ -148,6 +168,7 @@ export default function MatchCard({
               <Icon icon={Medal} size={13} color={MEDAL_COLORS[0]} />
               Your #1 match
             </div>
+            {askedAbout && <AskedBadge />}
             <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '26px', lineHeight: 1.1, marginBottom: '8px', color: 'var(--text-primary)' }}>
               {breed.name}
             </h2>

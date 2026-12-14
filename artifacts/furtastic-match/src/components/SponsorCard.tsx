@@ -55,7 +55,13 @@ export default function SponsorCard({ topBreedSlug }: SponsorCardProps) {
 
       <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', marginBottom: '14px' }}>
         <img
-          src={`/breeds/${sponsor.breedSlug}.png`}
+          src={`/breeds/w/${sponsor.breedSlug}-256.webp`}
+          srcSet={`/breeds/w/${sponsor.breedSlug}-96.webp 96w, /breeds/w/${sponsor.breedSlug}-256.webp 256w`}
+          sizes="72px"
+          width={72}
+          height={72}
+          loading="lazy"
+          decoding="async"
           alt={sponsor.breedName}
           onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
           style={{ width: 72, height: 72, borderRadius: 10, objectFit: 'cover', border: '1.5px solid var(--sponsor-border)', flexShrink: 0 }}
