@@ -36,6 +36,9 @@ const ORIGIN = `http://127.0.0.1:${PORT}`;
 const { routes: ROUTE_ENTRIES, brokenCompares } = buildRoutes();
 const ROUTES = ROUTE_ENTRIES.map((r) => r.route);
 
+const THIRD_PARTY_BLOCK =
+  /googlesyndication\.com|googletagmanager\.com|google-analytics\.com|doubleclick\.net|adservice\.google|posthog\.com|impactcdn\.com|impact\.com/;
+
 // Resolve a Chromium/Chrome executable. Prefer an explicit override, then the
 // common system locations on this VPS.
 function resolveChrome() {
@@ -98,6 +101,17 @@ async function main() {
     for (const route of ROUTES) {
       const page = await browser.newPage();
       await page.setViewport({ width: 1280, height: 900 });
+      // Block third-party ad/analytics scripts while snapshotting. AdSense auto
+      // ads inject <ins class="adsbygoogle"> nodes into #root; baked into the
+      // snapshot they cause React hydration error #418 on every page and
+      // duplicate ad slots. Blocking also stops each build from sending fake
+      // pageviews to GA/PostHog/Impact. The <script> tags stay in the HTML, so
+      // real visitors still load them.
+      await page.setRequestInterception(true);
+      page.on("request", (req) => {
+        if (THIRD_PARTY_BLOCK.test(req.url())) req.abort();
+        else req.continue();
+      });
       try {
         await page.goto(`${ORIGIN}${route}`, { waitUntil: "domcontentloaded", timeout: 30000 });
         // Wait for React to mount real content into #root. Content pages render
