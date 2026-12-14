@@ -23,3 +23,13 @@ export function affiliateUrl(baseUrl: string, program: AffiliateProgram): string
     return `${baseUrl}${separator}utm_source=furtasticmatch&utm_medium=affiliate&utm_campaign=${AFFILIATE_PROGRAMS[program]}`;
   }
 }
+
+// Outbound links that earn nothing (GoodDog, AKC breed pages). Tagged as a
+// referral, never "affiliate", so analytics and disclosures stay truthful.
+export function referralUrl(baseUrl: string, campaign: string): string {
+  const url = new URL(baseUrl);
+  url.searchParams.set('utm_source', 'furtasticmatch');
+  url.searchParams.set('utm_medium', 'referral');
+  url.searchParams.set('utm_campaign', campaign);
+  return url.toString();
+}

@@ -1,16 +1,13 @@
-import { ShoppingBag, Palette } from './CustomIcons';
+import { ShoppingBag } from './CustomIcons';
 import Icon from './Icon';
-import { affiliateUrl } from '../utils/affiliate';
-import { trackEvent, capturePostHogEvent } from '../lib/analytics';
+import { trackEvent } from '../lib/analytics';
 
 interface GearResourcesProps {
   breedName: string;
 }
 
-// Nexbie (Awin) custom pet portrait affiliate. rel="nofollow sponsored" per FTC/SEO.
-const NEXBIE_BASE_URL =
-  'https://www.awin1.com/cread.php?awinmid=125856&awinaffid=2897167&ued=https%3A%2F%2Fnexbie.com%2Fproducts%2Fcustom-pet-painting';
-const NEXBIE_AFFILIATE_URL = affiliateUrl(NEXBIE_BASE_URL, 'nexbie');
+// Nexbie removed 2026-12-14: its portrait product is gone (404) and the shop
+// no longer sells pet portraits at all.
 const AMAZON_TAG = 'furtasticmatc-20';
 const AMAZON_AFFILIATE_URL = `https://www.amazon.com/s?k=new+puppy+essentials&tag=${AMAZON_TAG}`;
 
@@ -38,10 +35,8 @@ export default function GearResources({ breedName }: GearResourcesProps) {
           rel="nofollow sponsored noopener noreferrer"
           className="affiliate-row"
           style={{ textDecoration: 'none' }}
-          onClick={() => {
-            trackEvent('affiliate_click', { breed: breedName, cta: 'amazon_essentials' });
-            capturePostHogEvent('affiliate_click', { program: 'amazon_associates', destination: AMAZON_AFFILIATE_URL, page: pagePath(), breed: breedName });
-          }}
+          // One event per click, to GA and PostHog (it used to log twice in PostHog).
+          onClick={() => trackEvent('affiliate_click', { program: 'amazon_associates', cta: 'amazon_essentials', destination: AMAZON_AFFILIATE_URL, page: pagePath(), breed: breedName })}
         >
           <div className="affiliate-row-icon">
             <Icon icon={ShoppingBag} size={20} color="#fff" />
@@ -55,29 +50,6 @@ export default function GearResources({ breedName }: GearResourcesProps) {
             </div>
           </div>
           <span className="affiliate-row-cta">Shop Amazon →</span>
-        </a>
-
-        {/* Nexbie custom pet portrait */}
-        <a
-          href={NEXBIE_AFFILIATE_URL}
-          target="_blank"
-          rel="nofollow sponsored noopener noreferrer"
-          className="affiliate-row"
-          style={{ textDecoration: 'none' }}
-          onClick={() => capturePostHogEvent('affiliate_click', { program: 'nexbie_awin', destination: NEXBIE_AFFILIATE_URL, page: pagePath(), variant: 'results' })}
-        >
-          <div className="affiliate-row-icon">
-            <Icon icon={Palette} size={20} color="#fff" />
-          </div>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: '15px', fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.3 }}>
-              Custom pet portraits
-            </div>
-            <div style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: 2 }}>
-              Turn your future pup's first photo into gallery-worthy art
-            </div>
-          </div>
-          <span className="affiliate-row-cta">See portrait examples →</span>
         </a>
       </div>
     </div>

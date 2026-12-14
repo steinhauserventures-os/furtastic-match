@@ -46,9 +46,12 @@ export interface Breed {
   };
 }
 
+// `score` ranks breeds (it includes the +60 boost for a breed the visitor named
+// in question 1). `fit` is the plain 0-100 match score from scoreBreed, with no
+// boost, and is what the results page shows.
 export interface MatchResult {
-  matches: (Breed & { score: number })[];
-  wildcard: (Breed & { score: number }) | null;
+  matches: (Breed & { score: number; fit: number })[];
+  wildcard: (Breed & { score: number; fit: number }) | null;
 }
 
 function levenshtein(a: string, b: string): number {
@@ -245,11 +248,12 @@ export function runMatchingEngine(answers: QuizAnswers): MatchResult {
   const breeds = breedsData as Breed[];
   const namedInputs = [answers.q1_breed1, answers.q1_breed2].filter(s => s && s.trim().length > 1);
   const scored = breeds.map((b) => {
-    let s = scoreBreed(b, answers);
+    const fit = Math.max(0, Math.min(100, scoreBreed(b, answers)));
+    let s = fit;
     if (namedInputs.some((inp) => fuzzyMatchBreed(inp, b))) {
       s += 60;
     }
-    return { ...b, score: s };
+    return { ...b, score: s, fit };
   });
   scored.sort((a, b) => b.score - a.score);
   const top3 = scored.slice(0, 3);
@@ -258,16 +262,32 @@ export function runMatchingEngine(answers: QuizAnswers): MatchResult {
   return { matches: top3, wildcard };
 }
 
-export function encodeResults(matchIds: string[], wildcardId: string | null): string {
-  return btoa(JSON.stringify([...matchIds, wildcardId]));
+// Result link format: base64 JSON [id1, id2, id3, wildcardId, [fit1, fit2, fit3, wildcardFit]].
+// The 5th element (fit scores) was added 2026-12-14; older links have only 4
+// elements and decode with `fits: null`, so the page hides the percentage
+// rather than showing a made-up number.
+export function encodeResults(matchIds: string[], wildcardId: string | null, fits?: (number | null)[]): string {
+  return btoa(JSON.stringify(fits ? [...matchIds, wildcardId, fits] : [...matchIds, wildcardId]));
 }
 
-export function decodeResults(hash: string): { matchIds: string[]; wildcardId: string | null } {
+const cleanFit = (v: unknown): number | null =>
+  typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.min(100, Math.round(v))) : null;
+
+export function decodeResults(hash: string): {
+  matchIds: string[];
+  wildcardId: string | null;
+  fits: { matches: (number | null)[]; wildcard: number | null } | null;
+} {
   try {
-    const arr = JSON.parse(atob(hash)) as (string | null)[];
-    return { matchIds: arr.slice(0, 3) as string[], wildcardId: arr[3] };
+    const arr = JSON.parse(atob(hash)) as unknown[];
+    const raw = Array.isArray(arr[4]) ? (arr[4] as unknown[]) : null;
+    return {
+      matchIds: arr.slice(0, 3) as string[],
+      wildcardId: (arr[3] as string | null) ?? null,
+      fits: raw ? { matches: raw.slice(0, 3).map(cleanFit), wildcard: cleanFit(raw[3]) } : null,
+    };
   } catch {
-    return { matchIds: [], wildcardId: null };
+    return { matchIds: [], wildcardId: null, fits: null };
   }
 }
 

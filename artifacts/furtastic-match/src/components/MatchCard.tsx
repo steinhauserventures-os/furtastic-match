@@ -5,13 +5,15 @@ import BreedImage from './BreedImage';
 import BreederIntentCTA from './BreederIntentCTA';
 import PawPrintMark from './PawPrintMark';
 import { capturePostHogEvent } from '../lib/analytics';
-import { affiliateUrl } from '../utils/affiliate';
+import { referralUrl } from '../utils/affiliate';
+import { BREEDER_LINKS } from '../data/breederLinks';
 import { Breed, QuizAnswers, explainMatch } from '../lib/matchingEngine';
 import wildcardTerrier from '../assets/illustrations/results-wildcard-terrier.png';
 
 interface MatchCardProps {
   breed: Breed;
-  fitPercent: number;
+  /** Real 0-100 fit score, or null for old result links that carry none (badge hidden). */
+  fitPercent: number | null;
   revealed: boolean;
   animationDelayMs: number;
   isWildcard?: boolean;
@@ -36,8 +38,12 @@ export default function MatchCard({
   const reasons = explanation?.reasons ?? [];
   const isTopMatch = rank === 0 && !isWildcard;
 
-  const gooddogUrl = affiliateUrl(`https://www.gooddog.com/breeds/${breed.slug}`, 'gooddog');
-  const akcUrl = affiliateUrl(`https://www.akc.org/dog-breeds/${breed.slug}/`, 'akc');
+  // Only link to GoodDog / AKC pages that exist (checked list, see
+  // scripts/check-breeder-links.mjs). These are referral links, not affiliate links.
+  const links = BREEDER_LINKS[breed.slug] ?? { gooddog: null, akc: null };
+  const gooddogUrl = links.gooddog ? referralUrl(`https://www.gooddog.com/breeds/${links.gooddog}`, 'gooddog') : null;
+  const akcUrl = links.akc ? referralUrl(`https://www.akc.org/dog-breeds/${links.akc}/`, 'akc_breed_guide') : null;
+  const page = typeof window !== 'undefined' ? window.location.pathname : '';
 
   return (
     <div
@@ -122,9 +128,11 @@ export default function MatchCard({
               <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '22px', lineHeight: 1.1, margin: '6px 0 10px', color: 'var(--text-primary)' }}>
                 {breed.name}
               </h2>
-              <span style={{ background: isWildcard ? 'var(--accent)' : '#0F6E56', color: isWildcard ? 'var(--text-primary)' : 'white', borderRadius: '20px', padding: '3px 10px', fontSize: '11px', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              {fitPercent !== null && (
+                <span style={{ background: isWildcard ? 'var(--accent)' : '#0F6E56', color: isWildcard ? 'var(--text-primary)' : 'white', borderRadius: '20px', padding: '3px 10px', fontSize: '11px', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                 {fitPercent}% fit
               </span>
+              )}
             </div>
           </div>
         </div>
@@ -143,9 +151,11 @@ export default function MatchCard({
             <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '26px', lineHeight: 1.1, marginBottom: '8px', color: 'var(--text-primary)' }}>
               {breed.name}
             </h2>
-            <span style={{ background: '#0F6E56', color: 'white', borderRadius: '20px', padding: '3px 10px', fontSize: '11px', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            {fitPercent !== null && (
+              <span style={{ background: '#0F6E56', color: 'white', borderRadius: '20px', padding: '3px 10px', fontSize: '11px', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
               {fitPercent}% fit
             </span>
+            )}
           </div>
         )}
 
@@ -173,30 +183,46 @@ export default function MatchCard({
 
         {/* 1. Primary CTA — connect buyers to vetted breeders (FM's core business).
             Trust-first framing per DES-06: no inventory/availability language. */}
-        <a
-          href={gooddogUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-primary"
-          style={{ display: 'flex', justifyContent: 'center', padding: '11px 16px', textDecoration: 'none', fontSize: '14px' }}
-          onClick={() => capturePostHogEvent('affiliate_click', { program: 'gooddog', destination: gooddogUrl, page: typeof window !== 'undefined' ? window.location.pathname : '', breed: breed.name })}
-        >
-          Connect with verified {breed.name} breeders →
-        </a>
+        {gooddogUrl ? (
+          <a
+            href={gooddogUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary"
+            style={{ display: 'flex', justifyContent: 'center', padding: '11px 16px', textDecoration: 'none', fontSize: '14px' }}
+            onClick={() => capturePostHogEvent('breeder_click', { program: 'gooddog', destination: gooddogUrl, page, breed: breed.name })}
+          >
+            See {breed.name} breeders on GoodDog →
+          </a>
+        ) : (
+          // No GoodDog page for this breed: use FM's own find-a-breeder page.
+          <Link
+            to={`/find-a-breeder?breed=${breed.slug}`}
+            className="btn-primary"
+            style={{ display: 'flex', justifyContent: 'center', padding: '11px 16px', textDecoration: 'none', fontSize: '14px' }}
+            onClick={() => capturePostHogEvent('breeder_click', { program: 'find_a_breeder', destination: `/find-a-breeder?breed=${breed.slug}`, page, breed: breed.name })}
+          >
+            Search for {breed.name} breeders →
+          </Link>
+        )}
 
         {/* 2. Research links (Embark DNA + portrait affiliates moved to the
             bottom-of-page "Gear & Resources" section — DES-06 deprioritization). */}
         <div style={{ display: 'flex', gap: '12px', marginTop: '8px' }}>
-          <a
-            href={akcUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ fontSize: '14px', color: 'var(--cta-text)', fontWeight: 500, textDecoration: 'underline' }}
-            onClick={() => capturePostHogEvent('affiliate_click', { program: 'akc_breed_guide', destination: akcUrl, page: typeof window !== 'undefined' ? window.location.pathname : '', breed: breed.name })}
-          >
-            AKC breed guide
-          </a>
-          <span style={{ color: 'var(--text-muted)' }}>·</span>
+          {akcUrl && (
+            <>
+              <a
+                href={akcUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ fontSize: '14px', color: 'var(--cta-text)', fontWeight: 500, textDecoration: 'underline' }}
+                onClick={() => capturePostHogEvent('breeder_click', { program: 'akc_breed_guide', destination: akcUrl, page, breed: breed.name })}
+              >
+                AKC breed guide
+              </a>
+              <span style={{ color: 'var(--text-muted)' }}>·</span>
+            </>
+          )}
           <Link
             to={`/breeds/${breed.slug}`}
             style={{ fontSize: '14px', color: 'var(--cta-text)', fontWeight: 500, textDecoration: 'underline' }}
@@ -210,9 +236,6 @@ export default function MatchCard({
         {rank === 0 && !isWildcard && <BreederIntentCTA breedName={breed.name} />}
       </div>
 
-      <p style={{ fontSize: '12px', color: 'var(--text-muted)', textAlign: 'center', fontStyle: 'italic', margin: '10px 0 0' }}>
-        Affiliate links — we may earn a small commission at no cost to you.
-      </p>
       </div>
     </div>
   );

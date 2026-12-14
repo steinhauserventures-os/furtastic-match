@@ -16,7 +16,7 @@ export default function AffiliateDisclosure() {
         <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(28px, 5vw, 42px)', marginBottom: '8px' }}>
           Affiliate Disclosure
         </h1>
-        <p style={{ color: 'var(--text-muted)', fontSize: '14px', marginBottom: '40px' }}>Last updated: January 2026</p>
+        <p style={{ color: 'var(--text-muted)', fontSize: '14px', marginBottom: '40px' }}>Last updated: December 2026</p>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '32px', fontSize: '16px', lineHeight: 1.8, color: 'var(--text-secondary)' }}>
           <section>
@@ -31,13 +31,13 @@ export default function AffiliateDisclosure() {
 
           <section>
             <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '22px', color: 'var(--text-primary)', marginBottom: '12px' }}>Breeder Links</h2>
-            <p>Some of the "Find a Breeder" links on our breed profile pages are affiliate links. When you click through and contact or purchase from a breeder through these links, we may receive a referral fee. This does not influence our breed recommendations, which are determined solely by our matching algorithm based on your quiz answers.</p>
+            <p>Our breeder links are not affiliate links. These are the "find breeders" buttons, the links to GoodDog and the American Kennel Club (AKC), and our own Find a Breeder page. We don't earn anything when you click them or contact a breeder through them.</p>
           </section>
 
           <section>
             <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '22px', color: 'var(--text-primary)', marginBottom: '12px' }}>Our Commitment to Objectivity</h2>
-            <p>Our breed matching algorithm is completely objective and is never influenced by affiliate relationships. The breeds we recommend to you are based entirely on how well they match your lifestyle answers — not on which breeds offer us higher commissions.</p>
-            <p style={{ marginTop: '12px' }}>We only recommend breeders and products that we believe provide genuine value. Affiliate income helps us keep FurtasticMatch free and ad-supported rather than behind a paywall.</p>
+            <p>Your matches are ranked only by how well each breed fits your answers. No company pays us to rank a breed higher.</p>
+            <p style={{ marginTop: '12px' }}>Affiliate income and ads help keep FurtasticMatch free.</p>
           </section>
 
           <section>

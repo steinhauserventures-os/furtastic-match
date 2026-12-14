@@ -27,7 +27,7 @@ export default function About() {
             Our quiz takes just 3 minutes and asks the questions that really matter: your activity level, living space, experience with dogs, and whether you have young children. We then match you with breeds from our database of 40 dogs, each carefully profiled for temperament, grooming needs, and family suitability.
           </p>
           <p id="disclosure">
-            FurtasticMatch is free and completely unbiased. The quiz requires no sign-up. We participate in affiliate programs and may earn a commission if you purchase through our breeder links, at no extra cost to you.
+            FurtasticMatch is free and completely unbiased. The quiz requires no sign-up. We participate in affiliate programs, including Amazon Associates, and may earn a commission on some links at no extra cost to you. Our breeder links are not affiliate links.
           </p>
         </div>
       </main>

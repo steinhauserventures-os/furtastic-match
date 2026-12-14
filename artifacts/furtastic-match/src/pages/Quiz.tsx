@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCanonical } from '../hooks/useCanonical';
 import {
@@ -9,7 +9,7 @@ import {
 import Icon, { BRAND_ACCENT } from '../components/Icon';
 import CustomSlider from '../components/CustomSlider';
 import PawPrintMark from '../components/PawPrintMark';
-import { trackEvent, capturePostHogEvent } from '../lib/analytics';
+import { trackEvent } from '../lib/analytics';
 import { runMatchingEngine, encodeResults, QuizAnswers } from '../lib/matchingEngine';
 import quizTransitionPuppy from '../assets/illustrations/quiz-transition-puppy.png';
 
@@ -26,6 +26,8 @@ export default function Quiz() {
   useCanonical('https://furtasticmatch.com/quiz');
   const navigate = useNavigate();
   const [currentQ, setCurrentQ] = useState(1);
+  // quiz_first_answer fires once per visit, when the visitor moves past question 1.
+  const firstAnswerSent = useRef(false);
   const [showLoading, setShowLoading] = useState(false);
   const [answers, setAnswers] = useState<QuizAnswers>({
     q1_mode: 'none',
@@ -52,11 +54,16 @@ export default function Quiz() {
 
   const handleNext = async () => {
     trackEvent('quiz_progress', { question_number: currentQ });
+    // A real "started the quiz" signal: quiz_start fires on page load (kept so old
+    // numbers stay comparable); this one fires only when question 1 is answered.
+    if (currentQ === 1 && !firstAnswerSent.current) {
+      firstAnswerSent.current = true;
+      trackEvent('quiz_first_answer', { q1_mode: answers.q1_mode });
+    }
     
     if (currentQ < 8) {
       setCurrentQ(prev => prev + 1);
     } else {
-      trackEvent('quiz_complete');
       setShowLoading(true);
       
       // Simulate network/processing delay for drama
@@ -65,13 +72,13 @@ export default function Quiz() {
       const result = runMatchingEngine(answers);
       const hash = encodeResults(
         result.matches.map(m => m.id),
-        result.wildcard?.id ?? null
+        result.wildcard?.id ?? null,
+        [...result.matches.map(m => m.fit), result.wildcard?.fit ?? null]
       );
 
-      // Fire the detailed PostHog quiz_complete event with breed + quiz properties.
-      // This is separate from the generic trackEvent('quiz_complete') above so that
-      // we have the computed top-match breed name available here.
-      capturePostHogEvent('quiz_complete', {
+      // quiz_complete fires ONCE per finish (2026-12-14), to GA and PostHog, with the
+      // top-match breed. It used to fire twice (a generic copy without breed too).
+      trackEvent('quiz_complete', {
         breed: result.matches[0]?.name ?? 'unknown',
         household_size: answers.who,
         lifestyle: activityLabel(answers.activity),

@@ -19,6 +19,8 @@ export default function Results() {
   const [searchParams] = useSearchParams();
   const [matches, setMatches] = useState<Breed[]>([]);
   const [wildcard, setWildcard] = useState<Breed | null>(null);
+  // Real fit scores from the result link (null on links made before 2026-12-14).
+  const [fits, setFits] = useState<{ matches: (number | null)[]; wildcard: number | null } | null>(null);
   // T1: matches reveal immediately after the loader — no manual reveal wall.
   // Kept as state (true) so the existing `revealed ? fadeInUp : 'none'` card
   // stagger animations still fire from mount.
@@ -63,7 +65,8 @@ export default function Results() {
     }
 
     if (hash) {
-      const { matchIds, wildcardId } = decodeResults(hash);
+      const { matchIds, wildcardId, fits: decodedFits } = decodeResults(hash);
+      setFits(decodedFits);
       const m = matchIds.map(id => getBreedById(id)).filter(Boolean) as Breed[];
       setMatches(m);
       if (wildcardId) {
@@ -124,7 +127,7 @@ export default function Results() {
                 <MatchCard
                   breed={breed}
                   rank={i}
-                  fitPercent={95 - i * 8}
+                  fitPercent={fits?.matches[i] ?? null}
                   revealed={revealed}
                   animationDelayMs={i * 400 + 100}
                   answers={answers}
@@ -144,7 +147,7 @@ export default function Results() {
               <MatchCard
                 breed={wildcard}
                 isWildcard
-                fitPercent={82}
+                fitPercent={fits?.wildcard ?? null}
                 revealed={revealed}
                 animationDelayMs={1400}
                 answers={answers}
@@ -156,9 +159,9 @@ export default function Results() {
 
           <div style={{ animation: revealed ? `fadeInUp 0.5s ease both 1900ms` : 'none' }}>
             <p style={{ fontSize: '12px', color: 'var(--text-muted)', fontStyle: 'italic', textAlign: 'center', marginTop: '32px' }}>
-              FurtasticMatch participates in affiliate programs. We earn a commission if you make a purchase through our breeder links, including as an Amazon Associate, at no extra cost to you.
+              FurtasticMatch earns a commission on some links, including as an Amazon Associate, at no extra cost to you. Our breeder links are not affiliate links.
             </p>
-            <EmailCapture />
+            <EmailCapture mode="results" />
           </div>
 
           <div style={{ animation: revealed ? `fadeInUp 0.5s ease both 2100ms` : 'none', background: 'var(--bg-card)', padding: '24px', borderRadius: '18px', border: '2px solid var(--border)' }}>

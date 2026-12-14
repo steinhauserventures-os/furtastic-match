@@ -4,7 +4,6 @@ import { Ruler, Zap, Scissors, Baby, PawPrint, ArrowRight } from '../components/
 import Nav from '../components/Nav';
 import Footer from '../components/Footer';
 import AdZone from '../components/AdZone';
-import AffiliateCard from '../components/AffiliateCard';
 import EmailCapture from '../components/EmailCapture';
 import AuthorByline from '../components/AuthorByline';
 import Icon, { BRAND_ACCENT } from '../components/Icon';
@@ -124,9 +123,6 @@ export default function BreedProfile() {
           </div>
 
           <div style={{ background: 'var(--bg-muted)', borderRadius: '16px', padding: '24px', border: '1px dashed #b3ddd6', textAlign: 'center' }}>
-            <p style={{ fontSize: '12px', color: 'var(--text-muted)', fontStyle: 'italic', marginBottom: '16px' }}>
-              FurtasticMatch participates in affiliate programs. We earn a commission if you make a purchase through our breeder links.
-            </p>
             <a href={breed.affiliate_link || `/find-a-breeder?breed=${breed.slug}`} className="btn-primary" style={{ padding: '16px 32px', fontSize: '16px', textDecoration: 'none' }}>
               Find {breed.name} Breeders <Icon icon={ArrowRight} size={18} />
             </a>
@@ -210,20 +206,14 @@ export default function BreedProfile() {
             <Link to="/quiz" className="btn-accent" style={{ padding: '14px 32px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>Take the Quiz <Icon icon={ArrowRight} size={18} /></Link>
           </div>
 
-          <EmailCapture />
-
-          {/* Mobile-only affiliate card — sidebar version is hidden below md */}
-          <div className="md:hidden">
-            <AffiliateCard breedName={breed.name} />
-          </div>
+          <EmailCapture mode="updates" />
 
           <AdZone width={728} height={90} id="ADSENSE UNIT 8" desktopOnly />
 
         </div>
 
         <div className="hidden md:flex flex-col gap-6" style={{ width: '300px', position: 'sticky', top: '100px', alignSelf: 'start' }}>
-          {/* Reserved ad slot (ADSENSE UNIT 7) — holding Nexbie affiliate card until AdSense goes live */}
-          <AffiliateCard breedName={breed.name} />
+          {/* Reserved ad slot (ADSENSE UNIT 7). The Nexbie card that held it was removed 2026-12-14 (dead product). */}
           <AdZone width={300} height={250} id="ADSENSE UNIT 7" desktopOnly />
         </div>
 
