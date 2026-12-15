@@ -13,7 +13,11 @@ import SponsorCard from '../components/SponsorCard';
 import BreedImage from '../components/BreedImage';
 import Icon from '../components/Icon';
 import { trackEvent } from '../lib/analytics';
-import { decodeResults, getBreedById, Breed, QuizAnswers } from '../lib/matchingEngine';
+import { decodeResults, getBreedById, warningText, Breed, QuizAnswers, Allergy, WarningCode } from '../lib/matchingEngine';
+
+// Shown above the matches for a mild or real allergy. Word for word from the
+// matching-method spec (fm-matching-method-v2.md); the results email carries the same note.
+const ALLERGY_NOTE = 'No dog breed is truly allergy-free. Studies found allergy levels vary more from dog to dog than from breed to breed. These matches lean toward lower-shedding dogs, which some allergy sufferers find easier. Before you commit, talk to an allergist and spend real time with the specific dog, or foster first.';
 
 export default function Results() {
   const [searchParams] = useSearchParams();
@@ -22,6 +26,10 @@ export default function Results() {
   // Real fit scores from the result link (null on links made before 2026-12-14).
   const [askedIds, setAskedIds] = useState<string[]>([]);
   const [fits, setFits] = useState<{ matches: (number | null)[]; wildcard: number | null } | null>(null);
+  // Quiz v2 (2026-12-15): carried in the result link; old links read as none / not loosened.
+  const [allergy, setAllergy] = useState<Allergy>('none');
+  const [relaxed, setRelaxed] = useState(false);
+  const [warnings, setWarnings] = useState<Record<string, WarningCode>>({});
   // T1: matches reveal immediately after the loader — no manual reveal wall.
   // Kept as state (true) so the existing `revealed ? fadeInUp : 'none'` card
   // stagger animations still fire from mount.
@@ -66,8 +74,12 @@ export default function Results() {
     }
 
     if (hash) {
-      const { matchIds, wildcardId, fits: decodedFits, askedIds: decodedAsked } = decodeResults(hash);
+      const decoded = decodeResults(hash);
+      const { matchIds, wildcardId, fits: decodedFits, askedIds: decodedAsked } = decoded;
       setFits(decodedFits);
+      setAllergy(decoded.allergy);
+      setRelaxed(decoded.relaxed);
+      setWarnings(decoded.warnings);
       setAskedIds(decodedAsked);
       const m = matchIds.map(id => getBreedById(id)).filter(Boolean) as Breed[];
       setMatches(m);
@@ -119,9 +131,17 @@ export default function Results() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', minWidth: 0, overflow: 'hidden' }}>
           <div>
             <div style={{ color: 'var(--cta-text)', fontFamily: 'var(--font-body)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', fontSize: '12px', marginBottom: '8px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}><Icon icon={PartyPopper} size={14} /> Your personalized matches</div>
-            <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '36px', marginBottom: '8px' }}>Here are your perfect breeds</h1>
+            <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '36px', marginBottom: '8px' }}>{relaxed ? 'Here are your closest fits' : 'Here are your perfect breeds'}</h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: '16px' }}>Based on your lifestyle, space, and family</p>
           </div>
+
+          {allergy !== 'none' && (
+            <div data-testid="allergy-note" style={{ background: 'var(--bg-card)', padding: '24px', borderRadius: '18px', border: '2px solid var(--border)' }}>
+              <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.6 }}>
+                <strong style={{ color: 'var(--text-primary)' }}>About allergies:</strong> {ALLERGY_NOTE}
+              </p>
+            </div>
+          )}
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', marginTop: '16px' }}>
             {matches.map((breed, i) => (
@@ -131,6 +151,7 @@ export default function Results() {
                   rank={i}
                   fitPercent={fits?.matches[i] ?? null}
                   askedAbout={askedIds.includes(breed.id)}
+                  warning={askedIds.includes(breed.id) && warnings[breed.id] ? warningText(breed, warnings[breed.id]) : null}
                   revealed={revealed}
                   animationDelayMs={i * 400 + 100}
                   answers={answers}
@@ -156,6 +177,10 @@ export default function Results() {
                 answers={answers}
               />
             )}
+
+            <p data-testid="meet-the-dog" style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.6, textAlign: 'center', margin: 0 }}>
+              Breed is a starting point — every dog is an individual. Meet the dog before you decide.
+            </p>
 
             <AdZone width={728} height={90} id="ADSENSE UNIT 5" desktopOnly />
           </div>

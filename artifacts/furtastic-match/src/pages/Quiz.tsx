@@ -4,13 +4,16 @@ import { useCanonical } from '../hooks/useCanonical';
 import {
   PawPrint, ArrowLeft, ArrowRight, HelpCircle, Search, Dog, Scale, Users, Heart, User,
   Zap, Sofa, Mountain, Home as HomeIcon, Building2, Trees, Wheat, Scissors, Frown,
-  Sparkles, GraduationCap, Sprout, ThumbsUp, Trophy, Ruler, Shuffle, Baby, Meh,
+  Sparkles, GraduationCap, Sprout, ThumbsUp, Trophy, Ruler, Shuffle, Baby, Meh, Check,
 } from '../components/CustomIcons';
 import Icon, { BRAND_ACCENT } from '../components/Icon';
 import CustomSlider from '../components/CustomSlider';
 import PawPrintMark from '../components/PawPrintMark';
 import { trackEvent } from '../lib/analytics';
-import { runMatchingEngine, encodeResults, QuizAnswers } from '../lib/matchingEngine';
+import { runMatchingEngine, encodeResults, QuizAnswers, Allergy } from '../lib/matchingEngine';
+
+// Question 9 (dog allergy) added 2026-12-15.
+const TOTAL_QUESTIONS = 9;
 import quizPuppy440 from '../assets/illustrations/quiz-transition-puppy-440.webp';
 import quizPuppy660 from '../assets/illustrations/quiz-transition-puppy-660.webp';
 
@@ -41,6 +44,7 @@ export default function Quiz() {
     experience: '',
     size: '',
     kids: 65,
+    allergy: undefined,
   });
 
   useEffect(() => {
@@ -62,7 +66,7 @@ export default function Quiz() {
       trackEvent('quiz_first_answer', { q1_mode: answers.q1_mode });
     }
     
-    if (currentQ < 8) {
+    if (currentQ < TOTAL_QUESTIONS) {
       setCurrentQ(prev => prev + 1);
     } else {
       setShowLoading(true);
@@ -75,7 +79,12 @@ export default function Quiz() {
         result.matches.map(m => m.id),
         result.wildcard?.id ?? null,
         [...result.matches.map(m => m.fit), result.wildcard?.fit ?? null],
-        result.matches.filter(m => m.asked).map(m => m.id)
+        result.matches.filter(m => m.asked).map(m => m.id),
+        {
+          allergy: result.allergy,
+          relaxed: result.relaxed,
+          warnings: Object.fromEntries(result.matches.filter(m => m.warning).map(m => [m.id, m.warning!])),
+        }
       );
 
       // quiz_complete fires ONCE per finish (2026-12-14), to GA and PostHog, with the
@@ -89,6 +98,7 @@ export default function Quiz() {
         space: answers.space,
         experience: answers.experience,
         size_preference: answers.size,
+        allergy: answers.allergy ?? 'none',
       });
 
       // Persist answers for the results page's "why this matched you" personalization.
@@ -150,12 +160,12 @@ export default function Quiz() {
         {currentQ > 1 ? (
           <button onClick={handleBack} className="btn-outline" style={{ padding: '8px 16px', fontSize: '14px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}><Icon icon={ArrowLeft} size={16} /> Back</button>
         ) : <div />}
-        <div style={{ textAlign: 'right', fontSize: '13px', color: 'var(--text-muted)' }}>Question {currentQ} of 8</div>
+        <div style={{ textAlign: 'right', fontSize: '13px', color: 'var(--text-muted)' }}>Question {currentQ} of {TOTAL_QUESTIONS}</div>
       </div>
       
       {/* Progress — one paw print per question, filled as you advance */}
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px', padding: '4px 24px 18px' }}>
-        {Array.from({ length: 8 }, (_, i) => i + 1).map(q => (
+        {Array.from({ length: TOTAL_QUESTIONS }, (_, i) => i + 1).map(q => (
           <PawPrintMark
             key={q}
             size={q === currentQ ? 18 : 13}
@@ -425,7 +435,38 @@ export default function Quiz() {
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>Non-negotiable <Icon icon={Heart} size={14} /></span>
               </div>
               
-              <button className="btn-primary" style={{ width: '100%', padding: '16px', justifyContent: 'center', marginTop: '48px' }} onClick={handleNext}>Find My Matches <Icon icon={PawPrint} size={18} /></button>
+              <button className="btn-primary" style={{ width: '100%', padding: '16px', justifyContent: 'center', marginTop: '48px' }} onClick={handleNext}>Next <Icon icon={ArrowRight} size={18} /></button>
+            </div>
+          )}
+
+          {currentQ === 9 && (
+            <div className="q-slide">
+              <div style={{ textAlign: 'center', marginBottom: '16px' }}><Icon icon={HomeIcon} size={56} color={BRAND_ACCENT} /></div>
+              <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '26px', textAlign: 'center', marginBottom: '32px' }}>Does anyone in your home have a dog allergy?</h2>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '32px' }}>
+                {[
+                  { id: 'none', icon: Check, label: 'No' },
+                  { id: 'mild', icon: Meh, label: 'Mild: some dogs make us sniffly or itchy' },
+                  { id: 'real', icon: Frown, label: 'Yes: a real dog allergy (diagnosed, or strong reactions)' }
+                ].map(opt => (
+                  <div 
+                    key={opt.id} 
+                    className="card"
+                    style={{ 
+                      padding: '16px', 
+                      cursor: 'pointer', 
+                      borderColor: answers.allergy === opt.id ? 'var(--cta)' : 'var(--border)',
+                      background: answers.allergy === opt.id ? 'var(--bg-muted)' : 'var(--bg-card)'
+                    }}
+                    onClick={() => setAnswers({...answers, allergy: opt.id as Allergy})}
+                  >
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '12px' }}><Icon icon={opt.icon} size={20} color={BRAND_ACCENT} />{opt.label}</span>
+                  </div>
+                ))}
+              </div>
+              
+              <button className="btn-primary" style={{ width: '100%', padding: '16px', justifyContent: 'center' }} onClick={handleNext} disabled={!answers.allergy}>Find My Matches <Icon icon={PawPrint} size={18} /></button>
             </div>
           )}
 

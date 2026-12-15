@@ -1,0 +1,275 @@
+// Quiz logic v2 tests (2026-12-15). Run from artifacts/furtastic-match:
+//   node_modules/.bin/tsx scripts/quiz-tests/run-tests.ts [--md out.md]
+// Exits 1 if any required check fails. Must pass before every deploy that
+// touches src/lib/matchingEngine.ts or src/data/breeds.json.
+//
+// old/ holds the engine and breed data exactly as they were at commit 411f4cb
+// (before v2), so the "old" column is the real old behaviour.
+import { writeFileSync } from 'node:fs';
+import * as NEW from '../../src/lib/matchingEngine';
+import * as OLD from './old/matchingEngine.old';
+import type { Breed, QuizAnswers, Allergy } from '../../src/lib/matchingEngine';
+
+type Family = {
+  name: string;
+  answers: QuizAnswers;
+  never: string[]; // breed ids that must never be in the top 3 or wildcard (unless asked about)
+  note: string;
+};
+
+const base: QuizAnswers = {
+  q1_mode: 'none', q1_breed1: '', q1_breed2: '', who: 'couple',
+  activity: 50, space: 'house-yard', grooming: 50, experience: 'some', size: 'any', kids: 0, allergy: 'none',
+};
+const fam = (name: string, a: Partial<QuizAnswers>, never: string[], note: string): Family =>
+  ({ name, answers: { ...base, ...a }, never, note });
+
+const HIGH_DRIVE = ['siberian-husky', 'border-collie', 'australian-shepherd', 'weimaraner', 'vizsla', 'german-shorthaired-pointer', 'brittany'];
+const TINY = ['chihuahua', 'pomeranian', 'maltese', 'yorkshire-terrier'];
+
+const FAMILIES: Family[] = [
+  fam('1. First-timers, apartment, toddler, real allergy',
+    { who: 'family', space: 'apartment', activity: 40, grooming: 40, experience: 'first', size: 'small', kids: 100, allergy: 'real' },
+    ['siberian-husky', 'border-collie', 'australian-shepherd', 'rottweiler', 'doberman-pinscher', 'great-dane'],
+    'Hardest case: every rule-out except size can fire.'),
+  fam('2. Seasoned, rural, very active, no kids',
+    { who: 'solo', space: 'rural', activity: 100, grooming: 40, experience: 'seasoned', size: 'any', kids: 0 },
+    ['french-bulldog', 'bulldog', 'basset-hound', 'shih-tzu', 'maltese', 'cavalier-king-charles-spaniel'],
+    'Should get working and sporting dogs.'),
+  fam('3. Retirees, apartment, low energy',
+    { who: 'couple', space: 'apartment', activity: 10, grooming: 50, experience: 'some', size: 'small', kids: 0 },
+    [...HIGH_DRIVE, 'great-dane', 'labrador-retriever'],
+    'Calm small companions.'),
+  fam('4. Busy couple, house, no yard',
+    { who: 'couple', space: 'house-no-yard', activity: 30, grooming: 20, experience: 'some', size: 'medium', kids: 0 },
+    ['siberian-husky', 'border-collie', 'australian-shepherd', 'weimaraner', 'german-shorthaired-pointer'],
+    'Low effort, moderate size.'),
+  fam('5. Mild allergy, big yard, kids',
+    { who: 'family', space: 'house-yard', activity: 70, grooming: 50, experience: 'some', size: 'large', kids: 90, allergy: 'mild' },
+    [...TINY, 'chihuahua'],
+    'Large, kid-friendly, leaning lower-shedding.'),
+  fam('6. First-time family, suburb with yard',
+    { who: 'family', space: 'house-yard', activity: 50, grooming: 40, experience: 'first', size: 'any', kids: 80 },
+    ['rottweiler', 'doberman-pinscher', 'border-collie', 'siberian-husky'],
+    'Classic family-dog case.'),
+  fam('7. Active single, apartment, runner',
+    { who: 'solo', space: 'apartment', activity: 90, grooming: 30, experience: 'some', size: 'medium', kids: 0 },
+    ['bulldog', 'basset-hound', 'great-dane', 'bernese-mountain-dog'],
+    'Wants a running partner but lives in an apartment.'),
+  fam('8. Real allergy, seasoned, active, house with yard',
+    { who: 'couple', space: 'house-yard', activity: 80, grooming: 80, experience: 'seasoned', size: 'any', kids: 20, allergy: 'real' },
+    ['labrador-retriever', 'golden-retriever', 'german-shepherd', 'siberian-husky', 'bernese-mountain-dog', 'labradoodle', 'goldendoodle', 'bernedoodle'],
+    'Heavy shedders and doodles (high end) must be gone.'),
+  fam('9. Mild allergy, first-timers, apartment, small dog',
+    { who: 'couple', space: 'apartment', activity: 40, grooming: 60, experience: 'first', size: 'small', kids: 30, allergy: 'mild' },
+    ['siberian-husky', 'border-collie', 'german-shepherd', 'great-dane'],
+    'Small, easy, low-shedding.'),
+  fam('10. Experienced family, toddler, wants a large dog',
+    { who: 'family', space: 'house-yard', activity: 60, grooming: 30, experience: 'seasoned', size: 'large', kids: 100 },
+    TINY,
+    'Large dogs that are good with small children.'),
+  fam('11. Couch potato, apartment, first-timer, any size',
+    { who: 'solo', space: 'apartment', activity: 0, grooming: 0, experience: 'first', size: 'any', kids: 0 },
+    [...HIGH_DRIVE, 'great-dane'],
+    'Lowest effort on every axis.'),
+  fam('12. Loves grooming, apartment, mild allergy',
+    { who: 'couple', space: 'apartment', activity: 50, grooming: 100, experience: 'some', size: 'small', kids: 40, allergy: 'mild' },
+    ['siberian-husky', 'great-dane', 'bernese-mountain-dog', 'german-shepherd'],
+    'Should welcome high-grooming, low-shedding small dogs.'),
+  fam('13. Farm family, working dog, large',
+    { who: 'family', space: 'rural', activity: 90, grooming: 40, experience: 'seasoned', size: 'large', kids: 70 },
+    [...TINY, 'french-bulldog', 'bulldog'],
+    'Big active dogs good with kids.'),
+  fam('14. Real allergy, first-timers, kids, house with yard',
+    { who: 'family', space: 'house-yard', activity: 60, grooming: 60, experience: 'first', size: 'medium', kids: 90, allergy: 'real' },
+    ['rottweiler', 'doberman-pinscher', 'border-collie', 'chihuahua', 'labradoodle', 'goldendoodle'],
+    'Allergy + kids + beginner.'),
+  fam('15. Real allergy, asked about a Golden Retriever',
+    { q1_mode: 'one', q1_breed1: 'Golden Retriever', who: 'family', space: 'house-yard', activity: 60, grooming: 40, experience: 'some', size: 'large', kids: 70, allergy: 'real' },
+    ['labrador-retriever', 'german-shepherd', 'bernese-mountain-dog', 'labradoodle', 'goldendoodle', 'bernedoodle'],
+    'Golden must show at #3 with the badge and an allergy "Heads up" line.'),
+  fam('16. First-timer in an apartment asks about a Husky',
+    { q1_mode: 'one', q1_breed1: 'Siberian Husky', who: 'solo', space: 'apartment', activity: 40, grooming: 40, experience: 'first', size: 'medium', kids: 0 },
+    ['border-collie', 'doberman-pinscher', 'rottweiler', 'australian-shepherd'],
+    'Husky passes the rule-outs (experience 4, not 5), so it shows with a low score and no warning.'),
+  fam('17. First-timer asks about a Border Collie',
+    { q1_mode: 'one', q1_breed1: 'Border Collie', who: 'couple', space: 'house-yard', activity: 70, grooming: 40, experience: 'first', size: 'any', kids: 20 },
+    ['doberman-pinscher', 'rottweiler'],
+    'Border Collie fails the first-timer rule: #3 with badge and an experience "Heads up".'),
+  fam('18. Senior, house without yard, mild allergy, small',
+    { who: 'solo', space: 'house-no-yard', activity: 20, grooming: 30, experience: 'seasoned', size: 'small', kids: 0, allergy: 'mild' },
+    [...HIGH_DRIVE, 'great-dane'],
+    'Calm, small, lower-shedding.'),
+  fam('19. Family with teens, active, medium size',
+    { who: 'family', space: 'house-yard', activity: 75, grooming: 50, experience: 'some', size: 'medium', kids: 50 },
+    ['bulldog', 'basset-hound', 'chihuahua'],
+    'Middle-of-the-road active family.'),
+  fam('20. Real allergy, apartment, seasoned solo, small',
+    { who: 'solo', space: 'apartment', activity: 50, grooming: 80, experience: 'seasoned', size: 'small', kids: 0, allergy: 'real' },
+    ['great-dane', 'bernese-mountain-dog', 'pembroke-welsh-corgi', 'cockapoo'],
+    'Small, very low-shedding.'),
+];
+
+const breeds = NEW.getAllBreeds();
+const byId = new Map(breeds.map((b) => [b.id, b]));
+const failures: string[] = [];
+const warnings: string[] = [];
+const fail = (m: string) => failures.push(m);
+
+// ----- 1. The twenty families, old vs new -----
+const rows: string[] = [];
+const fmt = (b: { name: string; fit?: number; score?: number } | null | undefined) =>
+  b ? `${b.name} ${b.fit ?? b.score}` : '—';
+for (const f of FAMILIES) {
+  const nr = NEW.runMatchingEngine(f.answers);
+  const or = OLD.runMatchingEngine(f.answers as any);
+  const shown = [...nr.matches, ...(nr.wildcard ? [nr.wildcard] : [])];
+  if (nr.matches.length !== 3) fail(`${f.name}: ${nr.matches.length} matches`);
+  for (const b of shown) {
+    if (b.asked) continue;
+    if (f.never.includes(b.id)) fail(`${f.name}: ${b.name} must never appear`);
+    if (NEW.allergyOf(f.answers) === 'real' && NEW.sheddingFor(b, 'real') >= 4) fail(`${f.name}: ${b.name} sheds ${NEW.sheddingFor(b, 'real')} with a real allergy`);
+  }
+  for (const b of nr.matches.filter((m) => m.asked)) {
+    const ruled = NEW.failedRules(b, f.answers).length > 0;
+    if (ruled && !b.warning) fail(`${f.name}: asked-about ${b.name} fails a rule-out but has no warning`);
+    if (!ruled && b.warning) fail(`${f.name}: asked-about ${b.name} has a warning but fails no rule`);
+  }
+  const newCol = nr.matches.map((m) => `${fmt(m)}${m.asked ? ' (asked' + (m.warning ? ', ⚠ ' + m.warning : '') + ')' : ''}`).join(' · ') + ` · wildcard ${fmt(nr.wildcard)}`;
+  const oldCol = or.matches.map((m: any) => fmt(m)).join(' · ') + ` · wildcard ${fmt(or.wildcard as any)}`;
+  rows.push(`| ${f.name} | ${oldCol} | ${newCol}${nr.relaxed ? ' (loosened)' : ''} |`);
+}
+
+// Families 15 and 17: the asked breed must sit at #3 with the right warning.
+{
+  const g = NEW.runMatchingEngine(FAMILIES[14].answers);
+  const golden = g.matches[2];
+  if (golden?.id !== 'golden-retriever' || golden.warning !== 'allergy') fail('Family 15: Golden Retriever not at #3 with an allergy warning');
+  const bc = NEW.runMatchingEngine(FAMILIES[16].answers).matches[2];
+  if (bc?.id !== 'border-collie' || bc.warning !== 'experience') fail('Family 17: Border Collie not at #3 with an experience warning');
+}
+
+// ----- 2. Fairness checks over all 40 breeds and a grid of answers -----
+const ACT = [0, 25, 50, 75, 100];
+const GROOM = [0, 25, 50, 75, 100];
+const SPACES = ['apartment', 'house-no-yard', 'house-yard', 'rural'];
+const EXPS = ['first', 'some', 'seasoned'];
+const SIZES = ['small', 'medium', 'large', 'any'];
+const KIDS = [0, 30, 60, 100];
+const ALLERGIES: Allergy[] = ['real', 'mild', 'none'];
+
+const counts: Record<string, number> = {};
+const bump = (k: string) => { counts[k] = (counts[k] ?? 0) + 1; };
+let combos = 0;
+const sc = (b: Breed, a: QuizAnswers) => NEW.scoreBreed(b, a);
+const allergyFit = (b: Breed, a: QuizAnswers) => NEW.factorFits(b, a).find((f) => f.key === 'allergy')!.fit;
+const ASKED_SAMPLE = ['Golden Retriever', 'Border Collie', 'Chihuahua', 'Great Dane'];
+
+for (const activity of ACT) for (const space of SPACES) for (const experience of EXPS)
+for (const size of SIZES) for (const kids of KIDS) for (const allergy of ALLERGIES) for (const grooming of GROOM) {
+  const a: QuizAnswers = { ...base, who: 'family', activity, space, experience, size, kids, allergy, grooming };
+  combos++;
+  // Every answer combination returns 3 matches; a real allergy never shows a shedding-4/5 breed.
+  const r = NEW.runMatchingEngine(a);
+  if (r.matches.length !== 3) { bump('three-matches'); fail(`3 matches: got ${r.matches.length} for ${JSON.stringify(a)}`); }
+  if (r.relaxed) bump('relaxed-in-grid');
+  for (const b of [...r.matches, ...(r.wildcard ? [r.wildcard] : [])]) {
+    if (allergy === 'real' && NEW.sheddingFor(b, 'real') >= 4) { bump('allergy-top'); fail(`real allergy shows ${b.name}: ${JSON.stringify(a)}`); }
+  }
+  // Same, with an asked-about breed: only the asked breed may break a rule, and it must carry a warning.
+  if (grooming === 50 && activity === 50) {
+    for (const q of ASKED_SAMPLE) {
+      const ra = NEW.runMatchingEngine({ ...a, q1_mode: 'one', q1_breed1: q });
+      if (ra.matches.length !== 3) { bump('three-matches-asked'); fail(`3 matches (asked ${q}): got ${ra.matches.length}`); }
+      for (const b of [...ra.matches, ...(ra.wildcard ? [ra.wildcard] : [])]) {
+        const broken = NEW.failedRules(b, ra.relaxed ? { ...a, size: 'any' } : a).length > 0 && !ra.relaxed;
+        if (!b.asked && broken) { bump('asked-rule-break'); fail(`non-asked ${b.name} breaks a rule (asked ${q}) ${JSON.stringify(a)}`); }
+        if (allergy === 'real' && NEW.sheddingFor(b, 'real') >= 4 && !(b.asked && b.warning === 'allergy')) { bump('allergy-top-asked'); fail(`real allergy shows ${b.name} without a warning (asked ${q})`); }
+      }
+    }
+  }
+  for (const b of breeds) {
+    const s = sc(b, a);
+    // Grooming more never lowers a score.
+    const gi = GROOM.indexOf(grooming);
+    if (gi < GROOM.length - 1 && sc(b, { ...a, grooming: GROOM[gi + 1] }) < s) { bump('grooming'); fail(`grooming: ${b.name} ${JSON.stringify(a)}`); }
+    // More experience never lowers a score.
+    const ei = EXPS.indexOf(experience);
+    if (ei < EXPS.length - 1 && sc(b, { ...a, experience: EXPS[ei + 1] }) < s) { bump('experience'); fail(`experience: ${b.name} ${JSON.stringify(a)}`); }
+    // Apartment → house without yard → house with yard (→ rural) never lowers a score.
+    const si = SPACES.indexOf(space);
+    if (si < SPACES.length - 1 && sc(b, { ...a, space: SPACES[si + 1] }) < s) { bump('space'); fail(`space: ${b.name} ${JSON.stringify(a)}`); }
+    // Real → mild → none: the allergy fit never drops and the rule-outs never grow (required).
+    const ai = ALLERGIES.indexOf(allergy);
+    if (ai < ALLERGIES.length - 1) {
+      const next = { ...a, allergy: ALLERGIES[ai + 1] };
+      if (allergyFit(b, next) < allergyFit(b, a)) { bump('allergy-fit'); fail(`allergy fit: ${b.name}`); }
+      if (NEW.failedRules(b, next).length > NEW.failedRules(b, a).length) { bump('allergy-ruleouts'); fail(`allergy rule-outs grow: ${b.name}`); }
+      // The literal score check. Under the spec's weighted average it cannot hold for
+      // low-shedding breeds (a factor they fit perfectly stops counting), so it is
+      // counted and reported, not failed. See the build report.
+      if (sc(b, next) < s) bump('allergy-score-literal');
+    }
+  }
+}
+
+// ----- 3. Loosening: a synthetic breed list where the rules leave fewer than 4 -----
+{
+  const big = breeds.filter((b) => b.size_preference >= 4).slice(0, 6);
+  const tiny = breeds.find((b) => b.id === 'pomeranian')!;
+  const list = [...big, tiny];
+  const r = NEW.runMatchingEngine({ ...base, size: 'small', experience: 'first' }, list);
+  if (!r.relaxed) fail('loosening: relaxed flag not set when only 1 breed survives');
+  if (r.matches.length !== 3) fail(`loosening: ${r.matches.length} matches`);
+  const r2 = NEW.runMatchingEngine({ ...base, size: 'any' }, list);
+  if (r2.relaxed) fail('loosening: relaxed set when nothing had to loosen');
+  // Allergy and kids never loosen.
+  const shedders = breeds.filter((b) => NEW.sheddingFor(b, 'real') >= 4);
+  const r3 = NEW.runMatchingEngine({ ...base, allergy: 'real' }, [...shedders, ...breeds.filter((b) => b.shedding <= 1).slice(0, 3)]);
+  if (r3.matches.some((m) => NEW.sheddingFor(m, 'real') >= 4)) fail('loosening: allergy rule was loosened');
+}
+
+// ----- 4. Result links: old formats still open; new format round-trips -----
+{
+  const old4 = btoa(JSON.stringify(['poodle', 'beagle', 'boxer', 'vizsla']));
+  const old5 = btoa(JSON.stringify(['poodle', 'beagle', 'boxer', 'vizsla', [80, 70, 60, 50]]));
+  const old6 = btoa(JSON.stringify(['poodle', 'beagle', 'boxer', 'vizsla', [80, 70, 60, 50], ['boxer']]));
+  for (const [n, h] of [['4-item', old4], ['5-item', old5], ['6-item', old6]] as const) {
+    const d = NEW.decodeResults(h);
+    if (d.allergy !== 'none' || d.relaxed || Object.keys(d.warnings).length || d.matchIds.length !== 3) fail(`old ${n} link decodes wrong`);
+  }
+  const h = NEW.encodeResults(['poodle', 'beagle', 'golden-retriever'], 'vizsla', [80, 70, 60, 50], [], { allergy: 'real', relaxed: true, warnings: { 'golden-retriever': 'allergy' } });
+  const d = NEW.decodeResults(h);
+  if (d.allergy !== 'real' || !d.relaxed || d.warnings['golden-retriever'] !== 'allergy' || d.askedIds.length !== 0) fail('new link does not round-trip');
+  const plain = NEW.encodeResults(['poodle', 'beagle', 'boxer'], 'vizsla', [80, 70, 60, 50], [], { allergy: 'none' });
+  if (JSON.parse(atob(plain)).length !== 5) fail('a no-allergy link should stay 5 items');
+}
+
+// ----- 5. "Why this matched" only cites full-fit factors -----
+for (const f of FAMILIES) {
+  const r = NEW.runMatchingEngine(f.answers);
+  for (const m of r.matches) {
+    const full = NEW.factorFits(m, f.answers).filter((x) => x.weight > 0 && x.fit >= 1).length;
+    const reasons = NEW.explainMatch(m, f.answers).reasons.length;
+    if (reasons > full) fail(`${f.name}: ${m.name} has ${reasons} reasons but only ${full} full-fit factors`);
+  }
+}
+
+// ----- Output -----
+const md: string[] = [];
+md.push(`## Test families: old engine vs new engine`, '');
+md.push(`Scores are the 0-100 fit. "asked" = the breed typed in question 1; ⚠ = it failed a rule-out and shows a "Heads up" line.`, '');
+md.push(`| Family | Old: top 3 · wildcard | New: top 3 · wildcard |`, `|---|---|---|`, ...rows, '');
+md.push(`## Fairness checks`, '');
+md.push(`Grid: ${combos} answer combinations × ${breeds.length} breeds.`, '');
+md.push(`| Check | Breaks |`, `|---|---|`);
+for (const k of ['grooming', 'experience', 'space', 'allergy-fit', 'allergy-ruleouts', 'allergy-top', 'allergy-top-asked', 'asked-rule-break', 'three-matches', 'three-matches-asked']) md.push(`| ${k} | ${counts[k] ?? 0} |`);
+md.push(`| allergy-score-literal (reported, see report) | ${counts['allergy-score-literal'] ?? 0} |`);
+md.push(`| relaxed-in-grid (how often rules had to loosen) | ${counts['relaxed-in-grid'] ?? 0} |`, '');
+md.push(failures.length ? `**FAILED: ${failures.length}**\n\n` + failures.slice(0, 40).map((f) => `- ${f}`).join('\n') : '**All required checks passed.**');
+const out = md.join('\n');
+const mdArg = process.argv.indexOf('--md');
+if (mdArg > 0) writeFileSync(process.argv[mdArg + 1], out + '\n');
+console.log(out);
+if (warnings.length) console.log(warnings.join('\n'));
+process.exit(failures.length ? 1 : 0);

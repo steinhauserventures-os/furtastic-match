@@ -1,0 +1,1122 @@
+[
+ {
+  "id": "labrador-retriever",
+  "slug": "labrador-retriever",
+  "name": "Labrador Retriever",
+  "emoji": "🐶",
+  "illustration_bg": [
+   "#FFF3D0",
+   "#E8F4FF"
+  ],
+  "size": "large",
+  "activity_level": 4,
+  "space": 2,
+  "grooming": 2,
+  "experience_level": 1,
+  "good_with_kids": 5,
+  "size_preference": 4,
+  "lifestyle": 3,
+  "wildcard_eligible": false,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "America's most popular dog — outgoing, playful, and incredibly easy to train.",
+  "why_it_fits": {
+   "family": "Labs are gentle giants who love kids and thrive in active households.",
+   "couple": "Perfect for active couples who love outdoor adventures and weekend hikes.",
+   "solo": "A loyal companion who keeps you active and socially connected."
+  }
+ },
+ {
+  "id": "golden-retriever",
+  "slug": "golden-retriever",
+  "name": "Golden Retriever",
+  "emoji": "🐕",
+  "illustration_bg": [
+   "#FFF3D0",
+   "#FFE8A0"
+  ],
+  "size": "large",
+  "activity_level": 4,
+  "space": 2,
+  "grooming": 3,
+  "experience_level": 1,
+  "good_with_kids": 5,
+  "size_preference": 4,
+  "lifestyle": 3,
+  "wildcard_eligible": false,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "Patient, friendly, and endlessly forgiving with kids — exactly what most families need.",
+  "why_it_fits": {
+   "family": "Patient, friendly, and endlessly forgiving with kids — exactly what your family needs.",
+   "couple": "Loyal and affectionate, Goldens thrive with attentive owners who enjoy outdoor time.",
+   "solo": "A devoted companion who matches active solo owners perfectly."
+  }
+ },
+ {
+  "id": "french-bulldog",
+  "slug": "french-bulldog",
+  "name": "French Bulldog",
+  "emoji": "🐾",
+  "illustration_bg": [
+   "#F8F0FF",
+   "#ECD8FF"
+  ],
+  "size": "small",
+  "activity_level": 2,
+  "space": 5,
+  "grooming": 1,
+  "experience_level": 1,
+  "good_with_kids": 4,
+  "size_preference": 2,
+  "lifestyle": 1,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "The ultimate city dog — compact, charming, and completely content on the couch.",
+  "why_it_fits": {
+   "family": "Adaptable and affectionate, Frenchies are great family dogs in smaller homes and apartments.",
+   "couple": "The perfect urban companion — stylish, low-energy, and deeply devoted.",
+   "solo": "Ideal for solo apartment dwellers who want loyal companionship without high exercise demands."
+  }
+ },
+ {
+  "id": "german-shepherd",
+  "slug": "german-shepherd",
+  "name": "German Shepherd Dog",
+  "emoji": "🦮",
+  "illustration_bg": [
+   "#FFF4E0",
+   "#F5E0C0"
+  ],
+  "size": "large",
+  "activity_level": 4,
+  "space": 2,
+  "grooming": 3,
+  "experience_level": 3,
+  "good_with_kids": 4,
+  "size_preference": 4,
+  "lifestyle": 4,
+  "wildcard_eligible": false,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "Loyal, confident, and capable — the German Shepherd is a working dog at heart.",
+  "why_it_fits": {
+   "family": "Deeply loyal to their family, German Shepherds are protective and great with kids they're raised with.",
+   "couple": "A powerful, intelligent companion for active couples with outdoor lifestyles.",
+   "solo": "Devoted and capable — they bond intensely with their primary person."
+  }
+ },
+ {
+  "id": "bulldog",
+  "slug": "bulldog",
+  "name": "Bulldog",
+  "emoji": "🐶",
+  "illustration_bg": [
+   "#F5F0FF",
+   "#E8D8FF"
+  ],
+  "size": "medium",
+  "activity_level": 2,
+  "space": 5,
+  "grooming": 2,
+  "experience_level": 1,
+  "good_with_kids": 4,
+  "size_preference": 3,
+  "lifestyle": 1,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "Wrinkly, docile, and surprisingly lovable — the Bulldog is a devoted couch companion.",
+  "why_it_fits": {
+   "family": "Gentle and patient, Bulldogs are affectionate family dogs who are especially good with children.",
+   "couple": "The ideal low-key companion for apartment-dwelling couples who want a dog with character.",
+   "solo": "Calm, loyal, and content to spend the day beside you — the perfect solo companion."
+  }
+ },
+ {
+  "id": "poodle",
+  "slug": "poodle",
+  "name": "Poodle",
+  "emoji": "🐩",
+  "illustration_bg": [
+   "#F5F0FF",
+   "#E8DCFF"
+  ],
+  "size": "medium",
+  "activity_level": 4,
+  "space": 3,
+  "grooming": 5,
+  "experience_level": 2,
+  "good_with_kids": 5,
+  "size_preference": 3,
+  "lifestyle": 3,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "Wickedly smart and surprisingly athletic — the Poodle defies all stereotypes.",
+  "why_it_fits": {
+   "family": "Intelligent and gentle, Poodles excel in family environments where they get mental stimulation.",
+   "couple": "Perfect for couples who want a trainable, low-shedding companion for active lives.",
+   "solo": "Highly intelligent solo companions who thrive with consistent training and engagement."
+  }
+ },
+ {
+  "id": "beagle",
+  "slug": "beagle",
+  "name": "Beagle",
+  "emoji": "🐶",
+  "illustration_bg": [
+   "#FFF8E8",
+   "#FFE8C0"
+  ],
+  "size": "small",
+  "activity_level": 4,
+  "space": 3,
+  "grooming": 2,
+  "experience_level": 3,
+  "good_with_kids": 5,
+  "size_preference": 2,
+  "lifestyle": 3,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "Merry, curious, and nose-first through life — the Beagle is a classic family companion.",
+  "why_it_fits": {
+   "family": "Sturdy, curious, and great with kids — Beagles bring playful energy to family life.",
+   "couple": "Compact and low-maintenance, Beagles are great for active couples in moderate-sized homes.",
+   "solo": "Independent but affectionate — perfect for solo owners who enjoy an adventurous companion."
+  }
+ },
+ {
+  "id": "rottweiler",
+  "slug": "rottweiler",
+  "name": "Rottweiler",
+  "emoji": "🦮",
+  "illustration_bg": [
+   "#1A1040",
+   "#2A2060"
+  ],
+  "size": "xlarge",
+  "activity_level": 3,
+  "space": 2,
+  "grooming": 2,
+  "experience_level": 5,
+  "good_with_kids": 3,
+  "size_preference": 5,
+  "lifestyle": 4,
+  "wildcard_eligible": false,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "Powerful, loyal, and deeply devoted — the Rottweiler is a guardian who needs an experienced hand.",
+  "why_it_fits": {
+   "family": "Deeply loyal to their family, but requires careful socialization and experienced ownership with children.",
+   "couple": "A powerful guardian companion for confident, experienced couples with space.",
+   "solo": "The ultimate loyal protector for experienced solo owners who can provide firm, consistent leadership."
+  }
+ },
+ {
+  "id": "german-shorthaired-pointer",
+  "slug": "german-shorthaired-pointer",
+  "name": "German Shorthaired Pointer",
+  "emoji": "🐕",
+  "illustration_bg": [
+   "#FFF8E0",
+   "#FFE8A0"
+  ],
+  "size": "medium",
+  "activity_level": 5,
+  "space": 1,
+  "grooming": 1,
+  "experience_level": 4,
+  "good_with_kids": 4,
+  "size_preference": 3,
+  "lifestyle": 5,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "The ultimate all-purpose sporting dog — athletic, versatile, and built for adventure.",
+  "why_it_fits": {
+   "family": "Energetic and affectionate, GSPs thrive in active families who can match their impressive exercise needs.",
+   "couple": "The perfect adventure partner for outdoorsy couples who run, hike, or hunt.",
+   "solo": "An exceptional companion for highly active solo owners who want a devoted athletic partner."
+  }
+ },
+ {
+  "id": "dachshund",
+  "slug": "dachshund",
+  "name": "Dachshund",
+  "emoji": "🐶",
+  "illustration_bg": [
+   "#FFF0E0",
+   "#FFD8B0"
+  ],
+  "size": "small",
+  "activity_level": 3,
+  "space": 5,
+  "grooming": 2,
+  "experience_level": 3,
+  "good_with_kids": 3,
+  "size_preference": 2,
+  "lifestyle": 2,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "Bold in spirit, short in stature — the Dachshund is a tenacious little dog with enormous personality.",
+  "why_it_fits": {
+   "family": "Dachshunds are loyal family dogs, though their independence and small size make them better suited for families with older children.",
+   "couple": "A spirited, amusing companion for couples in any size home — they adapt well.",
+   "solo": "Devoted and entertaining — Dachshunds bond closely with their person and love being the center of attention."
+  }
+ },
+ {
+  "id": "pembroke-welsh-corgi",
+  "slug": "pembroke-welsh-corgi",
+  "name": "Pembroke Welsh Corgi",
+  "emoji": "🐾",
+  "illustration_bg": [
+   "#FFF8E0",
+   "#FFE8A0"
+  ],
+  "size": "small",
+  "activity_level": 4,
+  "space": 3,
+  "grooming": 3,
+  "experience_level": 2,
+  "good_with_kids": 4,
+  "size_preference": 2,
+  "lifestyle": 3,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "Big personality, little legs — Corgis are herding dogs who think they rule the household.",
+  "why_it_fits": {
+   "family": "Alert, playful, and devoted — Corgis bring energy and personality to family life.",
+   "couple": "Intelligent and active, they're great companions for couples with moderate outdoor activity.",
+   "solo": "Independent yet deeply loyal, Corgis bond intensely with their primary person."
+  }
+ },
+ {
+  "id": "australian-shepherd",
+  "slug": "australian-shepherd",
+  "name": "Australian Shepherd",
+  "emoji": "🐾",
+  "illustration_bg": [
+   "#EBF8FF",
+   "#C8E8FF"
+  ],
+  "size": "medium",
+  "activity_level": 5,
+  "space": 1,
+  "grooming": 3,
+  "experience_level": 4,
+  "good_with_kids": 4,
+  "size_preference": 3,
+  "lifestyle": 5,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "Brilliant, athletic, and loyal — the Australian Shepherd lives to work and loves to please.",
+  "why_it_fits": {
+   "family": "High-energy and loyal — Aussies thrive in active families who can provide plenty of exercise and engagement.",
+   "couple": "A perfect adventure partner for active couples who enjoy hiking, running, or dog sports.",
+   "solo": "Devoted and capable — they form incredible bonds with active solo owners."
+  }
+ },
+ {
+  "id": "yorkshire-terrier",
+  "slug": "yorkshire-terrier",
+  "name": "Yorkshire Terrier",
+  "emoji": "🐾",
+  "illustration_bg": [
+   "#F8F0FF",
+   "#E8D0FF"
+  ],
+  "size": "small",
+  "activity_level": 3,
+  "space": 5,
+  "grooming": 4,
+  "experience_level": 1,
+  "good_with_kids": 3,
+  "size_preference": 1,
+  "lifestyle": 2,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "Glamorous, bold, and packed with terrier spirit — the Yorkie is a tiny dog with a huge attitude.",
+  "why_it_fits": {
+   "family": "Best with older children who handle them gently — Yorkies are loving but fragile.",
+   "couple": "A stylish, devoted companion for apartment-dwelling couples who enjoy a dog with personality.",
+   "solo": "A fiercely loyal lap dog who makes their solo owner feel like royalty."
+  }
+ },
+ {
+  "id": "cavalier-king-charles-spaniel",
+  "slug": "cavalier-king-charles-spaniel",
+  "name": "Cavalier King Charles Spaniel",
+  "emoji": "🐕",
+  "illustration_bg": [
+   "#FFF0F5",
+   "#FFD6E8"
+  ],
+  "size": "small",
+  "activity_level": 3,
+  "space": 5,
+  "grooming": 3,
+  "experience_level": 1,
+  "good_with_kids": 5,
+  "size_preference": 2,
+  "lifestyle": 1,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "Silky-eared and sweet-natured, the Cavalier is the ultimate lap dog for apartment dwellers.",
+  "why_it_fits": {
+   "family": "Gentle and sweet, Cavaliers are wonderful with children who understand gentle handling.",
+   "couple": "Perfect for apartment-dwelling couples who want a cuddly, low-maintenance companion.",
+   "solo": "The ideal companion for solo owners — they live to be near their person."
+  }
+ },
+ {
+  "id": "doberman-pinscher",
+  "slug": "doberman-pinscher",
+  "name": "Doberman Pinscher",
+  "emoji": "🦮",
+  "illustration_bg": [
+   "#1A1040",
+   "#2A2060"
+  ],
+  "size": "large",
+  "activity_level": 4,
+  "space": 2,
+  "grooming": 1,
+  "experience_level": 5,
+  "good_with_kids": 3,
+  "size_preference": 4,
+  "lifestyle": 4,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "Sleek, powerful, and intensely loyal — the Doberman is a guardian in an athlete's body.",
+  "why_it_fits": {
+   "family": "Loyal protectors of their family — Dobermans bond deeply and are gentle with children they know.",
+   "couple": "A powerful, devoted companion for confident couples who can meet significant exercise needs.",
+   "solo": "The ultimate loyal companion for experienced solo owners who want a devoted guardian."
+  }
+ },
+ {
+  "id": "boxer",
+  "slug": "boxer",
+  "name": "Boxer",
+  "emoji": "🐕",
+  "illustration_bg": [
+   "#FFF4E0",
+   "#FFE0B0"
+  ],
+  "size": "large",
+  "activity_level": 4,
+  "space": 2,
+  "grooming": 2,
+  "experience_level": 2,
+  "good_with_kids": 5,
+  "size_preference": 4,
+  "lifestyle": 3,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "Playful, loyal, and endlessly patient — Boxers are perpetual puppies who love their families.",
+  "why_it_fits": {
+   "family": "Boxers are famously wonderful with children — patient, playful, and naturally protective.",
+   "couple": "A loyal, athletic companion for active couples with moderate outdoor activity.",
+   "solo": "Devoted and entertaining — Boxers have personality to spare for their primary person."
+  }
+ },
+ {
+  "id": "miniature-schnauzer",
+  "slug": "miniature-schnauzer",
+  "name": "Miniature Schnauzer",
+  "emoji": "🐕",
+  "illustration_bg": [
+   "#F5F5F5",
+   "#E8E8E8"
+  ],
+  "size": "small",
+  "activity_level": 3,
+  "space": 5,
+  "grooming": 3,
+  "experience_level": 1,
+  "good_with_kids": 4,
+  "size_preference": 2,
+  "lifestyle": 2,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "Spirited, smart, and surprisingly low-shedding — the Mini Schnauzer is the ideal apartment terrier.",
+  "why_it_fits": {
+   "family": "Friendly and adaptable, Miniature Schnauzers are great family dogs in any size home.",
+   "couple": "An intelligent, low-shedding companion for couples who want a dog with character and trainability.",
+   "solo": "A devoted, alert companion who'll keep solo owners company and entertained."
+  }
+ },
+ {
+  "id": "basset-hound",
+  "slug": "basset-hound",
+  "name": "Basset Hound",
+  "emoji": "🐶",
+  "illustration_bg": [
+   "#FFF8E8",
+   "#FFE8C0"
+  ],
+  "size": "medium",
+  "activity_level": 1,
+  "space": 4,
+  "grooming": 2,
+  "experience_level": 2,
+  "good_with_kids": 4,
+  "size_preference": 3,
+  "lifestyle": 2,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "Droopy-eared and deliberate — the Basset Hound is a laid-back charmer with a nose for mischief.",
+  "why_it_fits": {
+   "family": "Gentle and patient, Basset Hounds are great with children and other pets — as long as you accept the occasional howl.",
+   "couple": "A low-key, affectionate companion for couples who prefer leisurely walks over high-intensity activities.",
+   "solo": "A calm, steady presence who's perfectly happy to keep a relaxed solo owner company."
+  }
+ },
+ {
+  "id": "great-dane",
+  "slug": "great-dane",
+  "name": "Great Dane",
+  "emoji": "🦮",
+  "illustration_bg": [
+   "#F8F8FF",
+   "#EBEBFF"
+  ],
+  "size": "xlarge",
+  "activity_level": 3,
+  "space": 2,
+  "grooming": 2,
+  "experience_level": 4,
+  "good_with_kids": 4,
+  "size_preference": 5,
+  "lifestyle": 3,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "A gentle giant who doesn't know their own size — the Great Dane is a giant lap dog at heart.",
+  "why_it_fits": {
+   "family": "Gentle and patient, Great Danes are friendly family dogs — though their size requires supervision with young children.",
+   "couple": "A magnificent, low-energy companion for couples with space who want a striking, gentle dog.",
+   "solo": "Calm and devoted — Great Danes bond closely with their primary person."
+  }
+ },
+ {
+  "id": "shih-tzu",
+  "slug": "shih-tzu",
+  "name": "Shih Tzu",
+  "emoji": "🐶",
+  "illustration_bg": [
+   "#FFF0F8",
+   "#FFD8F0"
+  ],
+  "size": "small",
+  "activity_level": 2,
+  "space": 5,
+  "grooming": 4,
+  "experience_level": 1,
+  "good_with_kids": 4,
+  "size_preference": 2,
+  "lifestyle": 1,
+  "wildcard_eligible": false,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "A living work of art — the Shih Tzu lives for love and asks little in return.",
+  "why_it_fits": {
+   "family": "Gentle and affectionate, Shih Tzus are great with children who handle them carefully.",
+   "couple": "The perfect lap dog for apartment couples who want a devoted, low-energy companion.",
+   "solo": "Deeply attached to their owner — they're happiest when spending the day with you."
+  }
+ },
+ {
+  "id": "siberian-husky",
+  "slug": "siberian-husky",
+  "name": "Siberian Husky",
+  "emoji": "🐺",
+  "illustration_bg": [
+   "#EBF8FF",
+   "#C8E8FF"
+  ],
+  "size": "medium",
+  "activity_level": 5,
+  "space": 1,
+  "grooming": 4,
+  "experience_level": 4,
+  "good_with_kids": 4,
+  "size_preference": 3,
+  "lifestyle": 5,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "Striking, vocal, and built for endurance — the Siberian Husky demands an active outdoor lifestyle.",
+  "why_it_fits": {
+   "family": "Friendly and playful with children, Huskies thrive in active families who can commit to their intense exercise needs.",
+   "couple": "A breathtaking adventure companion for outdoorsy couples who run, hike, or explore year-round.",
+   "solo": "The ultimate athletic partner for highly active solo owners who welcome a dog that keeps up on any trail."
+  }
+ },
+ {
+  "id": "bernese-mountain-dog",
+  "slug": "bernese-mountain-dog",
+  "name": "Bernese Mountain Dog",
+  "emoji": "🦮",
+  "illustration_bg": [
+   "#F0F8FF",
+   "#D0E8FF"
+  ],
+  "size": "xlarge",
+  "activity_level": 3,
+  "space": 2,
+  "grooming": 4,
+  "experience_level": 2,
+  "good_with_kids": 5,
+  "size_preference": 5,
+  "lifestyle": 3,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "Calm, gentle, and majestic — the Bernese is a gentle giant who adores family life.",
+  "why_it_fits": {
+   "family": "Calm and patient, Berners are wonderful family dogs who are naturally gentle with children.",
+   "couple": "A majestic, laid-back companion for couples with space and a love of the outdoors.",
+   "solo": "A loyal, calming presence for solo owners who appreciate a quieter, devoted companion."
+  }
+ },
+ {
+  "id": "pomeranian",
+  "slug": "pomeranian",
+  "name": "Pomeranian",
+  "emoji": "🐾",
+  "illustration_bg": [
+   "#FFF0E0",
+   "#FFD8B0"
+  ],
+  "size": "small",
+  "activity_level": 3,
+  "space": 5,
+  "grooming": 4,
+  "experience_level": 1,
+  "good_with_kids": 3,
+  "size_preference": 1,
+  "lifestyle": 2,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "A lion in a teddy bear's body — alert, vivacious, and surprisingly bold.",
+  "why_it_fits": {
+   "family": "Best with older children — Pomeranians can be snappy if handled roughly but are loving with respectful kids.",
+   "couple": "A spirited, glamorous companion for active couples in any size home.",
+   "solo": "Bold and devoted — Poms form deep bonds with their primary person."
+  }
+ },
+ {
+  "id": "boston-terrier",
+  "slug": "boston-terrier",
+  "name": "Boston Terrier",
+  "emoji": "🐕",
+  "illustration_bg": [
+   "#F0F0F0",
+   "#E0E0E0"
+  ],
+  "size": "small",
+  "activity_level": 3,
+  "space": 5,
+  "grooming": 1,
+  "experience_level": 1,
+  "good_with_kids": 4,
+  "size_preference": 2,
+  "lifestyle": 1,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "The American Gentleman — polite, bright, and perfectly sized for city life.",
+  "why_it_fits": {
+   "family": "Gentle and playful, Boston Terriers adapt beautifully to family life in smaller spaces.",
+   "couple": "Smart and sociable, they're great company for apartment-dwelling couples.",
+   "solo": "Compact, loving, and low-maintenance — the ideal solo companion."
+  }
+ },
+ {
+  "id": "havanese",
+  "slug": "havanese",
+  "name": "Havanese",
+  "emoji": "🐶",
+  "illustration_bg": [
+   "#FFF8F0",
+   "#FFE8D0"
+  ],
+  "size": "small",
+  "activity_level": 3,
+  "space": 5,
+  "grooming": 4,
+  "experience_level": 1,
+  "good_with_kids": 5,
+  "size_preference": 2,
+  "lifestyle": 2,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "Cuba's national dog — silky, social, and born for apartment living.",
+  "why_it_fits": {
+   "family": "Sociable and gentle with kids, the Havanese adapts beautifully to busy family households.",
+   "couple": "A charming, low-exercise companion who thrives on attention and affection.",
+   "solo": "The Havanese forms strong bonds with their person and can develop separation anxiety if left alone too often."
+  }
+ },
+ {
+  "id": "shetland-sheepdog",
+  "slug": "shetland-sheepdog",
+  "name": "Shetland Sheepdog",
+  "emoji": "🐕",
+  "illustration_bg": [
+   "#FFF0F0",
+   "#FFD8D8"
+  ],
+  "size": "small",
+  "activity_level": 4,
+  "space": 3,
+  "grooming": 4,
+  "experience_level": 2,
+  "good_with_kids": 4,
+  "size_preference": 2,
+  "lifestyle": 3,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "The miniature Collie — brilliant, agile, and deeply devoted to their family.",
+  "why_it_fits": {
+   "family": "Loyal and gentle, Shelties are wonderful family dogs who thrive on involvement with their people.",
+   "couple": "An intelligent, agile companion for active couples who enjoy training and outdoor activities.",
+   "solo": "A devoted, responsive partner who bonds deeply and loves learning new things with their owner."
+  }
+ },
+ {
+  "id": "brittany",
+  "slug": "brittany",
+  "name": "Brittany",
+  "emoji": "🐕",
+  "illustration_bg": [
+   "#FFF8F0",
+   "#FFE8C8"
+  ],
+  "size": "medium",
+  "activity_level": 5,
+  "space": 1,
+  "grooming": 2,
+  "experience_level": 4,
+  "good_with_kids": 4,
+  "size_preference": 3,
+  "lifestyle": 5,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "Athletic, gentle, and versatile — the Brittany is a compact sporting dog with inexhaustible energy.",
+  "why_it_fits": {
+   "family": "Sweet-natured and energetic — Brittanys are great family dogs for highly active households.",
+   "couple": "An athletic, affectionate companion for outdoor-oriented couples who run, hike, or hunt.",
+   "solo": "An enthusiastic exercise partner who bonds deeply with their active solo owner."
+  }
+ },
+ {
+  "id": "border-collie",
+  "slug": "border-collie",
+  "name": "Border Collie",
+  "emoji": "🐕",
+  "illustration_bg": [
+   "#F0F8FF",
+   "#D8ECFF"
+  ],
+  "size": "medium",
+  "activity_level": 5,
+  "space": 1,
+  "grooming": 3,
+  "experience_level": 5,
+  "good_with_kids": 3,
+  "size_preference": 3,
+  "lifestyle": 5,
+  "wildcard_eligible": false,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "The most intelligent dog breed alive — but only for owners who can match their intensity.",
+  "why_it_fits": {
+   "family": "Best for active families with space who can provide significant exercise and mental stimulation.",
+   "couple": "Ideal for athletic, outdoor-oriented couples who want a brilliant companion for their adventures.",
+   "solo": "The ultimate partner for active solo owners — they'll run, hike, and train alongside you."
+  }
+ },
+ {
+  "id": "maltese",
+  "slug": "maltese",
+  "name": "Maltese",
+  "emoji": "🐕",
+  "illustration_bg": [
+   "#FAFAFA",
+   "#F5F5FF"
+  ],
+  "size": "small",
+  "activity_level": 2,
+  "space": 5,
+  "grooming": 4,
+  "experience_level": 1,
+  "good_with_kids": 3,
+  "size_preference": 1,
+  "lifestyle": 1,
+  "wildcard_eligible": false,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "Ancient, elegant, and fiercely devoted — the Maltese is a tiny dog with a huge personality.",
+  "why_it_fits": {
+   "family": "Best with older children due to their delicate size — they're loving companions in calmer households.",
+   "couple": "An elegant, low-exercise companion for couples who want a devoted lap dog.",
+   "solo": "Devoted and attentive — the Maltese lives to be your constant companion."
+  }
+ },
+ {
+  "id": "chihuahua",
+  "slug": "chihuahua",
+  "name": "Chihuahua",
+  "emoji": "🐾",
+  "illustration_bg": [
+   "#FFF0F8",
+   "#FFD8EC"
+  ],
+  "size": "small",
+  "activity_level": 2,
+  "space": 5,
+  "grooming": 1,
+  "experience_level": 2,
+  "good_with_kids": 2,
+  "size_preference": 1,
+  "lifestyle": 1,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "The world's smallest breed, but personality-wise one of the biggest — fiercely loyal to their person.",
+  "why_it_fits": {
+   "family": "Better with adults or older children — their tiny size and assertive personality don't mix well with rough-housing toddlers.",
+   "couple": "The ultimate purse dog — portable, low-cost, and utterly devoted to their couple.",
+   "solo": "A fiercely loyal one-person dog who will devotedly follow their solo owner everywhere."
+  }
+ },
+ {
+  "id": "labradoodle",
+  "slug": "labradoodle",
+  "name": "Labradoodle",
+  "emoji": "🐶",
+  "illustration_bg": [
+   "#FFF3D0",
+   "#F0E8FF"
+  ],
+  "size": "large",
+  "activity_level": 4,
+  "space": 2,
+  "grooming": 4,
+  "experience_level": 2,
+  "good_with_kids": 5,
+  "size_preference": 4,
+  "lifestyle": 4,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "The original doodle — a smart, friendly Lab–Poodle cross with a low-shedding coat and a love of activity.",
+  "why_it_fits": {
+   "family": "Patient, playful, and eager to please — a Labradoodle slots into a busy family that can give it real exercise.",
+   "couple": "Great for an active couple who want a trainable adventure buddy for hikes, runs, and weekends outdoors.",
+   "solo": "A devoted, highly trainable companion that keeps a solo owner moving and rarely leaves your side."
+  }
+ },
+ {
+  "id": "goldendoodle",
+  "slug": "goldendoodle",
+  "name": "Goldendoodle",
+  "emoji": "🐶",
+  "illustration_bg": [
+   "#FFF3D0",
+   "#FFE8C0"
+  ],
+  "size": "large",
+  "activity_level": 4,
+  "space": 2,
+  "grooming": 4,
+  "experience_level": 2,
+  "good_with_kids": 5,
+  "size_preference": 4,
+  "lifestyle": 4,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "A sunny, sociable Golden Retriever–Poodle cross that comes in everything from mini to standard sizes.",
+  "why_it_fits": {
+   "family": "One of the most family-friendly doodles — gentle, social, and endlessly patient with children.",
+   "couple": "A cheerful, trainable companion for a couple who want an outgoing dog for outings and travel.",
+   "solo": "Affectionate and people-focused — a Goldendoodle thrives with an owner who's around and active."
+  }
+ },
+ {
+  "id": "cavapoo",
+  "slug": "cavapoo",
+  "name": "Cavapoo",
+  "emoji": "🐶",
+  "illustration_bg": [
+   "#FFF0F5",
+   "#F0E8FF"
+  ],
+  "size": "small",
+  "activity_level": 3,
+  "space": 5,
+  "grooming": 4,
+  "experience_level": 1,
+  "good_with_kids": 5,
+  "size_preference": 2,
+  "lifestyle": 3,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "A small, gentle Cavalier–Poodle cross — affectionate, adaptable, and one of the fastest-growing designer breeds.",
+  "why_it_fits": {
+   "family": "Gentle enough for young children and small enough for any home — a sweet, easygoing first family dog.",
+   "couple": "An affectionate, low-drama companion that's happy with walks and cuddles in equal measure.",
+   "solo": "A devoted lap dog that adapts to apartment life and loves being wherever you are."
+  }
+ },
+ {
+  "id": "cockapoo",
+  "slug": "cockapoo",
+  "name": "Cockapoo",
+  "emoji": "🐶",
+  "illustration_bg": [
+   "#FFF6E0",
+   "#F0E8FF"
+  ],
+  "size": "small",
+  "activity_level": 4,
+  "space": 4,
+  "grooming": 4,
+  "experience_level": 2,
+  "good_with_kids": 4,
+  "size_preference": 2,
+  "lifestyle": 3,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "One of the original designer breeds — a happy, affectionate Cocker Spaniel–Poodle cross that's been bred since the 1960s.",
+  "why_it_fits": {
+   "family": "Friendly, playful, and adaptable — a Cockapoo fits family life and is sturdy enough for active kids.",
+   "couple": "An upbeat, trainable companion that's equally up for a walk or a night on the couch.",
+   "solo": "Affectionate and adaptable, especially the smaller varieties — a great apartment-friendly sidekick."
+  }
+ },
+ {
+  "id": "bernedoodle",
+  "slug": "bernedoodle",
+  "name": "Bernedoodle",
+  "emoji": "🐶",
+  "illustration_bg": [
+   "#F0E8FF",
+   "#E8DCFF"
+  ],
+  "size": "large",
+  "activity_level": 3,
+  "space": 2,
+  "grooming": 4,
+  "experience_level": 2,
+  "good_with_kids": 5,
+  "size_preference": 4,
+  "lifestyle": 3,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "A gentle Bernese Mountain Dog–Poodle cross prized for a calmer temperament and a much longer lifespan than the purebred Berner.",
+  "why_it_fits": {
+   "family": "Gentle, affectionate, and patient — a Bernedoodle brings Berner sweetness with Poodle trainability to family life.",
+   "couple": "A calm, devoted companion for a couple with the space and time for a larger dog.",
+   "solo": "Loyal and people-focused — best for a solo owner with room to spare and a flexible schedule."
+  }
+ },
+ {
+  "id": "cocker-spaniel",
+  "slug": "cocker-spaniel",
+  "name": "Cocker Spaniel",
+  "emoji": "🐶",
+  "illustration_bg": [
+   "#FFF6E0",
+   "#F5E0C0"
+  ],
+  "size": "small",
+  "activity_level": 3,
+  "space": 3,
+  "grooming": 4,
+  "experience_level": 2,
+  "good_with_kids": 4,
+  "size_preference": 2,
+  "lifestyle": 3,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "A gentle, eager-to-please sporting dog with a silky coat — and a Disney-famous face.",
+  "why_it_fits": {
+   "family": "Gentle and affectionate with children — a classic, mild-mannered family companion.",
+   "couple": "A sweet, sociable dog that's happy with daily walks and plenty of togetherness.",
+   "solo": "Devoted and people-oriented — a loving companion for an owner who's around often."
+  }
+ },
+ {
+  "id": "bichon-frise",
+  "slug": "bichon-frise",
+  "name": "Bichon Frise",
+  "emoji": "🐶",
+  "illustration_bg": [
+   "#FFFDF5",
+   "#F0E8FF"
+  ],
+  "size": "small",
+  "activity_level": 3,
+  "space": 5,
+  "grooming": 4,
+  "experience_level": 2,
+  "good_with_kids": 4,
+  "size_preference": 1,
+  "lifestyle": 3,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "A cheerful, cotton-ball companion with a low-shedding coat and a flair for charming everyone it meets.",
+  "why_it_fits": {
+   "family": "Playful, friendly, and small — a happy little companion that's great with gentle kids.",
+   "couple": "A sociable, cheerful dog that fits apartments and loves being part of everything.",
+   "solo": "Affectionate and adaptable — an ideal small companion for an owner who wants a buddy at home."
+  }
+ },
+ {
+  "id": "samoyed",
+  "slug": "samoyed",
+  "name": "Samoyed",
+  "emoji": "🐶",
+  "illustration_bg": [
+   "#FFFDF5",
+   "#E8F4FF"
+  ],
+  "size": "medium",
+  "activity_level": 4,
+  "space": 1,
+  "grooming": 4,
+  "experience_level": 4,
+  "good_with_kids": 4,
+  "size_preference": 3,
+  "lifestyle": 4,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "The smiling sled dog of Siberia — gentle, playful, and famous for a fluffy white coat that sheds spectacularly.",
+  "why_it_fits": {
+   "family": "Gentle and playful with kids — a friendly fluffball for an active family that can handle the coat and the energy.",
+   "couple": "A spirited, affectionate companion for an active couple who love the outdoors and cooler climates.",
+   "solo": "Loyal and social — best for a solo owner committed to daily exercise and a lot of brushing."
+  }
+ },
+ {
+  "id": "weimaraner",
+  "slug": "weimaraner",
+  "name": "Weimaraner",
+  "emoji": "🐶",
+  "illustration_bg": [
+   "#EFEFF2",
+   "#DCDCE4"
+  ],
+  "size": "large",
+  "activity_level": 5,
+  "space": 1,
+  "grooming": 1,
+  "experience_level": 4,
+  "good_with_kids": 3,
+  "size_preference": 4,
+  "lifestyle": 5,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "The sleek \"Gray Ghost\" — a striking, high-octane hunting dog that needs an active home and a real job.",
+  "why_it_fits": {
+   "family": "Best for active families with older kids — affectionate but far too energetic and bouncy for toddlers.",
+   "couple": "A superb partner for an athletic couple who run, hike, and want a dog that can keep up all day.",
+   "solo": "For a committed, active owner only — Weimaraners bond intensely and don't do well left alone or under-exercised."
+  }
+ },
+ {
+  "id": "vizsla",
+  "slug": "vizsla",
+  "name": "Vizsla",
+  "emoji": "🐶",
+  "illustration_bg": [
+   "#FFEFE0",
+   "#F5D8B8"
+  ],
+  "size": "medium",
+  "activity_level": 5,
+  "space": 1,
+  "grooming": 1,
+  "experience_level": 3,
+  "good_with_kids": 4,
+  "size_preference": 3,
+  "lifestyle": 5,
+  "wildcard_eligible": true,
+  "sponsored": false,
+  "last_updated": "2026-05",
+  "affiliate_link": "",
+  "description": "A rust-gold Hungarian pointer — affectionate, intensely athletic, and one of the most trainable sporting breeds.",
+  "why_it_fits": {
+   "family": "Excellent with active families — affectionate and playful, but needs hard daily exercise to be calm indoors.",
+   "couple": "A dream dog for an athletic couple who want a trainable, velcro companion for runs and hikes.",
+   "solo": "Great for an active solo owner who can meet the exercise needs — Vizslas crave company and hate being alone."
+  }
+ }
+]

@@ -22,6 +22,8 @@ interface MatchCardProps {
   answers?: QuizAnswers | null;
   /** The visitor named this breed in question 1: show the "You asked about this one" badge. */
   askedAbout?: boolean;
+  /** "Heads up" line for an asked-about breed that failed a rule-out (quiz v2). */
+  warning?: string | null;
 }
 
 const MEDAL_COLORS = ['#E0A800', '#94A3B8', '#B07800'];
@@ -45,6 +47,7 @@ export default function MatchCard({
   rank = 0,
   answers = null,
   askedAbout = false,
+  warning = null,
 }: MatchCardProps) {
   const animation = revealed ? `fadeInUp 0.5s ease both ${animationDelayMs}ms` : 'none';
   const explanation = answers ? explainMatch(breed, answers) : null;
@@ -179,6 +182,12 @@ export default function MatchCard({
             )}
           </div>
         )}
+
+      {warning && (
+        <p data-testid="asked-warning" style={{ color: 'var(--text-primary)', fontSize: '14px', lineHeight: 1.6, fontWeight: 600, margin: '0 0 10px' }}>
+          {warning}
+        </p>
+      )}
 
       {/* Blurb */}
       <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.6, marginBottom: reasons.length ? '14px' : '18px' }}>
