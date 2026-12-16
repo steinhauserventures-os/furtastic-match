@@ -40,9 +40,11 @@ export default function BreedProfile() {
     );
   }
 
-  const activityLabels = ['Very Low', 'Low', 'Moderate', 'High', 'Very High', 'Extreme'];
-  const groomingLabels = ['Minimal', 'Low', 'Moderate', 'High', 'Very High', 'Daily'];
-  const kidsLabels = ['Poor', 'Fair', 'Good', 'Very Good', 'Excellent', 'Exceptional'];
+  // Ratings run 1-5, so rating N shows label N-1.
+  const activityLabels = ['Very Low', 'Low', 'Moderate', 'High', 'Very High'];
+  const groomingLabels = ['Minimal', 'Low', 'Moderate', 'High', 'Very High'];
+  const kidsLabels = ['Poor', 'Fair', 'Good', 'Very Good', 'Excellent'];
+  const ratingLabel = (labels: string[], rating: number) => labels[rating - 1] ?? '';
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -110,9 +112,9 @@ export default function BreedProfile() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '16px' }}>
             {[
               { l: 'Size', v: breed.size.charAt(0).toUpperCase() + breed.size.slice(1), icon: Ruler },
-              { l: 'Energy', v: activityLabels[breed.activity_level], icon: Zap },
-              { l: 'Grooming', v: groomingLabels[breed.grooming], icon: Scissors },
-              { l: 'Kid-Friendly', v: kidsLabels[breed.good_with_kids], icon: Baby }
+              { l: 'Energy', v: ratingLabel(activityLabels, breed.activity_level), icon: Zap },
+              { l: 'Grooming', v: ratingLabel(groomingLabels, breed.grooming), icon: Scissors },
+              { l: 'Kid-Friendly', v: ratingLabel(kidsLabels, breed.good_with_kids), icon: Baby }
             ].map(t => (
               <div key={t.l} className="card" style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <div style={{ display: 'flex' }}><Icon icon={t.icon} size={24} color={BRAND_ACCENT} /></div>
