@@ -24,6 +24,8 @@ interface MatchCardProps {
   askedAbout?: boolean;
   /** "Heads up" line for an asked-about breed that failed a rule-out (quiz v2). */
   warning?: string | null;
+  /** "Heads up" line for a toy dog when young kids matter (2026-12-17). Can show with `warning`. */
+  toyCaution?: string | null;
 }
 
 const MEDAL_COLORS = ['#E0A800', '#94A3B8', '#B07800'];
@@ -48,6 +50,7 @@ export default function MatchCard({
   answers = null,
   askedAbout = false,
   warning = null,
+  toyCaution = null,
 }: MatchCardProps) {
   const animation = revealed ? `fadeInUp 0.5s ease both ${animationDelayMs}ms` : 'none';
   const explanation = answers ? explainMatch(breed, answers) : null;
@@ -186,6 +189,12 @@ export default function MatchCard({
       {warning && (
         <p data-testid="asked-warning" style={{ color: 'var(--text-primary)', fontSize: '14px', lineHeight: 1.6, fontWeight: 600, margin: '0 0 10px' }}>
           {warning}
+        </p>
+      )}
+
+      {toyCaution && (
+        <p data-testid="toy-caution" style={{ color: 'var(--text-primary)', fontSize: '14px', lineHeight: 1.6, fontWeight: 600, margin: '0 0 10px' }}>
+          {toyCaution}
         </p>
       )}
 

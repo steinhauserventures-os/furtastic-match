@@ -19,7 +19,7 @@ export const WEIGHTS = {
   space: 15,
   experience: 15,
   kidsMax: 15,
-  allergyMild: 10,
+  allergyMild: 20, // was 10 (v2); raised 2026-12-17 so mild-allergy top 3s skip shedding-4/5 breeds
   allergyReal: 20,
   grooming: 10,
   size: 10, // 0 when the visitor picked "any size"
@@ -31,7 +31,7 @@ export const PENALTIES = {
   energyBelow: 0.15, // per step the dog's energy is BELOW the household's
   spaceShort: 0.30, // per step the dog's apartment rating is under what the home needs
   experienceOver: 0.35, // per step the dog needs more experience than the owner has
-  allergyMild: 0.20, // per shedding step above ALLERGY_FREE_SHEDDING.mild
+  allergyMild: 0.30, // per shedding step above ALLERGY_FREE_SHEDDING.mild; was 0.20 (v2). Keep under 0.45 or a mild fit drops below a real one
   allergyReal: 0.30, // per shedding step above ALLERGY_FREE_SHEDDING.real
   groomingOver: 0.30, // per step the dog needs more grooming than offered
   sizeOutside: 0.40, // per size step outside the chosen range
@@ -71,6 +71,31 @@ export const RULE_OUT = {
 /** Never come up empty: loosen rules (in this order) until this many breeds survive. */
 export const MIN_SURVIVORS = 4;
 export const RELAX_ORDER: RuleId[] = ['size', 'experience']; // allergy and kids never loosen
+
+/**
+ * Tie-break (2026-12-17). Among breeds with the same shown score, the one whose
+ * needs sit closest to what the family offers ranks higher. Closeness adds up the
+ * gaps on the "limit" factors, in steps on the breed's own 1-5 scale:
+ *   space:      |breed.space - TIE_BREAK_SPACE_OFFERED[home]|
+ *   experience: |breed.experience_level - EXPERIENCE_MAX[owner]|
+ *   grooming:   |breed.grooming - grooming the family offers|
+ *   allergy:    shedding above ALLERGY_FREE_SHEDDING (mild/real only; shedding
+ *               less never counts against a dog for an allergy)
+ * A dog needing much LESS than the family offers is a gap too (except allergy).
+ * The shown score never changes; this only orders equal scores.
+ */
+export const TIE_BREAK_SPACE_OFFERED: Record<string, number> = {
+  apartment: 5, // the most apartment-friendly dogs use an apartment exactly
+  'house-no-yard': 3,
+  'house-yard': 2,
+  rural: 1, // dogs that need the most room
+};
+
+/** Toy dogs with young kids (2026-12-17): a "Heads up" line only, never a score change. */
+export const TOY_CAUTION = {
+  kidsSliderAtLeast: 60, // shown when the kids slider is at least this...
+  sizeAtMost: 1, // ...on a match whose size_preference is this or smaller
+} as const;
 
 // Only factors with a fit at or above this can be shown as "why this matched".
 const FULL_FIT = 1;
@@ -142,7 +167,8 @@ export interface Breed {
 // #3 spot if its score would rank lower) and gets a badge. `warning` is set
 // only on an asked-about breed that fails a rule-out. `score` equals `fit`
 // and is kept for older callers.
-export type Scored = Breed & { score: number; fit: number; asked: boolean; warning: WarningCode | null };
+// `toyCaution` is set on any shown match that gets the toy-dogs-with-kids line.
+export type Scored = Breed & { score: number; fit: number; asked: boolean; warning: WarningCode | null; toyCaution: boolean };
 export interface MatchResult {
   matches: Scored[];
   wildcard: Scored | null;
@@ -316,6 +342,24 @@ export function rawScore(breed: Breed, answers: QuizAnswers): number {
   return Math.max(0, Math.min(100, (100 * sum) / total));
 }
 
+/** Tie-break gap: how far the breed's needs sit from what the family offers (smaller = closer). */
+export function closenessGap(breed: Breed, answers: QuizAnswers): number {
+  const allergy = allergyOf(answers);
+  const space = Math.abs(breed.space - (TIE_BREAK_SPACE_OFFERED[answers.space] ?? TIE_BREAK_SPACE_OFFERED.rural));
+  const experience = Math.abs(breed.experience_level - (EXPERIENCE_MAX[answers.experience] ?? EXPERIENCE_MAX.first));
+  const grooming = Math.abs(breed.grooming - sliderToScale(answers.grooming));
+  const shed = allergy === 'none' ? 0 : Math.max(0, sheddingFor(breed, allergy) - ALLERGY_FREE_SHEDDING[allergy]);
+  return space + experience + grooming + shed;
+}
+
+/** True when this breed gets the toy-dogs-with-kids "Heads up" line for these answers. */
+export function toyCautionFor(breed: Breed, answers: QuizAnswers): boolean {
+  return answers.kids >= TOY_CAUTION.kidsSliderAtLeast && breed.size_preference <= TOY_CAUTION.sizeAtMost;
+}
+
+/** The toy-dogs-with-kids line (same "Heads up" style). */
+export const TOY_CAUTION_TEXT = 'Heads up: very small dogs can get hurt by rough play, so supervise young kids closely.';
+
 /** The 0-100 fit score shown on the page: round(100 × weighted average of the factor fits). */
 export function scoreBreed(breed: Breed, answers: QuizAnswers): number {
   return Math.round(rawScore(breed, answers));
@@ -446,14 +490,13 @@ export function runMatchingEngine(answers: QuizAnswers, breedList?: Breed[]): Ma
     const asked = askedIds.has(b.id);
     const stillFailed = failedById.get(b.id)!.filter((r) => active.has(r));
     const warning = asked ? warningFor(b, answers, stillFailed) : null;
-    return { ...b, score: fit, fit, asked, warning };
+    return { ...b, score: fit, fit, asked, warning, toyCaution: toyCautionFor(b, answers) };
   });
-  // Sort by fit, highest first. Equal rounded scores go to the higher
-  // unrounded score; exact ties keep the data file's order (roughly AKC
-  // popularity). Sense check 2026-12-15: this settles some ties at the #3
-  // cut-off, but about 30% of answer sets still have an exact tie there, so the
-  // file order decides them. Open for Chuck (see the v2 build report).
-  scored.sort((a, b) => b.fit - a.fit || raw.get(b.id)! - raw.get(a.id)!);
+  // Sort by fit (the shown score), highest first. Equal shown scores go to the
+  // breed closest to what the family offers (closenessGap, 2026-12-17), then to
+  // the higher unrounded score, then to the data file's order.
+  const gap = new Map(breeds.map((b) => [b.id, closenessGap(b, answers)]));
+  scored.sort((a, b) => b.fit - a.fit || gap.get(a.id)! - gap.get(b.id)! || raw.get(b.id)! - raw.get(a.id)!);
   const pool = scored.filter(passes);
 
   // Asked-about breeds always stay in the top 3, even one that fails a
@@ -481,13 +524,15 @@ export function runMatchingEngine(answers: QuizAnswers, breedList?: Breed[]): Ma
 // visitor asked about) was added in batch 2; links without it show no badge.
 // The 7th element (2026-12-15, quiz v2) is an object, written only when there
 // is something to say: { a: 'mild'|'real' (allergy), x: 1 (rules loosened),
-// w: { breedId: WarningCode } }. Links without it read as allergy 'none',
+// w: { breedId: WarningCode }, t: [breedId] (toy-dogs-with-kids line, 2026-12-17) }. Links without it read as allergy 'none',
 // not loosened, no warnings. When it is written, the 6th is always written too
 // (as [] if nobody was asked about) so positions never shift.
 export interface ResultExtras {
   allergy?: Allergy;
   relaxed?: boolean;
   warnings?: Record<string, WarningCode>;
+  /** Ids of shown matches that get the toy-dogs-with-kids line (2026-12-17). */
+  toyCaution?: string[];
 }
 
 export function encodeResults(
@@ -502,6 +547,7 @@ export function encodeResults(
   if (extras?.allergy && extras.allergy !== 'none') extra.a = extras.allergy;
   if (extras?.relaxed) extra.x = 1;
   if (extras?.warnings && Object.keys(extras.warnings).length) extra.w = extras.warnings;
+  if (extras?.toyCaution && extras.toyCaution.length) extra.t = extras.toyCaution;
   const hasExtra = Object.keys(extra).length > 0;
   if (fits) arr.push(fits);
   if (fits && ((askedIds && askedIds.length) || hasExtra)) arr.push(askedIds ?? []);
@@ -522,6 +568,7 @@ export function decodeResults(hash: string): {
   allergy: Allergy;
   relaxed: boolean;
   warnings: Record<string, WarningCode>;
+  toyCaution: string[];
 } {
   try {
     const arr = JSON.parse(atob(hash)) as unknown[];
@@ -542,9 +589,10 @@ export function decodeResults(hash: string): {
       allergy: ex.a === 'mild' || ex.a === 'real' ? ex.a : 'none',
       relaxed: ex.x === 1,
       warnings,
+      toyCaution: Array.isArray(ex.t) ? (ex.t as unknown[]).filter((x): x is string => typeof x === 'string') : [],
     };
   } catch {
-    return { matchIds: [], wildcardId: null, fits: null, askedIds: [], allergy: 'none', relaxed: false, warnings: {} };
+    return { matchIds: [], wildcardId: null, fits: null, askedIds: [], allergy: 'none', relaxed: false, warnings: {}, toyCaution: [] };
   }
 }
 

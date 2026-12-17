@@ -13,7 +13,7 @@ import SponsorCard from '../components/SponsorCard';
 import BreedImage from '../components/BreedImage';
 import Icon from '../components/Icon';
 import { trackEvent } from '../lib/analytics';
-import { decodeResults, getBreedById, warningText, Breed, QuizAnswers, Allergy, WarningCode } from '../lib/matchingEngine';
+import { decodeResults, getBreedById, warningText, TOY_CAUTION_TEXT, Breed, QuizAnswers, Allergy, WarningCode } from '../lib/matchingEngine';
 
 // Shown above the matches for a mild or real allergy. Word for word from the
 // matching-method spec (fm-matching-method-v2.md); the results email carries the same note.
@@ -30,6 +30,7 @@ export default function Results() {
   const [allergy, setAllergy] = useState<Allergy>('none');
   const [relaxed, setRelaxed] = useState(false);
   const [warnings, setWarnings] = useState<Record<string, WarningCode>>({});
+  const [toyIds, setToyIds] = useState<string[]>([]);
   // T1: matches reveal immediately after the loader — no manual reveal wall.
   // Kept as state (true) so the existing `revealed ? fadeInUp : 'none'` card
   // stagger animations still fire from mount.
@@ -80,6 +81,7 @@ export default function Results() {
       setAllergy(decoded.allergy);
       setRelaxed(decoded.relaxed);
       setWarnings(decoded.warnings);
+      setToyIds(decoded.toyCaution);
       setAskedIds(decodedAsked);
       const m = matchIds.map(id => getBreedById(id)).filter(Boolean) as Breed[];
       setMatches(m);
@@ -152,6 +154,7 @@ export default function Results() {
                   fitPercent={fits?.matches[i] ?? null}
                   askedAbout={askedIds.includes(breed.id)}
                   warning={askedIds.includes(breed.id) && warnings[breed.id] ? warningText(breed, warnings[breed.id]) : null}
+                  toyCaution={toyIds.includes(breed.id) ? TOY_CAUTION_TEXT : null}
                   revealed={revealed}
                   animationDelayMs={i * 400 + 100}
                   answers={answers}
@@ -172,6 +175,7 @@ export default function Results() {
                 breed={wildcard}
                 isWildcard
                 fitPercent={fits?.wildcard ?? null}
+                toyCaution={toyIds.includes(wildcard.id) ? TOY_CAUTION_TEXT : null}
                 revealed={revealed}
                 animationDelayMs={1400}
                 answers={answers}

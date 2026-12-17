@@ -84,6 +84,7 @@ export default function Quiz() {
           allergy: result.allergy,
           relaxed: result.relaxed,
           warnings: Object.fromEntries(result.matches.filter(m => m.warning).map(m => [m.id, m.warning!])),
+          toyCaution: [...result.matches, ...(result.wildcard ? [result.wildcard] : [])].filter(m => m.toyCaution).map(m => m.id),
         }
       );
 

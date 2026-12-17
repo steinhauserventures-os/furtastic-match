@@ -3,11 +3,13 @@
 // Exits 1 if any required check fails. Must pass before every deploy that
 // touches src/lib/matchingEngine.ts or src/data/breeds.json.
 //
-// old/ holds the engine and breed data exactly as they were at commit 411f4cb
-// (before v2), so the "old" column is the real old behaviour.
+// Tuning, 2026-12-17: the family table now compares the v2 engine as shipped
+// (old/matchingEngine.v2.ts, same breed data) with the current engine, and
+// checks were added for the tie-break, the mild-allergy lean and the toy line.
+// (old/matchingEngine.old.ts is the pre-v2 engine from 411f4cb, kept for history.)
 import { writeFileSync } from 'node:fs';
 import * as NEW from '../../src/lib/matchingEngine';
-import * as OLD from './old/matchingEngine.old';
+import * as OLD from './old/matchingEngine.v2';
 import type { Breed, QuizAnswers, Allergy } from '../../src/lib/matchingEngine';
 
 type Family = {
@@ -130,13 +132,17 @@ for (const f of FAMILIES) {
     if (f.never.includes(b.id)) fail(`${f.name}: ${b.name} must never appear`);
     if (NEW.allergyOf(f.answers) === 'real' && NEW.sheddingFor(b, 'real') >= 4) fail(`${f.name}: ${b.name} sheds ${NEW.sheddingFor(b, 'real')} with a real allergy`);
   }
+  for (const b of nr.matches) {
+    if (!b.asked && NEW.allergyOf(f.answers) === 'mild' && NEW.sheddingFor(b, 'mild') >= 4) fail(`${f.name}: ${b.name} sheds ${NEW.sheddingFor(b, 'mild')} in a mild-allergy top 3`);
+  }
   for (const b of nr.matches.filter((m) => m.asked)) {
     const ruled = NEW.failedRules(b, f.answers).length > 0;
     if (ruled && !b.warning) fail(`${f.name}: asked-about ${b.name} fails a rule-out but has no warning`);
     if (!ruled && b.warning) fail(`${f.name}: asked-about ${b.name} has a warning but fails no rule`);
   }
-  const newCol = nr.matches.map((m) => `${fmt(m)}${m.asked ? ' (asked' + (m.warning ? ', ⚠ ' + m.warning : '') + ')' : ''}`).join(' · ') + ` · wildcard ${fmt(nr.wildcard)}`;
-  const oldCol = or.matches.map((m: any) => fmt(m)).join(' · ') + ` · wildcard ${fmt(or.wildcard as any)}`;
+  const tag = (m: any) => `${m.asked ? ' (asked' + (m.warning ? ', ⚠ ' + m.warning : '') + ')' : ''}${m.toyCaution ? ' (toy line)' : ''}`;
+  const newCol = nr.matches.map((m) => `${fmt(m)}${tag(m)}`).join(' · ') + ` · wildcard ${fmt(nr.wildcard)}${nr.wildcard ? tag(nr.wildcard) : ''}`;
+  const oldCol = or.matches.map((m: any) => `${fmt(m)}${m.asked ? ' (asked' + (m.warning ? ', ⚠ ' + m.warning : '') + ')' : ''}`).join(' · ') + ` · wildcard ${fmt(or.wildcard as any)}`;
   rows.push(`| ${f.name} | ${oldCol} | ${newCol}${nr.relaxed ? ' (loosened)' : ''} |`);
 }
 
@@ -159,6 +165,8 @@ const KIDS = [0, 30, 60, 100];
 const ALLERGIES: Allergy[] = ['real', 'mild', 'none'];
 
 const counts: Record<string, number> = {};
+const top3: Record<string, number> = {};
+let tieAtCut = 0;
 const bump = (k: string) => { counts[k] = (counts[k] ?? 0) + 1; };
 let combos = 0;
 const sc = (b: Breed, a: QuizAnswers) => NEW.scoreBreed(b, a);
@@ -173,6 +181,35 @@ for (const size of SIZES) for (const kids of KIDS) for (const allergy of ALLERGI
   const r = NEW.runMatchingEngine(a);
   if (r.matches.length !== 3) { bump('three-matches'); fail(`3 matches: got ${r.matches.length} for ${JSON.stringify(a)}`); }
   if (r.relaxed) bump('relaxed-in-grid');
+  for (const m of r.matches) top3[m.name] = (top3[m.name] ?? 0) + 1;
+  // Fix 1: order is shown score, then closeness. Within the top 3, and between #3
+  // and every breed left out that passes the rule-outs.
+  if (!r.relaxed) {
+    const g = (b: Breed) => NEW.closenessGap(b, a);
+    for (let i = 0; i + 1 < r.matches.length; i++) {
+      const x = r.matches[i], y = r.matches[i + 1];
+      if (x.fit < y.fit || (x.fit === y.fit && g(x) > g(y))) { bump('tie-order'); fail(`tie order: ${x.name} before ${y.name} ${JSON.stringify(a)}`); }
+    }
+    const third = r.matches[2];
+    const ids = new Set(r.matches.map((m) => m.id));
+    let tiedHere = false;
+    for (const b of breeds) {
+      if (ids.has(b.id) || NEW.failedRules(b, a).length) continue;
+      const f = NEW.scoreBreed(b, a);
+      if (f > third.fit || (f === third.fit && g(b) < g(third))) { bump('tie-order'); fail(`tie cut: ${b.name} should beat ${third.name} ${JSON.stringify(a)}`); }
+      if (f === third.fit && g(b) === g(third)) tiedHere = true;
+    }
+    if (tiedHere) tieAtCut++;
+  }
+  // Fix 2: a mild allergy keeps shedding-4/5 breeds out of the top 3 (asked breeds and the wildcard exempt).
+  if (allergy === 'mild') for (const m of r.matches) {
+    if (!m.asked && NEW.sheddingFor(m, 'mild') >= 4) { bump('mild-top3-shedding'); fail(`mild allergy top 3 shows ${m.name}: ${JSON.stringify(a)}`); }
+  }
+  // Fix 3: the toy line is set exactly when kids >= 60 and the breed is size 1, on every shown match.
+  for (const m of [...r.matches, ...(r.wildcard ? [r.wildcard] : [])]) {
+    const want = kids >= NEW.TOY_CAUTION.kidsSliderAtLeast && m.size_preference <= NEW.TOY_CAUTION.sizeAtMost;
+    if (m.toyCaution !== want) { bump('toy-line'); fail(`toy line ${m.toyCaution} for ${m.name} ${JSON.stringify(a)}`); }
+  }
   for (const b of [...r.matches, ...(r.wildcard ? [r.wildcard] : [])]) {
     if (allergy === 'real' && NEW.sheddingFor(b, 'real') >= 4) { bump('allergy-top'); fail(`real allergy shows ${b.name}: ${JSON.stringify(a)}`); }
   }
@@ -190,6 +227,11 @@ for (const size of SIZES) for (const kids of KIDS) for (const allergy of ALLERGI
   }
   for (const b of breeds) {
     const s = sc(b, a);
+    // Fix 1 and 3 never change a shown score: with no allergy or a real one, every score equals v2's.
+    // (A mild allergy changes scores by design: Fix 2.)
+    if (allergy !== 'mild' && OLD.scoreBreed(b as any, a as any) !== s) { bump('score-unchanged'); fail(`score changed vs v2: ${b.name} ${OLD.scoreBreed(b as any, a as any)} → ${s} ${JSON.stringify(a)}`); }
+    // A mild allergy never rules a breed out.
+    if (allergy === 'mild' && NEW.failedRules(b, a).includes('allergy')) { bump('mild-ruleout'); fail(`mild allergy rules out ${b.name}`); }
     // Grooming more never lowers a score.
     const gi = GROOM.indexOf(grooming);
     if (gi < GROOM.length - 1 && sc(b, { ...a, grooming: GROOM[gi + 1] }) < s) { bump('grooming'); fail(`grooming: ${b.name} ${JSON.stringify(a)}`); }
@@ -241,6 +283,11 @@ for (const size of SIZES) for (const kids of KIDS) for (const allergy of ALLERGI
   const h = NEW.encodeResults(['poodle', 'beagle', 'golden-retriever'], 'vizsla', [80, 70, 60, 50], [], { allergy: 'real', relaxed: true, warnings: { 'golden-retriever': 'allergy' } });
   const d = NEW.decodeResults(h);
   if (d.allergy !== 'real' || !d.relaxed || d.warnings['golden-retriever'] !== 'allergy' || d.askedIds.length !== 0) fail('new link does not round-trip');
+  if (d.toyCaution.length !== 0) fail('a link without t should decode with no toy lines');
+  const ht = NEW.encodeResults(['yorkshire-terrier', 'beagle', 'boxer'], 'maltese', [90, 80, 70, 60], [], { toyCaution: ['yorkshire-terrier', 'maltese'] });
+  const dt = NEW.decodeResults(ht);
+  if (dt.toyCaution.join() !== 'yorkshire-terrier,maltese' || dt.askedIds.length !== 0) fail('toy-line link does not round-trip');
+  for (const h of [old4, old6]) if (NEW.decodeResults(h).toyCaution.length !== 0) fail('old link decodes with a toy line');
   const plain = NEW.encodeResults(['poodle', 'beagle', 'boxer'], 'vizsla', [80, 70, 60, 50], [], { allergy: 'none' });
   if (JSON.parse(atob(plain)).length !== 5) fail('a no-allergy link should stay 5 items');
 }
@@ -257,15 +304,19 @@ for (const f of FAMILIES) {
 
 // ----- Output -----
 const md: string[] = [];
-md.push(`## Test families: old engine vs new engine`, '');
+md.push(`## Test families: before vs after the 2026-12-17 tuning`, '');
 md.push(`Scores are the 0-100 fit. "asked" = the breed typed in question 1; ⚠ = it failed a rule-out and shows a "Heads up" line.`, '');
-md.push(`| Family | Old: top 3 · wildcard | New: top 3 · wildcard |`, `|---|---|---|`, ...rows, '');
+md.push(`| Family | Before (v2, 2026-12-15): top 3 · wildcard | After (tuning, 2026-12-17): top 3 · wildcard |`, `|---|---|---|`, ...rows, '');
 md.push(`## Fairness checks`, '');
 md.push(`Grid: ${combos} answer combinations × ${breeds.length} breeds.`, '');
 md.push(`| Check | Breaks |`, `|---|---|`);
-for (const k of ['grooming', 'experience', 'space', 'allergy-fit', 'allergy-ruleouts', 'allergy-top', 'allergy-top-asked', 'asked-rule-break', 'three-matches', 'three-matches-asked']) md.push(`| ${k} | ${counts[k] ?? 0} |`);
+for (const k of ['grooming', 'experience', 'space', 'allergy-fit', 'allergy-ruleouts', 'allergy-top', 'allergy-top-asked', 'asked-rule-break', 'three-matches', 'three-matches-asked', 'score-unchanged', 'tie-order', 'mild-top3-shedding', 'mild-ruleout', 'toy-line']) md.push(`| ${k} | ${counts[k] ?? 0} |`);
 md.push(`| allergy-score-literal (reported, see report) | ${counts['allergy-score-literal'] ?? 0} |`);
-md.push(`| relaxed-in-grid (how often rules had to loosen) | ${counts['relaxed-in-grid'] ?? 0} |`, '');
+md.push(`| relaxed-in-grid (how often rules had to loosen) | ${counts['relaxed-in-grid'] ?? 0} |`);
+md.push(`| answer sets still tied at the #3 cut after closeness (unrounded score, then file order, decides; reported) | ${tieAtCut} |`, '');
+md.push(`## Top-3 spread in the test grid (reported, not failed)`, '', `| Breed | Top-3 places | Share of ${combos} |`, `|---|---|---|`);
+for (const b of breeds.map((x) => x.name).sort((x, y) => (top3[y] ?? 0) - (top3[x] ?? 0))) md.push(`| ${b} | ${top3[b] ?? 0} | ${(100 * (top3[b] ?? 0) / combos).toFixed(1)}% |`);
+md.push('');
 md.push(failures.length ? `**FAILED: ${failures.length}**\n\n` + failures.slice(0, 40).map((f) => `- ${f}`).join('\n') : '**All required checks passed.**');
 const out = md.join('\n');
 const mdArg = process.argv.indexOf('--md');
