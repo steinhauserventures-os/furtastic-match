@@ -829,7 +829,7 @@ export const breedContent: Record<string, BreedLongForm> = {
         h2: 'Grooming and shedding',
         body: [
           `The double coat is thick, weather-resistant, and sheds significantly — steadily year-round and heavily twice a year during seasonal coat blowouts. During blow-out periods (typically spring and fall), the undercoat comes out in dramatic quantities; daily brushing with an undercoat rake is the only way to manage it without the coat matting against the skin.`,
-          `The rest of the year, brushing two to three times a week keeps the coat in good condition and reduces the ambient fur level in your home. Professional grooming a few times a year helps during blowouts. One thing not to do: shave a Husky. The double coat protects against both cold and summer heat; shaving disrupts the coat structure and can slow regrowth, often permanently.`,
+          `The rest of the year, grooming is light: a weekly brushing keeps the coat healthy (more often cuts down the fur around your home), and the American Kennel Club notes Huskies are naturally clean and often need only a few baths a year. One thing not to do: shave a Husky. The double coat protects against both cold and summer heat; shaving disrupts the coat structure and can slow regrowth, often permanently.`,
         ],
       },
       {
@@ -862,7 +862,7 @@ export const breedContent: Record<string, BreedLongForm> = {
       },
       {
         q: 'Do Huskies shed a lot?',
-        a: `Yes, heavily — year-round, with two major seasonal blowouts. Brushing 2–3 times a week helps, and during blowouts, daily grooming is necessary to manage the coat and prevent matting.`,
+        a: `Yes, heavily — year-round, with two major seasonal blowouts. Weekly brushing keeps the coat healthy the rest of the year, but during blowouts, daily grooming is necessary to manage the coat and prevent matting.`,
       },
       {
         q: 'Can a Husky live in a warm climate?',
@@ -1201,7 +1201,7 @@ export const breedContent: Record<string, BreedLongForm> = {
       {
         h2: 'Exercise and energy needs',
         body: [
-          `Daily exercise needs are modest: 30 to 45 minutes of walking and play covers most Chihuahuas comfortably. Much of this can happen indoors — chasing a toy through an apartment is real exercise for a four-pound dog. That said, daily outdoor time is important for mental stimulation and socialization, and skipping it leads to excess energy expressed as anxiety and barking.`,
+          `Chihuahuas are lively: the American Kennel Club rates their energy high and says they love to run and play. But a dog this small burns off most of that energy in a very small space, so daily exercise needs are modest: 30 to 45 minutes of walking and play covers most Chihuahuas comfortably. Much of this can happen indoors — chasing a toy through an apartment is real exercise for a four-pound dog. That said, daily outdoor time is important for mental stimulation and socialization, and skipping it leads to excess energy expressed as anxiety and barking.`,
           `Despite their size, Chihuahuas enjoy and benefit from real training. They're intelligent and can learn a large vocabulary of commands, do well in trick training, and sometimes surprise owners in formal obedience competition. Training also gives a Chihuahua a framework for confident behavior in situations that might otherwise trigger fearfulness — a well-trained Chihuahua is a markedly calmer Chihuahua.`,
         ],
       },
