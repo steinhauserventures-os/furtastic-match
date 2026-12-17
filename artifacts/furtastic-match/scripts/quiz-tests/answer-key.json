@@ -1,0 +1,3039 @@
+{
+ "about": "Answer key for the quiz pressure test (part A). Written blind on 2026-12-17 by a separate subagent that saw only the breed ratings (breeds.json fields: energy, space, grooming, shedding, experience, kids, size, description) and the 30 families' answers in plain words. It did not see the engine, any results, or the tuning goals. Committed before the two-sided scoring change. Families 1-20 match run-tests.ts; 21-30 are the brief's 'plain sense' families. Pass: at least 2 of the shown top 3 are good, none are wrong; a breed asked about in question 1 is neutral.",
+ "families": [
+  {
+   "id": 1,
+   "name": "1. First-timers, apartment, toddler, real allergy",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "family",
+    "activity": 40,
+    "space": "apartment",
+    "grooming": 40,
+    "experience": "first",
+    "size": "small",
+    "kids": 100,
+    "allergy": "real"
+   },
+   "good": [
+    {
+     "id": "yorkshire-terrier",
+     "reason": "shedding 1, kids 5, experience 1, space 5; real allergy, toddler non-negotiable, first-timers in an apartment"
+    },
+    {
+     "id": "cavapoo",
+     "reason": "shedding 2 (varies, up to 2), kids 5, experience 1, space 5; real allergy, toddler non-negotiable, first-timers in an apartment"
+    },
+    {
+     "id": "havanese",
+     "reason": "shedding 2, kids 5, experience 1, space 5; real allergy, toddler non-negotiable, first-timers in an apartment"
+    },
+    {
+     "id": "shih-tzu",
+     "reason": "shedding 1, kids 4, experience 1, space 5; real allergy, toddler non-negotiable, first-timers in an apartment"
+    },
+    {
+     "id": "bichon-frise",
+     "reason": "shedding 1, kids 4, experience 2, space 5; real allergy, toddler non-negotiable, first-timers in an apartment"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "labrador-retriever",
+     "reason": "shedding 4, size 4 (large), space 2; real allergy, small dog wanted, apartment"
+    },
+    {
+     "id": "golden-retriever",
+     "reason": "shedding 4, size 4 (large), space 2; real allergy, small dog wanted, apartment"
+    },
+    {
+     "id": "german-shepherd",
+     "reason": "shedding 4, size 4 (large), space 2; real allergy, small dog wanted, apartment"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "shedding 4, size 4 (large), space 2; real allergy, small dog wanted, apartment"
+    },
+    {
+     "id": "bernese-mountain-dog",
+     "reason": "shedding 5, size 5 (xlarge), space 2; real allergy, small dog wanted, apartment"
+    },
+    {
+     "id": "labradoodle",
+     "reason": "shedding 3 (varies, up to 4), size 4 (large), space 2; real allergy, small dog wanted, apartment"
+    },
+    {
+     "id": "goldendoodle",
+     "reason": "shedding 3 (varies, up to 4), size 4 (large), space 2; real allergy, small dog wanted, apartment"
+    },
+    {
+     "id": "bernedoodle",
+     "reason": "shedding 3 (varies, up to 5), size 4 (large), space 2; real allergy, small dog wanted, apartment"
+    },
+    {
+     "id": "pembroke-welsh-corgi",
+     "reason": "shedding 4, energy 4; real allergy; household is a gentle walker"
+    },
+    {
+     "id": "siberian-husky",
+     "reason": "shedding 4, energy 5; real allergy; household is a gentle walker"
+    },
+    {
+     "id": "border-collie",
+     "reason": "experience 5, kids 3, space 1; first-timers with a toddler, apartment"
+    },
+    {
+     "id": "rottweiler",
+     "reason": "experience 5, kids 3, space 2; first-timers with a toddler, apartment"
+    },
+    {
+     "id": "australian-shepherd",
+     "reason": "energy 5, space 1, experience 4; gentle-walker first-timers in an apartment"
+    },
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "energy 5, space 1, experience 4; gentle-walker first-timers in an apartment"
+    },
+    {
+     "id": "brittany",
+     "reason": "energy 5, space 1, experience 4; gentle-walker first-timers in an apartment"
+    },
+    {
+     "id": "vizsla",
+     "reason": "energy 5, space 1, experience 3; gentle-walker first-timers in an apartment"
+    },
+    {
+     "id": "weimaraner",
+     "reason": "energy 5, space 1, experience 4; gentle-walker first-timers in an apartment"
+    },
+    {
+     "id": "samoyed",
+     "reason": "energy 4, space 1, experience 4; gentle-walker first-timers in an apartment"
+    },
+    {
+     "id": "great-dane",
+     "reason": "size 5 (xlarge), space 2; small dog wanted, apartment"
+    },
+    {
+     "id": "boxer",
+     "reason": "size 4 (large), space 2; small dog wanted, apartment"
+    },
+    {
+     "id": "chihuahua",
+     "reason": "kids 2; toddler, kids non-negotiable"
+    },
+    {
+     "id": "dachshund",
+     "reason": "kids 3, experience 3; toddler non-negotiable, first-timers"
+    },
+    {
+     "id": "beagle",
+     "reason": "energy 4, experience 3, shedding 3; gentle-walker first-timers with a real allergy"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "2. Seasoned, rural, very active, no kids",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "solo",
+    "activity": 100,
+    "space": "rural",
+    "grooming": 40,
+    "experience": "seasoned",
+    "size": "any",
+    "kids": 0,
+    "allergy": "none"
+   },
+   "good": [
+    {
+     "id": "border-collie",
+     "reason": "energy 5, space 1, experience 5; seasoned owner, rural, trail-runner active (100)"
+    },
+    {
+     "id": "australian-shepherd",
+     "reason": "energy 5, space 1, experience 4; seasoned owner, rural, trail-runner active (100)"
+    },
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "energy 5, space 1, experience 4; seasoned owner, rural, trail-runner active (100)"
+    },
+    {
+     "id": "vizsla",
+     "reason": "energy 5, space 1, experience 3; seasoned owner, rural, trail-runner active (100)"
+    },
+    {
+     "id": "weimaraner",
+     "reason": "energy 5, space 1, experience 4; seasoned owner, rural, trail-runner active (100)"
+    },
+    {
+     "id": "brittany",
+     "reason": "energy 5, space 1, experience 4; seasoned owner, rural, trail-runner active (100)"
+    },
+    {
+     "id": "siberian-husky",
+     "reason": "energy 5, space 1, experience 4; seasoned owner, rural, trail-runner active (100)"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "basset-hound",
+     "reason": "energy 1, space 4; seasoned owner, rural, trail-runner active (100); plainly too little dog"
+    },
+    {
+     "id": "bulldog",
+     "reason": "energy 2, space 5; seasoned owner, rural, trail-runner active (100); plainly too little dog"
+    },
+    {
+     "id": "french-bulldog",
+     "reason": "energy 2, space 5; seasoned owner, rural, trail-runner active (100); plainly too little dog"
+    },
+    {
+     "id": "shih-tzu",
+     "reason": "energy 2, space 5; seasoned owner, rural, trail-runner active (100); plainly too little dog"
+    },
+    {
+     "id": "maltese",
+     "reason": "energy 2, space 5; seasoned owner, rural, trail-runner active (100); plainly too little dog"
+    },
+    {
+     "id": "chihuahua",
+     "reason": "size 1 (small), space 5; seasoned owner, rural, trail-runner active (100); an apartment lap dog misses what they want"
+    },
+    {
+     "id": "pomeranian",
+     "reason": "size 1 (small), space 5; seasoned owner, rural, trail-runner active (100); an apartment lap dog misses what they want"
+    },
+    {
+     "id": "yorkshire-terrier",
+     "reason": "size 1 (small), space 5; seasoned owner, rural, trail-runner active (100); an apartment lap dog misses what they want"
+    },
+    {
+     "id": "cavalier-king-charles-spaniel",
+     "reason": "size 2 (small), space 5; seasoned owner, rural, trail-runner active (100); an apartment lap dog misses what they want"
+    },
+    {
+     "id": "havanese",
+     "reason": "size 2 (small), space 5; seasoned owner, rural, trail-runner active (100); an apartment lap dog misses what they want"
+    },
+    {
+     "id": "bichon-frise",
+     "reason": "size 1 (small), space 5; seasoned owner, rural, trail-runner active (100); an apartment lap dog misses what they want"
+    },
+    {
+     "id": "cavapoo",
+     "reason": "size 2 (small), space 5; seasoned owner, rural, trail-runner active (100); an apartment lap dog misses what they want"
+    },
+    {
+     "id": "boston-terrier",
+     "reason": "size 2 (small), space 5; seasoned owner, rural, trail-runner active (100); an apartment lap dog misses what they want"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "3. Retirees, apartment, low energy",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "couple",
+    "activity": 10,
+    "space": "apartment",
+    "grooming": 50,
+    "experience": "some",
+    "size": "small",
+    "kids": 0,
+    "allergy": "none"
+   },
+   "good": [
+    {
+     "id": "french-bulldog",
+     "reason": "energy 2, space 5, size 2 (small); couch-potato couple in an apartment wanting a small dog"
+    },
+    {
+     "id": "shih-tzu",
+     "reason": "energy 2, space 5, size 2 (small); couch-potato couple in an apartment wanting a small dog"
+    },
+    {
+     "id": "maltese",
+     "reason": "energy 2, space 5, size 1 (small); couch-potato couple in an apartment wanting a small dog"
+    },
+    {
+     "id": "cavalier-king-charles-spaniel",
+     "reason": "energy 3, space 5, size 2 (small); low-energy couple in an apartment wanting a small dog"
+    },
+    {
+     "id": "boston-terrier",
+     "reason": "energy 3, space 5, size 2 (small); low-energy couple in an apartment wanting a small dog"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "border-collie",
+     "reason": "energy 5, space 1; couch-potato household (10) in an apartment"
+    },
+    {
+     "id": "australian-shepherd",
+     "reason": "energy 5, space 1; couch-potato household (10) in an apartment"
+    },
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "energy 5, space 1; couch-potato household (10) in an apartment"
+    },
+    {
+     "id": "brittany",
+     "reason": "energy 5, space 1; couch-potato household (10) in an apartment"
+    },
+    {
+     "id": "siberian-husky",
+     "reason": "energy 5, space 1; couch-potato household (10) in an apartment"
+    },
+    {
+     "id": "vizsla",
+     "reason": "energy 5, space 1; couch-potato household (10) in an apartment"
+    },
+    {
+     "id": "weimaraner",
+     "reason": "energy 5, space 1; couch-potato household (10) in an apartment"
+    },
+    {
+     "id": "samoyed",
+     "reason": "energy 4, space 1; couch-potato household (10) in an apartment"
+    },
+    {
+     "id": "labrador-retriever",
+     "reason": "energy 4, size 4 (large), space 2; couch potatoes, small dog wanted, apartment"
+    },
+    {
+     "id": "golden-retriever",
+     "reason": "energy 4, size 4 (large), space 2; couch potatoes, small dog wanted, apartment"
+    },
+    {
+     "id": "german-shepherd",
+     "reason": "energy 4, size 4 (large), space 2; couch potatoes, small dog wanted, apartment"
+    },
+    {
+     "id": "boxer",
+     "reason": "energy 4, size 4 (large), space 2; couch potatoes, small dog wanted, apartment"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "energy 4, size 4 (large), space 2; couch potatoes, small dog wanted, apartment"
+    },
+    {
+     "id": "labradoodle",
+     "reason": "energy 4, size 4 (large), space 2; couch potatoes, small dog wanted, apartment"
+    },
+    {
+     "id": "goldendoodle",
+     "reason": "energy 4, size 4 (large), space 2; couch potatoes, small dog wanted, apartment"
+    },
+    {
+     "id": "rottweiler",
+     "reason": "size 5 (xlarge), space 2; small dog wanted, apartment"
+    },
+    {
+     "id": "great-dane",
+     "reason": "size 5 (xlarge), space 2; small dog wanted, apartment"
+    },
+    {
+     "id": "bernese-mountain-dog",
+     "reason": "size 5 (xlarge), space 2; small dog wanted, apartment"
+    },
+    {
+     "id": "bernedoodle",
+     "reason": "size 4 (large), space 2; small dog wanted, apartment"
+    },
+    {
+     "id": "beagle",
+     "reason": "energy 4; couch-potato household (10)"
+    },
+    {
+     "id": "pembroke-welsh-corgi",
+     "reason": "energy 4; couch-potato household (10)"
+    },
+    {
+     "id": "shetland-sheepdog",
+     "reason": "energy 4; couch-potato household (10)"
+    },
+    {
+     "id": "cockapoo",
+     "reason": "energy 4; couch-potato household (10)"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "4. Busy couple, house, no yard",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "couple",
+    "activity": 30,
+    "space": "house-no-yard",
+    "grooming": 20,
+    "experience": "some",
+    "size": "medium",
+    "kids": 0,
+    "allergy": "none"
+   },
+   "good": [
+    {
+     "id": "bulldog",
+     "reason": "energy 2, grooming 2, size 3 (medium), space 5; gentle walkers, minimal grooming, medium dog, house without a yard"
+    },
+    {
+     "id": "basset-hound",
+     "reason": "energy 1, grooming 2, size 3 (medium), space 4; gentle walkers, minimal grooming, medium dog, house without a yard"
+    },
+    {
+     "id": "french-bulldog",
+     "reason": "energy 2, grooming 1, space 5; gentle walkers wanting minimal grooming; typical adults run about 16-28 lbs, so heavier ones reach the 25-60 lb range picked"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "border-collie",
+     "reason": "energy 5, space 1; gentle walkers (30), no yard"
+    },
+    {
+     "id": "australian-shepherd",
+     "reason": "energy 5, space 1; gentle walkers (30), no yard"
+    },
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "energy 5, space 1; gentle walkers (30), no yard"
+    },
+    {
+     "id": "brittany",
+     "reason": "energy 5, space 1; gentle walkers (30), no yard"
+    },
+    {
+     "id": "vizsla",
+     "reason": "energy 5, space 1; gentle walkers (30), no yard"
+    },
+    {
+     "id": "siberian-husky",
+     "reason": "energy 5, space 1; gentle walkers (30), no yard"
+    },
+    {
+     "id": "samoyed",
+     "reason": "energy 4, grooming 4; gentle walkers (30) with minimal grooming time (20)"
+    },
+    {
+     "id": "poodle",
+     "reason": "energy 4, grooming 5; gentle walkers (30) with minimal grooming time (20)"
+    },
+    {
+     "id": "weimaraner",
+     "reason": "energy 5, size 4 (large); gentle walkers, medium dog wanted"
+    },
+    {
+     "id": "rottweiler",
+     "reason": "experience 5, size 5 (xlarge); some experience, medium dog wanted"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "experience 5, size 4 (large); some experience, medium dog wanted"
+    },
+    {
+     "id": "great-dane",
+     "reason": "size 5 (xlarge), grooming 2; medium dog wanted, minimal grooming"
+    },
+    {
+     "id": "bernese-mountain-dog",
+     "reason": "size 5 (xlarge), grooming 4; medium dog wanted, minimal grooming"
+    },
+    {
+     "id": "chihuahua",
+     "reason": "size 1 (small); medium dog wanted"
+    },
+    {
+     "id": "maltese",
+     "reason": "size 1 (small); medium dog wanted"
+    },
+    {
+     "id": "yorkshire-terrier",
+     "reason": "size 1 (small); medium dog wanted"
+    },
+    {
+     "id": "pomeranian",
+     "reason": "size 1 (small); medium dog wanted"
+    },
+    {
+     "id": "bichon-frise",
+     "reason": "size 1 (small); medium dog wanted"
+    }
+   ],
+   "note": "Only Bulldog and Basset Hound are truly medium AND low-energy, low-grooming; every other 25-60 lb breed is energy 4-5 or high-grooming, so the list stays at 3."
+  },
+  {
+   "id": 5,
+   "name": "5. Mild allergy, big yard, kids",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "family",
+    "activity": 70,
+    "space": "house-yard",
+    "grooming": 50,
+    "experience": "some",
+    "size": "large",
+    "kids": 90,
+    "allergy": "mild"
+   },
+   "good": [
+    {
+     "id": "boxer",
+     "reason": "shedding 2, kids 5, energy 4, size 4 (large); very active family with kids, large dog, mild allergy"
+    },
+    {
+     "id": "labradoodle",
+     "reason": "shedding 3 (varies, up to 4), kids 5, energy 4, size 4 (large); very active family with kids, large dog, mild allergy"
+    },
+    {
+     "id": "goldendoodle",
+     "reason": "shedding 3 (varies, up to 4), kids 5, energy 4, size 4 (large); very active family with kids, large dog, mild allergy"
+    },
+    {
+     "id": "bernedoodle",
+     "reason": "kids 5, shedding 3 (varies, up to 5), size 4 (large), experience 2; family with kids wanting a large dog, some experience, mild allergy"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "bernese-mountain-dog",
+     "reason": "shedding 5; mild allergy"
+    },
+    {
+     "id": "rottweiler",
+     "reason": "experience 5, kids 3; some experience, kids non-negotiable (90)"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "experience 5; only some experience"
+    },
+    {
+     "id": "border-collie",
+     "reason": "experience 5, kids 3, size 3 (medium); some experience, kids non-negotiable, large wanted"
+    },
+    {
+     "id": "siberian-husky",
+     "reason": "shedding 4, experience 4, size 3 (medium); mild allergy, some experience, large wanted"
+    },
+    {
+     "id": "chihuahua",
+     "reason": "size 1 (small); large dog wanted"
+    },
+    {
+     "id": "maltese",
+     "reason": "size 1 (small); large dog wanted"
+    },
+    {
+     "id": "yorkshire-terrier",
+     "reason": "size 1 (small); large dog wanted"
+    },
+    {
+     "id": "pomeranian",
+     "reason": "size 1 (small); large dog wanted"
+    },
+    {
+     "id": "bichon-frise",
+     "reason": "size 1 (small); large dog wanted"
+    },
+    {
+     "id": "basset-hound",
+     "reason": "energy 1, size 3 (medium); very active family wanting a large dog"
+    },
+    {
+     "id": "french-bulldog",
+     "reason": "energy 2, size 2 (small); very active family wanting a large dog"
+    },
+    {
+     "id": "shih-tzu",
+     "reason": "energy 2, size 2 (small); very active family wanting a large dog"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "name": "6. First-time family, suburb with yard",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "family",
+    "activity": 50,
+    "space": "house-yard",
+    "grooming": 40,
+    "experience": "first",
+    "size": "any",
+    "kids": 80,
+    "allergy": "none"
+   },
+   "good": [
+    {
+     "id": "labrador-retriever",
+     "reason": "experience 1, kids 5, energy 4; first-time family with kids, moderately active, yard"
+    },
+    {
+     "id": "golden-retriever",
+     "reason": "experience 1, kids 5, energy 4; first-time family with kids, moderately active, yard"
+    },
+    {
+     "id": "boxer",
+     "reason": "experience 2, kids 5, energy 4; first-time family with kids, moderately active, yard"
+    },
+    {
+     "id": "cavalier-king-charles-spaniel",
+     "reason": "experience 1, kids 5, grooming 3; first-time family with kids, occasional brushing"
+    },
+    {
+     "id": "boston-terrier",
+     "reason": "experience 1, kids 4, grooming 1; first-time family with kids, occasional brushing"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "rottweiler",
+     "reason": "experience 5; first-time owners"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "experience 5; first-time owners"
+    },
+    {
+     "id": "border-collie",
+     "reason": "experience 5; first-time owners"
+    },
+    {
+     "id": "australian-shepherd",
+     "reason": "experience 4, energy 5; first-timers, moderately active (50)"
+    },
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "experience 4, energy 5; first-timers, moderately active (50)"
+    },
+    {
+     "id": "brittany",
+     "reason": "experience 4, energy 5; first-timers, moderately active (50)"
+    },
+    {
+     "id": "siberian-husky",
+     "reason": "experience 4, energy 5; first-timers, moderately active (50)"
+    },
+    {
+     "id": "weimaraner",
+     "reason": "experience 4, energy 5; first-timers, moderately active (50)"
+    },
+    {
+     "id": "samoyed",
+     "reason": "experience 4; first-time owners"
+    },
+    {
+     "id": "great-dane",
+     "reason": "experience 4; first-time owners"
+    },
+    {
+     "id": "vizsla",
+     "reason": "energy 5, experience 3; moderately active (50) first-timers"
+    },
+    {
+     "id": "chihuahua",
+     "reason": "kids 2; kids pretty important (80)"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "7. Active single, apartment, runner",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "solo",
+    "activity": 90,
+    "space": "apartment",
+    "grooming": 30,
+    "experience": "some",
+    "size": "medium",
+    "kids": 0,
+    "allergy": "none"
+   },
+   "good": [
+    {
+     "id": "poodle",
+     "reason": "energy 4, space 3, size 3 (medium); runner in an apartment wanting a medium dog; the one active medium breed that copes with an apartment"
+    },
+    {
+     "id": "vizsla",
+     "reason": "energy 5, experience 3, grooming 1; trail-runner single (90) wanting a medium dog (vizslas are about 44-60 lbs); space 1 is the drawback, offset by daily running"
+    },
+    {
+     "id": "brittany",
+     "reason": "energy 5, grooming 2; trail-runner single (90) wanting a medium dog (about 30-40 lbs); space 1 is the drawback, offset by daily running"
+    },
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "energy 5, grooming 1, experience 4; trail-runner single (90) wanting a medium dog (about 45-70 lbs); space 1 and experience 4 are the drawbacks, offset by daily running"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "bulldog",
+     "reason": "energy 2; trail-runner active single (90)"
+    },
+    {
+     "id": "basset-hound",
+     "reason": "energy 1; trail-runner active single (90)"
+    },
+    {
+     "id": "border-collie",
+     "reason": "experience 5, space 1; some experience, apartment"
+    },
+    {
+     "id": "chihuahua",
+     "reason": "size 1 (small); medium dog wanted"
+    },
+    {
+     "id": "maltese",
+     "reason": "size 1 (small); medium dog wanted"
+    },
+    {
+     "id": "yorkshire-terrier",
+     "reason": "size 1 (small); medium dog wanted"
+    },
+    {
+     "id": "pomeranian",
+     "reason": "size 1 (small); medium dog wanted"
+    },
+    {
+     "id": "bichon-frise",
+     "reason": "size 1 (small); medium dog wanted"
+    },
+    {
+     "id": "great-dane",
+     "reason": "size 5 (xlarge), space 2; medium dog wanted, apartment"
+    },
+    {
+     "id": "rottweiler",
+     "reason": "size 5 (xlarge), space 2; medium dog wanted, apartment"
+    },
+    {
+     "id": "bernese-mountain-dog",
+     "reason": "size 5 (xlarge), space 2; medium dog wanted, apartment"
+    },
+    {
+     "id": "shih-tzu",
+     "reason": "energy 2, size 2 (small); trail-runner single wanting a medium dog"
+    },
+    {
+     "id": "french-bulldog",
+     "reason": "energy 2, size 2 (small); trail-runner single wanting a medium dog"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "8. Real allergy, seasoned, active, house with yard",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "couple",
+    "activity": 80,
+    "space": "house-yard",
+    "grooming": 80,
+    "experience": "seasoned",
+    "size": "any",
+    "kids": 20,
+    "allergy": "real"
+   },
+   "good": [
+    {
+     "id": "poodle",
+     "reason": "shedding 1, energy 4, grooming 5; real allergy, very active seasoned couple happy to groom"
+    },
+    {
+     "id": "boxer",
+     "reason": "shedding 2, energy 4; real allergy, very active couple"
+    },
+    {
+     "id": "bichon-frise",
+     "reason": "shedding 1, grooming 4; real allergy, regular grooming OK"
+    },
+    {
+     "id": "havanese",
+     "reason": "shedding 2, grooming 4; real allergy, regular grooming OK"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "labrador-retriever",
+     "reason": "shedding 4; real dog allergy"
+    },
+    {
+     "id": "golden-retriever",
+     "reason": "shedding 4; real dog allergy"
+    },
+    {
+     "id": "german-shepherd",
+     "reason": "shedding 4; real dog allergy"
+    },
+    {
+     "id": "pembroke-welsh-corgi",
+     "reason": "shedding 4; real dog allergy"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "shedding 4; real dog allergy"
+    },
+    {
+     "id": "siberian-husky",
+     "reason": "shedding 4; real dog allergy"
+    },
+    {
+     "id": "bernese-mountain-dog",
+     "reason": "shedding 5; real dog allergy"
+    },
+    {
+     "id": "labradoodle",
+     "reason": "shedding 3 (varies, up to 4); real dog allergy"
+    },
+    {
+     "id": "goldendoodle",
+     "reason": "shedding 3 (varies, up to 4); real dog allergy"
+    },
+    {
+     "id": "bernedoodle",
+     "reason": "shedding 3 (varies, up to 5); real dog allergy"
+    },
+    {
+     "id": "basset-hound",
+     "reason": "energy 1, shedding 2; very active couple (80) with a real allergy"
+    },
+    {
+     "id": "bulldog",
+     "reason": "energy 2, shedding 3; very active couple (80) with a real allergy"
+    },
+    {
+     "id": "french-bulldog",
+     "reason": "energy 2, shedding 3; very active couple (80) with a real allergy"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "9. Mild allergy, first-timers, apartment, small dog",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "couple",
+    "activity": 40,
+    "space": "apartment",
+    "grooming": 60,
+    "experience": "first",
+    "size": "small",
+    "kids": 30,
+    "allergy": "mild"
+   },
+   "good": [
+    {
+     "id": "shih-tzu",
+     "reason": "shedding 1, experience 1, space 5; mild allergy, first-timers in an apartment, small dog"
+    },
+    {
+     "id": "maltese",
+     "reason": "shedding 1, experience 1, space 5; mild allergy, first-timers in an apartment, small dog"
+    },
+    {
+     "id": "yorkshire-terrier",
+     "reason": "shedding 1, experience 1, space 5; mild allergy, first-timers in an apartment, small dog"
+    },
+    {
+     "id": "havanese",
+     "reason": "shedding 2, experience 1, space 5; mild allergy, first-timers in an apartment, small dog"
+    },
+    {
+     "id": "cavapoo",
+     "reason": "shedding 2 (varies, up to 2), experience 1, space 5; mild allergy, first-timers in an apartment, small dog"
+    },
+    {
+     "id": "bichon-frise",
+     "reason": "shedding 1, experience 2, space 5; mild allergy, first-timers in an apartment, small dog"
+    },
+    {
+     "id": "boston-terrier",
+     "reason": "shedding 2, experience 1, space 5; mild allergy, first-timers in an apartment, small dog"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "border-collie",
+     "reason": "experience 5, space 1; first-timers in an apartment"
+    },
+    {
+     "id": "rottweiler",
+     "reason": "experience 5, space 2; first-timers in an apartment"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "experience 5, space 2; first-timers in an apartment"
+    },
+    {
+     "id": "australian-shepherd",
+     "reason": "energy 5, space 1, experience 4; gentle-walker first-timers in an apartment"
+    },
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "energy 5, space 1, experience 4; gentle-walker first-timers in an apartment"
+    },
+    {
+     "id": "brittany",
+     "reason": "energy 5, space 1, experience 4; gentle-walker first-timers in an apartment"
+    },
+    {
+     "id": "siberian-husky",
+     "reason": "energy 5, space 1, experience 4; gentle-walker first-timers in an apartment"
+    },
+    {
+     "id": "vizsla",
+     "reason": "energy 5, space 1, experience 3; gentle-walker first-timers in an apartment"
+    },
+    {
+     "id": "weimaraner",
+     "reason": "energy 5, space 1, experience 4; gentle-walker first-timers in an apartment"
+    },
+    {
+     "id": "samoyed",
+     "reason": "energy 4, space 1, experience 4; gentle-walker first-timers in an apartment"
+    },
+    {
+     "id": "labrador-retriever",
+     "reason": "shedding 4, size 4 (large), space 2; mild allergy, small dog wanted, apartment"
+    },
+    {
+     "id": "golden-retriever",
+     "reason": "shedding 4, size 4 (large), space 2; mild allergy, small dog wanted, apartment"
+    },
+    {
+     "id": "german-shepherd",
+     "reason": "shedding 4, size 4 (large), space 2; mild allergy, small dog wanted, apartment"
+    },
+    {
+     "id": "bernese-mountain-dog",
+     "reason": "shedding 5, size 5 (xlarge), space 2; mild allergy, small dog wanted, apartment"
+    },
+    {
+     "id": "great-dane",
+     "reason": "size 5 (xlarge), experience 4; small dog wanted, first-timers"
+    },
+    {
+     "id": "pembroke-welsh-corgi",
+     "reason": "shedding 4, energy 4; mild allergy, gentle walkers"
+    },
+    {
+     "id": "beagle",
+     "reason": "energy 4, experience 3; gentle-walker first-timers"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "name": "10. Experienced family, toddler, wants a large dog",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "family",
+    "activity": 60,
+    "space": "house-yard",
+    "grooming": 30,
+    "experience": "seasoned",
+    "size": "large",
+    "kids": 100,
+    "allergy": "none"
+   },
+   "good": [
+    {
+     "id": "labrador-retriever",
+     "reason": "kids 5, size 4 (large), energy 4; toddler non-negotiable, large dog, moderately active"
+    },
+    {
+     "id": "golden-retriever",
+     "reason": "kids 5, size 4 (large), energy 4; toddler non-negotiable, large dog, moderately active"
+    },
+    {
+     "id": "boxer",
+     "reason": "kids 5, size 4 (large), energy 4; toddler non-negotiable, large dog, moderately active"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "kids 5, experience 5, grooming 1; seasoned family with a toddler, large dog, occasional brushing"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "rottweiler",
+     "reason": "kids 3; toddler, kids non-negotiable"
+    },
+    {
+     "id": "chihuahua",
+     "reason": "kids 2, size 1 (small); toddler non-negotiable, large dog wanted"
+    },
+    {
+     "id": "border-collie",
+     "reason": "kids 3, size 3 (medium); toddler non-negotiable, large dog wanted"
+    },
+    {
+     "id": "maltese",
+     "reason": "kids 3, size 1 (small); toddler non-negotiable, large dog wanted"
+    },
+    {
+     "id": "pomeranian",
+     "reason": "kids 3, size 1 (small); toddler non-negotiable, large dog wanted"
+    },
+    {
+     "id": "yorkshire-terrier",
+     "reason": "size 1 (small); large dog wanted"
+    },
+    {
+     "id": "bichon-frise",
+     "reason": "size 1 (small); large dog wanted"
+    },
+    {
+     "id": "dachshund",
+     "reason": "kids 3, size 2 (small); toddler non-negotiable, large dog wanted"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "name": "11. Couch potato, apartment, first-timer, any size",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "solo",
+    "activity": 0,
+    "space": "apartment",
+    "grooming": 0,
+    "experience": "first",
+    "size": "any",
+    "kids": 0,
+    "allergy": "none"
+   },
+   "good": [
+    {
+     "id": "french-bulldog",
+     "reason": "energy 2, space 5, experience 1, grooming 1; couch-potato first-timer in an apartment, minimal grooming"
+    },
+    {
+     "id": "bulldog",
+     "reason": "energy 2, space 5, experience 1, grooming 2; couch-potato first-timer in an apartment, minimal grooming"
+    },
+    {
+     "id": "basset-hound",
+     "reason": "energy 1, space 4, experience 2; couch-potato first-timer in an apartment, minimal grooming"
+    },
+    {
+     "id": "boston-terrier",
+     "reason": "space 5, experience 1, grooming 1; couch-potato first-timer in an apartment, minimal grooming"
+    },
+    {
+     "id": "chihuahua",
+     "reason": "space 5, grooming 1, experience 2; first-timer in an apartment, minimal grooming"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "border-collie",
+     "reason": "energy 5, space 1; couch potato (0) in an apartment"
+    },
+    {
+     "id": "australian-shepherd",
+     "reason": "energy 5, space 1; couch potato (0) in an apartment"
+    },
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "energy 5, space 1; couch potato (0) in an apartment"
+    },
+    {
+     "id": "brittany",
+     "reason": "energy 5, space 1; couch potato (0) in an apartment"
+    },
+    {
+     "id": "siberian-husky",
+     "reason": "energy 5, space 1; couch potato (0) in an apartment"
+    },
+    {
+     "id": "vizsla",
+     "reason": "energy 5, space 1; couch potato (0) in an apartment"
+    },
+    {
+     "id": "weimaraner",
+     "reason": "energy 5, space 1; couch potato (0) in an apartment"
+    },
+    {
+     "id": "samoyed",
+     "reason": "energy 4, space 1; couch potato (0) in an apartment"
+    },
+    {
+     "id": "rottweiler",
+     "reason": "experience 5, space 2; first-timer in an apartment"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "experience 5, space 2; first-timer in an apartment"
+    },
+    {
+     "id": "great-dane",
+     "reason": "experience 4, space 2; first-timer in an apartment"
+    },
+    {
+     "id": "labrador-retriever",
+     "reason": "energy 4, space 2; couch potato in an apartment"
+    },
+    {
+     "id": "golden-retriever",
+     "reason": "energy 4, space 2; couch potato in an apartment"
+    },
+    {
+     "id": "german-shepherd",
+     "reason": "energy 4, space 2; couch potato in an apartment"
+    },
+    {
+     "id": "poodle",
+     "reason": "grooming 5, energy 4; couch potato with minimal grooming time (0)"
+    },
+    {
+     "id": "labradoodle",
+     "reason": "grooming 4, energy 4; couch potato with minimal grooming time (0)"
+    },
+    {
+     "id": "goldendoodle",
+     "reason": "grooming 4, energy 4; couch potato with minimal grooming time (0)"
+    },
+    {
+     "id": "bernese-mountain-dog",
+     "reason": "grooming 4, energy 3; couch potato with minimal grooming time (0)"
+    },
+    {
+     "id": "beagle",
+     "reason": "energy 4, experience 3; couch-potato first-timer"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "name": "12. Loves grooming, apartment, mild allergy",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "couple",
+    "activity": 50,
+    "space": "apartment",
+    "grooming": 100,
+    "experience": "some",
+    "size": "small",
+    "kids": 40,
+    "allergy": "mild"
+   },
+   "good": [
+    {
+     "id": "bichon-frise",
+     "reason": "grooming 4, shedding 1, space 5, size 1 (small); loves grooming, mild allergy, apartment, small dog"
+    },
+    {
+     "id": "havanese",
+     "reason": "grooming 4, shedding 2, space 5, size 2 (small); loves grooming, mild allergy, apartment, small dog"
+    },
+    {
+     "id": "shih-tzu",
+     "reason": "grooming 4, shedding 1, space 5, size 2 (small); loves grooming, mild allergy, apartment, small dog"
+    },
+    {
+     "id": "maltese",
+     "reason": "grooming 4, shedding 1, space 5, size 1 (small); loves grooming, mild allergy, apartment, small dog"
+    },
+    {
+     "id": "yorkshire-terrier",
+     "reason": "grooming 4, shedding 1, space 5, size 1 (small); loves grooming, mild allergy, apartment, small dog"
+    },
+    {
+     "id": "cavapoo",
+     "reason": "grooming 4, shedding 2 (varies, up to 2), space 5, size 2 (small); loves grooming, mild allergy, apartment, small dog"
+    },
+    {
+     "id": "cockapoo",
+     "reason": "grooming 4, shedding 2 (varies, up to 3), space 4, energy 4; loves grooming, mild allergy, moderately active apartment couple"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "border-collie",
+     "reason": "energy 5, space 1; apartment, moderately active (50)"
+    },
+    {
+     "id": "australian-shepherd",
+     "reason": "energy 5, space 1; apartment, moderately active (50)"
+    },
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "energy 5, space 1; apartment, moderately active (50)"
+    },
+    {
+     "id": "brittany",
+     "reason": "energy 5, space 1; apartment, moderately active (50)"
+    },
+    {
+     "id": "siberian-husky",
+     "reason": "energy 5, space 1; apartment, moderately active (50)"
+    },
+    {
+     "id": "vizsla",
+     "reason": "energy 5, space 1; apartment, moderately active (50)"
+    },
+    {
+     "id": "weimaraner",
+     "reason": "energy 5, space 1; apartment, moderately active (50)"
+    },
+    {
+     "id": "samoyed",
+     "reason": "energy 4, space 1; apartment, moderately active (50)"
+    },
+    {
+     "id": "labrador-retriever",
+     "reason": "shedding 4, size 4 (large), space 2; mild allergy, small dog wanted, apartment"
+    },
+    {
+     "id": "golden-retriever",
+     "reason": "shedding 4, size 4 (large), space 2; mild allergy, small dog wanted, apartment"
+    },
+    {
+     "id": "german-shepherd",
+     "reason": "shedding 4, size 4 (large), space 2; mild allergy, small dog wanted, apartment"
+    },
+    {
+     "id": "bernese-mountain-dog",
+     "reason": "shedding 5, size 5 (xlarge), space 2; mild allergy, small dog wanted, apartment"
+    },
+    {
+     "id": "rottweiler",
+     "reason": "size 5 (xlarge), space 2; small dog wanted, apartment"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "size 4 (large), space 2; small dog wanted, apartment"
+    },
+    {
+     "id": "great-dane",
+     "reason": "size 5 (xlarge), space 2; small dog wanted, apartment"
+    },
+    {
+     "id": "pembroke-welsh-corgi",
+     "reason": "shedding 4; mild allergy"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "name": "13. Farm family, working dog, large",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "family",
+    "activity": 90,
+    "space": "rural",
+    "grooming": 40,
+    "experience": "seasoned",
+    "size": "large",
+    "kids": 70,
+    "allergy": "none"
+   },
+   "good": [
+    {
+     "id": "weimaraner",
+     "reason": "energy 5, kids 5, size 4 (large); seasoned farm family with kids, very active, large dog"
+    },
+    {
+     "id": "german-shepherd",
+     "reason": "energy 4, kids 4, size 4 (large); seasoned farm family with kids, very active, large dog"
+    },
+    {
+     "id": "labrador-retriever",
+     "reason": "energy 4, kids 5, size 4 (large); seasoned farm family with kids, very active, large dog"
+    },
+    {
+     "id": "golden-retriever",
+     "reason": "energy 4, kids 5, size 4 (large); seasoned farm family with kids, very active, large dog"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "energy 4, experience 5, kids 5, size 4 (large); seasoned farm family with kids, very active, large dog"
+    },
+    {
+     "id": "boxer",
+     "reason": "energy 4, kids 5, size 4 (large); seasoned farm family with kids, very active, large dog"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "basset-hound",
+     "reason": "size 3 (medium), energy 1; very active rural family wanting a large working dog"
+    },
+    {
+     "id": "bulldog",
+     "reason": "size 3 (medium), energy 2; very active rural family wanting a large working dog"
+    },
+    {
+     "id": "french-bulldog",
+     "reason": "size 2 (small), energy 2; very active rural family wanting a large working dog"
+    },
+    {
+     "id": "shih-tzu",
+     "reason": "size 2 (small), energy 2; very active rural family wanting a large working dog"
+    },
+    {
+     "id": "maltese",
+     "reason": "size 1 (small), energy 2; very active rural family wanting a large working dog"
+    },
+    {
+     "id": "chihuahua",
+     "reason": "size 1 (small), energy 3; very active rural family wanting a large working dog"
+    },
+    {
+     "id": "pomeranian",
+     "reason": "size 1 (small), energy 3; very active rural family wanting a large working dog"
+    },
+    {
+     "id": "yorkshire-terrier",
+     "reason": "size 1 (small), energy 3; very active rural family wanting a large working dog"
+    },
+    {
+     "id": "cavalier-king-charles-spaniel",
+     "reason": "size 2 (small), energy 3; very active rural family wanting a large working dog"
+    },
+    {
+     "id": "havanese",
+     "reason": "size 2 (small), energy 3; very active rural family wanting a large working dog"
+    },
+    {
+     "id": "bichon-frise",
+     "reason": "size 1 (small), energy 3; very active rural family wanting a large working dog"
+    },
+    {
+     "id": "cavapoo",
+     "reason": "size 2 (small), energy 3; very active rural family wanting a large working dog"
+    },
+    {
+     "id": "boston-terrier",
+     "reason": "size 2 (small), energy 3; very active rural family wanting a large working dog"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "name": "14. Real allergy, first-timers, kids, house with yard",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "family",
+    "activity": 60,
+    "space": "house-yard",
+    "grooming": 60,
+    "experience": "first",
+    "size": "medium",
+    "kids": 90,
+    "allergy": "real"
+   },
+   "good": [
+    {
+     "id": "poodle",
+     "reason": "shedding 1, kids 5, experience 2, size 3 (medium); real allergy, kids non-negotiable, first-timers, medium dog"
+    },
+    {
+     "id": "basset-hound",
+     "reason": "shedding 2, kids 4, experience 2, size 3 (medium); real allergy, kids non-negotiable, first-timers, medium dog (energy 1 is on the low side)"
+    },
+    {
+     "id": "boxer",
+     "reason": "shedding 2, kids 5, experience 2; real allergy, kids non-negotiable, first-timers; typical adults are about 50-80 lbs, so many (especially females, about 50-65) sit inside the 25-60 lb range"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "labrador-retriever",
+     "reason": "shedding 4; real dog allergy"
+    },
+    {
+     "id": "golden-retriever",
+     "reason": "shedding 4; real dog allergy"
+    },
+    {
+     "id": "german-shepherd",
+     "reason": "shedding 4; real dog allergy"
+    },
+    {
+     "id": "pembroke-welsh-corgi",
+     "reason": "shedding 4; real dog allergy"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "shedding 4; real dog allergy"
+    },
+    {
+     "id": "siberian-husky",
+     "reason": "shedding 4; real dog allergy"
+    },
+    {
+     "id": "bernese-mountain-dog",
+     "reason": "shedding 5; real dog allergy"
+    },
+    {
+     "id": "labradoodle",
+     "reason": "shedding 3 (varies, up to 4); real dog allergy"
+    },
+    {
+     "id": "goldendoodle",
+     "reason": "shedding 3 (varies, up to 4); real dog allergy"
+    },
+    {
+     "id": "bernedoodle",
+     "reason": "shedding 3 (varies, up to 5); real dog allergy"
+    },
+    {
+     "id": "border-collie",
+     "reason": "experience 5, kids 3; first-timers, kids non-negotiable"
+    },
+    {
+     "id": "rottweiler",
+     "reason": "experience 5, kids 3; first-timers, kids non-negotiable"
+    },
+    {
+     "id": "australian-shepherd",
+     "reason": "experience 4; first-time owners"
+    },
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "experience 4; first-time owners"
+    },
+    {
+     "id": "brittany",
+     "reason": "experience 4; first-time owners"
+    },
+    {
+     "id": "samoyed",
+     "reason": "experience 4; first-time owners"
+    },
+    {
+     "id": "weimaraner",
+     "reason": "experience 4; first-time owners"
+    },
+    {
+     "id": "great-dane",
+     "reason": "experience 4; first-time owners"
+    },
+    {
+     "id": "chihuahua",
+     "reason": "kids 2; kids non-negotiable"
+    }
+   ],
+   "note": "A real allergy rules out every breed shedding above 2 (doodles can reach 4-5); only Poodle, Basset Hound and Boxer are both low-shedding and 25-60 lbs, so the list stays at 3."
+  },
+  {
+   "id": 15,
+   "name": "15. Real allergy, asked about a Golden Retriever",
+   "answers": {
+    "q1_mode": "one",
+    "q1_breed1": "Golden Retriever",
+    "q1_breed2": "",
+    "who": "family",
+    "activity": 60,
+    "space": "house-yard",
+    "grooming": 40,
+    "experience": "some",
+    "size": "large",
+    "kids": 70,
+    "allergy": "real"
+   },
+   "good": [
+    {
+     "id": "boxer",
+     "reason": "shedding 2, kids 5, size 4 (large), experience 2; real allergy, family with kids wanting a large dog"
+    },
+    {
+     "id": "poodle",
+     "reason": "shedding 1, kids 5, experience 2; real allergy, family with kids wanting 60+ lbs; standard poodles run about 40-70 lbs, males often 60-70, and are the classic low-shedding big dog (grooming 5 is above their occasional-brushing answer)"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "labrador-retriever",
+     "reason": "shedding 4; real dog allergy"
+    },
+    {
+     "id": "german-shepherd",
+     "reason": "shedding 4; real dog allergy"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "shedding 4; real dog allergy"
+    },
+    {
+     "id": "bernese-mountain-dog",
+     "reason": "shedding 5; real dog allergy"
+    },
+    {
+     "id": "labradoodle",
+     "reason": "shedding 3 (varies, up to 4); real dog allergy"
+    },
+    {
+     "id": "goldendoodle",
+     "reason": "shedding 3 (varies, up to 4); real dog allergy"
+    },
+    {
+     "id": "bernedoodle",
+     "reason": "shedding 3 (varies, up to 5); real dog allergy"
+    },
+    {
+     "id": "rottweiler",
+     "reason": "experience 5, kids 3; some experience, kids pretty important"
+    },
+    {
+     "id": "chihuahua",
+     "reason": "size 1 (small); large dog wanted"
+    },
+    {
+     "id": "maltese",
+     "reason": "size 1 (small); large dog wanted"
+    },
+    {
+     "id": "yorkshire-terrier",
+     "reason": "size 1 (small); large dog wanted"
+    },
+    {
+     "id": "pomeranian",
+     "reason": "size 1 (small); large dog wanted"
+    },
+    {
+     "id": "bichon-frise",
+     "reason": "size 1 (small); large dog wanted"
+    }
+   ],
+   "note": "A real allergy plus 60+ lbs leaves only Boxer (shedding 2) and the standard Poodle (shedding 1); every other large breed sheds 3+ or, for the doodles, up to 4-5. The list stays at 2."
+  },
+  {
+   "id": 16,
+   "name": "16. First-timer in an apartment asks about a Husky",
+   "answers": {
+    "q1_mode": "one",
+    "q1_breed1": "Siberian Husky",
+    "q1_breed2": "",
+    "who": "solo",
+    "activity": 40,
+    "space": "apartment",
+    "grooming": 40,
+    "experience": "first",
+    "size": "medium",
+    "kids": 0,
+    "allergy": "none"
+   },
+   "good": [
+    {
+     "id": "bulldog",
+     "reason": "energy 2, space 5, experience 1, size 3 (medium); gentle-walker first-timer in an apartment, medium dog"
+    },
+    {
+     "id": "basset-hound",
+     "reason": "energy 1, space 4, experience 2, size 3 (medium); gentle-walker first-timer in an apartment, medium dog"
+    },
+    {
+     "id": "french-bulldog",
+     "reason": "energy 2, space 5, experience 1, grooming 1; gentle-walker first-timer in an apartment; typical adults run about 16-28 lbs, so heavier ones reach the 25-60 lb range picked"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "border-collie",
+     "reason": "energy 5, space 1, experience 5; gentle-walker first-timer in an apartment"
+    },
+    {
+     "id": "australian-shepherd",
+     "reason": "energy 5, space 1, experience 4; gentle-walker first-timer in an apartment"
+    },
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "energy 5, space 1, experience 4; gentle-walker first-timer in an apartment"
+    },
+    {
+     "id": "brittany",
+     "reason": "energy 5, space 1, experience 4; gentle-walker first-timer in an apartment"
+    },
+    {
+     "id": "vizsla",
+     "reason": "energy 5, space 1, experience 3; gentle-walker first-timer in an apartment"
+    },
+    {
+     "id": "samoyed",
+     "reason": "energy 4, space 1, experience 4; gentle-walker first-timer in an apartment"
+    },
+    {
+     "id": "rottweiler",
+     "reason": "experience 5, space 2; first-timer in an apartment"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "experience 5, space 2; first-timer in an apartment"
+    },
+    {
+     "id": "great-dane",
+     "reason": "experience 4, space 2; first-timer in an apartment"
+    },
+    {
+     "id": "weimaraner",
+     "reason": "size 4 (large), space 1; medium dog wanted, apartment"
+    },
+    {
+     "id": "german-shepherd",
+     "reason": "size 4 (large), space 2; medium dog wanted, apartment"
+    },
+    {
+     "id": "bernese-mountain-dog",
+     "reason": "size 5 (xlarge), space 2; medium dog wanted, apartment"
+    },
+    {
+     "id": "labrador-retriever",
+     "reason": "size 4 (large), space 2; medium dog wanted, apartment"
+    },
+    {
+     "id": "golden-retriever",
+     "reason": "size 4 (large), space 2; medium dog wanted, apartment"
+    }
+   ],
+   "note": "Only Bulldog and Basset Hound are truly medium AND apartment-friendly, low-energy and first-timer-friendly; other 25-60 lb breeds are energy 4-5, high-grooming or experience 3+, so the list stays at 3."
+  },
+  {
+   "id": 17,
+   "name": "17. First-timer asks about a Border Collie",
+   "answers": {
+    "q1_mode": "one",
+    "q1_breed1": "Border Collie",
+    "q1_breed2": "",
+    "who": "couple",
+    "activity": 70,
+    "space": "house-yard",
+    "grooming": 40,
+    "experience": "first",
+    "size": "any",
+    "kids": 20,
+    "allergy": "none"
+   },
+   "good": [
+    {
+     "id": "labrador-retriever",
+     "reason": "experience 1, energy 4, grooming 2; very active first-time couple, occasional brushing"
+    },
+    {
+     "id": "golden-retriever",
+     "reason": "experience 1, energy 4, grooming 3; very active first-time couple, occasional brushing"
+    },
+    {
+     "id": "boxer",
+     "reason": "experience 2, energy 4, grooming 2; very active first-time couple, occasional brushing"
+    },
+    {
+     "id": "pembroke-welsh-corgi",
+     "reason": "experience 2, energy 4; very active first-time couple"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "rottweiler",
+     "reason": "experience 5; first-time owners"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "experience 5; first-time owners"
+    },
+    {
+     "id": "australian-shepherd",
+     "reason": "experience 4; first-time owners"
+    },
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "experience 4; first-time owners"
+    },
+    {
+     "id": "brittany",
+     "reason": "experience 4; first-time owners"
+    },
+    {
+     "id": "siberian-husky",
+     "reason": "experience 4; first-time owners"
+    },
+    {
+     "id": "samoyed",
+     "reason": "experience 4; first-time owners"
+    },
+    {
+     "id": "weimaraner",
+     "reason": "experience 4; first-time owners"
+    },
+    {
+     "id": "great-dane",
+     "reason": "experience 4; first-time owners"
+    },
+    {
+     "id": "basset-hound",
+     "reason": "energy 1; very active couple (70)"
+    },
+    {
+     "id": "bulldog",
+     "reason": "energy 2; very active couple (70)"
+    },
+    {
+     "id": "french-bulldog",
+     "reason": "energy 2; very active couple (70)"
+    },
+    {
+     "id": "shih-tzu",
+     "reason": "energy 2; very active couple (70)"
+    },
+    {
+     "id": "maltese",
+     "reason": "energy 2; very active couple (70)"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "name": "18. Senior, house without yard, mild allergy, small",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "solo",
+    "activity": 20,
+    "space": "house-no-yard",
+    "grooming": 30,
+    "experience": "seasoned",
+    "size": "small",
+    "kids": 0,
+    "allergy": "mild"
+   },
+   "good": [
+    {
+     "id": "boston-terrier",
+     "reason": "energy 3, grooming 1, shedding 2, size 2 (small); low-energy senior, occasional brushing, mild allergy, small dog"
+    },
+    {
+     "id": "chihuahua",
+     "reason": "energy 3, grooming 1, shedding 2, size 1 (small); low-energy senior, occasional brushing, mild allergy, small dog"
+    },
+    {
+     "id": "dachshund",
+     "reason": "grooming 2, shedding 2, experience 3, size 2 (small); seasoned senior, occasional brushing, mild allergy, small dog"
+    },
+    {
+     "id": "cavalier-king-charles-spaniel",
+     "reason": "energy 3, shedding 2, size 2 (small); low-energy senior, mild allergy, small dog"
+    },
+    {
+     "id": "french-bulldog",
+     "reason": "energy 2, grooming 1, size 2 (small); couch-potato senior, occasional brushing, small dog"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "border-collie",
+     "reason": "energy 5, space 1; couch-potato senior (20), no yard"
+    },
+    {
+     "id": "australian-shepherd",
+     "reason": "energy 5, space 1; couch-potato senior (20), no yard"
+    },
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "energy 5, space 1; couch-potato senior (20), no yard"
+    },
+    {
+     "id": "brittany",
+     "reason": "energy 5, space 1; couch-potato senior (20), no yard"
+    },
+    {
+     "id": "siberian-husky",
+     "reason": "energy 5, space 1; couch-potato senior (20), no yard"
+    },
+    {
+     "id": "vizsla",
+     "reason": "energy 5, space 1; couch-potato senior (20), no yard"
+    },
+    {
+     "id": "weimaraner",
+     "reason": "energy 5, space 1; couch-potato senior (20), no yard"
+    },
+    {
+     "id": "samoyed",
+     "reason": "energy 4, space 1; couch-potato senior (20), no yard"
+    },
+    {
+     "id": "labrador-retriever",
+     "reason": "energy 4, size 4 (large); couch-potato senior wanting a small dog"
+    },
+    {
+     "id": "golden-retriever",
+     "reason": "energy 4, size 4 (large); couch-potato senior wanting a small dog"
+    },
+    {
+     "id": "german-shepherd",
+     "reason": "energy 4, size 4 (large); couch-potato senior wanting a small dog"
+    },
+    {
+     "id": "boxer",
+     "reason": "energy 4, size 4 (large); couch-potato senior wanting a small dog"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "energy 4, size 4 (large); couch-potato senior wanting a small dog"
+    },
+    {
+     "id": "rottweiler",
+     "reason": "size 5 (xlarge); small dog wanted"
+    },
+    {
+     "id": "great-dane",
+     "reason": "size 5 (xlarge); small dog wanted"
+    },
+    {
+     "id": "bernese-mountain-dog",
+     "reason": "size 5 (xlarge); small dog wanted"
+    },
+    {
+     "id": "beagle",
+     "reason": "energy 4; couch-potato senior (20)"
+    },
+    {
+     "id": "pembroke-welsh-corgi",
+     "reason": "energy 4; couch-potato senior (20)"
+    },
+    {
+     "id": "shetland-sheepdog",
+     "reason": "energy 4; couch-potato senior (20)"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "name": "19. Family with teens, active, medium size",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "family",
+    "activity": 75,
+    "space": "house-yard",
+    "grooming": 50,
+    "experience": "some",
+    "size": "medium",
+    "kids": 50,
+    "allergy": "none"
+   },
+   "good": [
+    {
+     "id": "vizsla",
+     "reason": "energy 5, experience 3, grooming 1, size 3 (medium); very active family with teens, medium dog"
+    },
+    {
+     "id": "poodle",
+     "reason": "energy 4, experience 2, kids 5, size 3 (medium); very active family with teens, medium dog"
+    },
+    {
+     "id": "brittany",
+     "reason": "energy 5, grooming 2, size 3 (medium); very active family with a yard, medium dog"
+    },
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "energy 5, grooming 1, size 3 (medium); very active family with a yard, medium dog"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "bulldog",
+     "reason": "energy 2; very active family (75)"
+    },
+    {
+     "id": "basset-hound",
+     "reason": "energy 1; very active family (75)"
+    },
+    {
+     "id": "border-collie",
+     "reason": "experience 5; only some experience"
+    },
+    {
+     "id": "chihuahua",
+     "reason": "size 1 (small); medium dog wanted"
+    },
+    {
+     "id": "maltese",
+     "reason": "size 1 (small); medium dog wanted"
+    },
+    {
+     "id": "yorkshire-terrier",
+     "reason": "size 1 (small); medium dog wanted"
+    },
+    {
+     "id": "pomeranian",
+     "reason": "size 1 (small); medium dog wanted"
+    },
+    {
+     "id": "bichon-frise",
+     "reason": "size 1 (small); medium dog wanted"
+    },
+    {
+     "id": "rottweiler",
+     "reason": "experience 5, size 5 (xlarge); some experience, medium dog wanted"
+    },
+    {
+     "id": "great-dane",
+     "reason": "size 5 (xlarge); medium dog wanted"
+    },
+    {
+     "id": "bernese-mountain-dog",
+     "reason": "size 5 (xlarge); medium dog wanted"
+    },
+    {
+     "id": "shih-tzu",
+     "reason": "energy 2, size 2 (small); very active family wanting a medium dog"
+    },
+    {
+     "id": "french-bulldog",
+     "reason": "energy 2, size 2 (small); very active family wanting a medium dog"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "name": "20. Real allergy, apartment, seasoned solo, small",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "solo",
+    "activity": 50,
+    "space": "apartment",
+    "grooming": 80,
+    "experience": "seasoned",
+    "size": "small",
+    "kids": 0,
+    "allergy": "real"
+   },
+   "good": [
+    {
+     "id": "bichon-frise",
+     "reason": "shedding 1, space 5, grooming 4, size 1 (small); real allergy, apartment, regular grooming OK, small dog"
+    },
+    {
+     "id": "yorkshire-terrier",
+     "reason": "shedding 1, space 5, grooming 4, size 1 (small); real allergy, apartment, regular grooming OK, small dog"
+    },
+    {
+     "id": "maltese",
+     "reason": "shedding 1, space 5, grooming 4, size 1 (small); real allergy, apartment, regular grooming OK, small dog"
+    },
+    {
+     "id": "shih-tzu",
+     "reason": "shedding 1, space 5, grooming 4, size 2 (small); real allergy, apartment, regular grooming OK, small dog"
+    },
+    {
+     "id": "havanese",
+     "reason": "shedding 2, space 5, grooming 4, size 2 (small); real allergy, apartment, regular grooming OK, small dog"
+    },
+    {
+     "id": "cavapoo",
+     "reason": "shedding 2 (varies, up to 2), space 5, grooming 4, size 2 (small); real allergy, apartment, regular grooming OK, small dog"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "labrador-retriever",
+     "reason": "shedding 4, space 2; real allergy, apartment"
+    },
+    {
+     "id": "golden-retriever",
+     "reason": "shedding 4, space 2; real allergy, apartment"
+    },
+    {
+     "id": "german-shepherd",
+     "reason": "shedding 4, space 2; real allergy, apartment"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "shedding 4, space 2; real allergy, apartment"
+    },
+    {
+     "id": "siberian-husky",
+     "reason": "shedding 4, space 1; real allergy, apartment"
+    },
+    {
+     "id": "bernese-mountain-dog",
+     "reason": "shedding 5, space 2; real allergy, apartment"
+    },
+    {
+     "id": "pembroke-welsh-corgi",
+     "reason": "shedding 4; real dog allergy"
+    },
+    {
+     "id": "labradoodle",
+     "reason": "shedding 3 (varies, up to 4), space 2; real allergy, apartment"
+    },
+    {
+     "id": "goldendoodle",
+     "reason": "shedding 3 (varies, up to 4), space 2; real allergy, apartment"
+    },
+    {
+     "id": "bernedoodle",
+     "reason": "shedding 3 (varies, up to 5), space 2; real allergy, apartment"
+    },
+    {
+     "id": "border-collie",
+     "reason": "space 1, energy 5; apartment"
+    },
+    {
+     "id": "australian-shepherd",
+     "reason": "space 1, energy 5; apartment"
+    },
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "space 1, energy 5; apartment"
+    },
+    {
+     "id": "brittany",
+     "reason": "space 1, energy 5; apartment"
+    },
+    {
+     "id": "vizsla",
+     "reason": "space 1, energy 5; apartment"
+    },
+    {
+     "id": "weimaraner",
+     "reason": "space 1, energy 5; apartment"
+    },
+    {
+     "id": "samoyed",
+     "reason": "space 1, energy 4; apartment"
+    },
+    {
+     "id": "rottweiler",
+     "reason": "size 5 (xlarge), space 2; small dog wanted, apartment"
+    },
+    {
+     "id": "great-dane",
+     "reason": "size 5 (xlarge), space 2; small dog wanted, apartment"
+    },
+    {
+     "id": "boxer",
+     "reason": "size 4 (large), space 2; small dog wanted, apartment"
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "name": "21. Rural, seasoned, very active, no kids",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "couple",
+    "activity": 100,
+    "space": "rural",
+    "grooming": 50,
+    "experience": "seasoned",
+    "size": "any",
+    "kids": 0,
+    "allergy": "none"
+   },
+   "good": [
+    {
+     "id": "border-collie",
+     "reason": "energy 5, space 1, experience 5; seasoned couple, rural, trail-runner active (100)"
+    },
+    {
+     "id": "australian-shepherd",
+     "reason": "energy 5, space 1, experience 4; seasoned couple, rural, trail-runner active (100)"
+    },
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "energy 5, space 1, experience 4; seasoned couple, rural, trail-runner active (100)"
+    },
+    {
+     "id": "vizsla",
+     "reason": "energy 5, space 1, experience 3; seasoned couple, rural, trail-runner active (100)"
+    },
+    {
+     "id": "weimaraner",
+     "reason": "energy 5, space 1, experience 4; seasoned couple, rural, trail-runner active (100)"
+    },
+    {
+     "id": "brittany",
+     "reason": "energy 5, space 1, experience 4; seasoned couple, rural, trail-runner active (100)"
+    },
+    {
+     "id": "siberian-husky",
+     "reason": "energy 5, space 1, experience 4; seasoned couple, rural, trail-runner active (100)"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "basset-hound",
+     "reason": "energy 1, space 4; seasoned couple, rural, trail-runner active (100); plainly too little dog"
+    },
+    {
+     "id": "bulldog",
+     "reason": "energy 2, space 5; seasoned couple, rural, trail-runner active (100); plainly too little dog"
+    },
+    {
+     "id": "french-bulldog",
+     "reason": "energy 2, space 5; seasoned couple, rural, trail-runner active (100); plainly too little dog"
+    },
+    {
+     "id": "shih-tzu",
+     "reason": "energy 2, space 5; seasoned couple, rural, trail-runner active (100); plainly too little dog"
+    },
+    {
+     "id": "maltese",
+     "reason": "energy 2, space 5; seasoned couple, rural, trail-runner active (100); plainly too little dog"
+    },
+    {
+     "id": "chihuahua",
+     "reason": "size 1 (small), space 5; seasoned couple, rural, trail-runner active (100); an apartment lap dog misses what they want"
+    },
+    {
+     "id": "pomeranian",
+     "reason": "size 1 (small), space 5; seasoned couple, rural, trail-runner active (100); an apartment lap dog misses what they want"
+    },
+    {
+     "id": "yorkshire-terrier",
+     "reason": "size 1 (small), space 5; seasoned couple, rural, trail-runner active (100); an apartment lap dog misses what they want"
+    },
+    {
+     "id": "cavalier-king-charles-spaniel",
+     "reason": "size 2 (small), space 5; seasoned couple, rural, trail-runner active (100); an apartment lap dog misses what they want"
+    },
+    {
+     "id": "havanese",
+     "reason": "size 2 (small), space 5; seasoned couple, rural, trail-runner active (100); an apartment lap dog misses what they want"
+    },
+    {
+     "id": "bichon-frise",
+     "reason": "size 1 (small), space 5; seasoned couple, rural, trail-runner active (100); an apartment lap dog misses what they want"
+    },
+    {
+     "id": "cavapoo",
+     "reason": "size 2 (small), space 5; seasoned couple, rural, trail-runner active (100); an apartment lap dog misses what they want"
+    },
+    {
+     "id": "boston-terrier",
+     "reason": "size 2 (small), space 5; seasoned couple, rural, trail-runner active (100); an apartment lap dog misses what they want"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "name": "22. First-timer, apartment, low energy",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "solo",
+    "activity": 20,
+    "space": "apartment",
+    "grooming": 50,
+    "experience": "first",
+    "size": "any",
+    "kids": 0,
+    "allergy": "none"
+   },
+   "good": [
+    {
+     "id": "french-bulldog",
+     "reason": "energy 2, space 5, experience 1, grooming 1; low-energy first-timer in an apartment"
+    },
+    {
+     "id": "bulldog",
+     "reason": "energy 2, space 5, experience 1, grooming 2; low-energy first-timer in an apartment"
+    },
+    {
+     "id": "basset-hound",
+     "reason": "energy 1, space 4, experience 2; low-energy first-timer in an apartment"
+    },
+    {
+     "id": "boston-terrier",
+     "reason": "space 5, experience 1, grooming 1; low-energy first-timer in an apartment"
+    },
+    {
+     "id": "cavalier-king-charles-spaniel",
+     "reason": "energy 3, space 5, experience 1; low-energy first-timer in an apartment, some grooming OK"
+    },
+    {
+     "id": "shih-tzu",
+     "reason": "energy 2, space 5, experience 1; low-energy first-timer in an apartment, some grooming OK"
+    },
+    {
+     "id": "maltese",
+     "reason": "energy 2, space 5, experience 1; low-energy first-timer in an apartment, some grooming OK"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "border-collie",
+     "reason": "energy 5, space 1; couch potato (20) in an apartment"
+    },
+    {
+     "id": "australian-shepherd",
+     "reason": "energy 5, space 1; couch potato (20) in an apartment"
+    },
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "energy 5, space 1; couch potato (20) in an apartment"
+    },
+    {
+     "id": "brittany",
+     "reason": "energy 5, space 1; couch potato (20) in an apartment"
+    },
+    {
+     "id": "siberian-husky",
+     "reason": "energy 5, space 1; couch potato (20) in an apartment"
+    },
+    {
+     "id": "vizsla",
+     "reason": "energy 5, space 1; couch potato (20) in an apartment"
+    },
+    {
+     "id": "weimaraner",
+     "reason": "energy 5, space 1; couch potato (20) in an apartment"
+    },
+    {
+     "id": "samoyed",
+     "reason": "energy 4, space 1; couch potato (20) in an apartment"
+    },
+    {
+     "id": "rottweiler",
+     "reason": "experience 5, space 2; first-timer in an apartment"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "experience 5, space 2; first-timer in an apartment"
+    },
+    {
+     "id": "great-dane",
+     "reason": "experience 4, space 2; first-timer in an apartment"
+    },
+    {
+     "id": "labrador-retriever",
+     "reason": "energy 4, space 2; couch potato in an apartment"
+    },
+    {
+     "id": "golden-retriever",
+     "reason": "energy 4, space 2; couch potato in an apartment"
+    },
+    {
+     "id": "german-shepherd",
+     "reason": "energy 4, space 2; couch potato in an apartment"
+    },
+    {
+     "id": "labradoodle",
+     "reason": "energy 4, space 2; couch potato in an apartment"
+    },
+    {
+     "id": "goldendoodle",
+     "reason": "energy 4, space 2; couch potato in an apartment"
+    },
+    {
+     "id": "bernese-mountain-dog",
+     "reason": "size 5 (xlarge), space 2; apartment"
+    },
+    {
+     "id": "poodle",
+     "reason": "energy 4; couch potato (20) first-timer"
+    },
+    {
+     "id": "beagle",
+     "reason": "energy 4; couch potato (20) first-timer"
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "name": "23. Seasoned family, big yard, teens, large active dog",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "family",
+    "activity": 80,
+    "space": "house-yard",
+    "grooming": 50,
+    "experience": "seasoned",
+    "size": "large",
+    "kids": 40,
+    "allergy": "none"
+   },
+   "good": [
+    {
+     "id": "weimaraner",
+     "reason": "energy 5, kids 5, size 4 (large); seasoned family with teens, very active (80), large dog"
+    },
+    {
+     "id": "german-shepherd",
+     "reason": "energy 4, kids 4, size 4 (large); seasoned family with teens, very active (80), large dog"
+    },
+    {
+     "id": "labrador-retriever",
+     "reason": "energy 4, kids 5, size 4 (large); seasoned family with teens, very active (80), large dog"
+    },
+    {
+     "id": "golden-retriever",
+     "reason": "energy 4, kids 5, size 4 (large); seasoned family with teens, very active (80), large dog"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "energy 4, experience 5, kids 5, size 4 (large); seasoned family with teens, very active (80), large dog"
+    },
+    {
+     "id": "boxer",
+     "reason": "energy 4, kids 5, size 4 (large); seasoned family with teens, very active (80), large dog"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "basset-hound",
+     "reason": "size 3 (medium), energy 1; very active family wanting a large dog"
+    },
+    {
+     "id": "bulldog",
+     "reason": "size 3 (medium), energy 2; very active family wanting a large dog"
+    },
+    {
+     "id": "french-bulldog",
+     "reason": "size 2 (small), energy 2; very active family wanting a large dog"
+    },
+    {
+     "id": "shih-tzu",
+     "reason": "size 2 (small), energy 2; very active family wanting a large dog"
+    },
+    {
+     "id": "maltese",
+     "reason": "size 1 (small), energy 2; very active family wanting a large dog"
+    },
+    {
+     "id": "chihuahua",
+     "reason": "size 1 (small), energy 3; very active family wanting a large dog"
+    },
+    {
+     "id": "pomeranian",
+     "reason": "size 1 (small), energy 3; very active family wanting a large dog"
+    },
+    {
+     "id": "yorkshire-terrier",
+     "reason": "size 1 (small), energy 3; very active family wanting a large dog"
+    },
+    {
+     "id": "cavalier-king-charles-spaniel",
+     "reason": "size 2 (small), energy 3; very active family wanting a large dog"
+    },
+    {
+     "id": "havanese",
+     "reason": "size 2 (small), energy 3; very active family wanting a large dog"
+    },
+    {
+     "id": "bichon-frise",
+     "reason": "size 1 (small), energy 3; very active family wanting a large dog"
+    },
+    {
+     "id": "cavapoo",
+     "reason": "size 2 (small), energy 3; very active family wanting a large dog"
+    },
+    {
+     "id": "boston-terrier",
+     "reason": "size 2 (small), energy 3; very active family wanting a large dog"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "name": "24. Real allergy, apartment",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "couple",
+    "activity": 50,
+    "space": "apartment",
+    "grooming": 50,
+    "experience": "some",
+    "size": "any",
+    "kids": 0,
+    "allergy": "real"
+   },
+   "good": [
+    {
+     "id": "bichon-frise",
+     "reason": "shedding 1, space 5; real allergy, apartment"
+    },
+    {
+     "id": "shih-tzu",
+     "reason": "shedding 1, space 5; real allergy, apartment"
+    },
+    {
+     "id": "maltese",
+     "reason": "shedding 1, space 5; real allergy, apartment"
+    },
+    {
+     "id": "yorkshire-terrier",
+     "reason": "shedding 1, space 5; real allergy, apartment"
+    },
+    {
+     "id": "havanese",
+     "reason": "shedding 2, space 5; real allergy, apartment"
+    },
+    {
+     "id": "cavapoo",
+     "reason": "shedding 2 (varies, up to 2), space 5; real allergy, apartment"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "labrador-retriever",
+     "reason": "shedding 4, space 2; real allergy, apartment"
+    },
+    {
+     "id": "golden-retriever",
+     "reason": "shedding 4, space 2; real allergy, apartment"
+    },
+    {
+     "id": "german-shepherd",
+     "reason": "shedding 4, space 2; real allergy, apartment"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "shedding 4, space 2; real allergy, apartment"
+    },
+    {
+     "id": "siberian-husky",
+     "reason": "shedding 4, space 1; real allergy, apartment"
+    },
+    {
+     "id": "bernese-mountain-dog",
+     "reason": "shedding 5, space 2; real allergy, apartment"
+    },
+    {
+     "id": "pembroke-welsh-corgi",
+     "reason": "shedding 4; real dog allergy"
+    },
+    {
+     "id": "labradoodle",
+     "reason": "shedding 3 (varies, up to 4), space 2; real allergy, apartment"
+    },
+    {
+     "id": "goldendoodle",
+     "reason": "shedding 3 (varies, up to 4), space 2; real allergy, apartment"
+    },
+    {
+     "id": "bernedoodle",
+     "reason": "shedding 3 (varies, up to 5), space 2; real allergy, apartment"
+    },
+    {
+     "id": "border-collie",
+     "reason": "space 1, energy 5; apartment, moderately active (50)"
+    },
+    {
+     "id": "australian-shepherd",
+     "reason": "space 1, energy 5; apartment, moderately active (50)"
+    },
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "space 1, energy 5; apartment, moderately active (50)"
+    },
+    {
+     "id": "brittany",
+     "reason": "space 1, energy 5; apartment, moderately active (50)"
+    },
+    {
+     "id": "vizsla",
+     "reason": "space 1, energy 5; apartment, moderately active (50)"
+    },
+    {
+     "id": "weimaraner",
+     "reason": "space 1, energy 5; apartment, moderately active (50)"
+    },
+    {
+     "id": "samoyed",
+     "reason": "space 1, energy 4; apartment, moderately active (50)"
+    },
+    {
+     "id": "rottweiler",
+     "reason": "experience 5, space 2; some experience, apartment"
+    },
+    {
+     "id": "great-dane",
+     "reason": "experience 4, space 2; some experience, apartment"
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "name": "25. Seasoned, active hunter-type household, house with yard",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "couple",
+    "activity": 90,
+    "space": "house-yard",
+    "grooming": 30,
+    "experience": "seasoned",
+    "size": "any",
+    "kids": 20,
+    "allergy": "none"
+   },
+   "good": [
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "energy 5, grooming 1, experience 4; seasoned, trail-runner active hunting household, occasional brushing; a sporting/pointing breed"
+    },
+    {
+     "id": "vizsla",
+     "reason": "energy 5, grooming 1, experience 3; seasoned, trail-runner active hunting household, occasional brushing; a sporting/pointing breed"
+    },
+    {
+     "id": "weimaraner",
+     "reason": "energy 5, grooming 1, experience 4; seasoned, trail-runner active hunting household, occasional brushing; a sporting/pointing breed"
+    },
+    {
+     "id": "brittany",
+     "reason": "energy 5, grooming 2, experience 4; seasoned, trail-runner active hunting household, occasional brushing; a sporting/pointing breed"
+    },
+    {
+     "id": "labrador-retriever",
+     "reason": "energy 4, grooming 2; very active seasoned couple, occasional brushing; a retriever"
+    },
+    {
+     "id": "border-collie",
+     "reason": "energy 5, experience 5; seasoned, trail-runner active couple with a yard"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "basset-hound",
+     "reason": "energy 1, size 3 (medium); seasoned, trail-runner active (90) couple; plainly too little dog"
+    },
+    {
+     "id": "bulldog",
+     "reason": "energy 2, size 3 (medium); seasoned, trail-runner active (90) couple; plainly too little dog"
+    },
+    {
+     "id": "french-bulldog",
+     "reason": "energy 2, size 2 (small); seasoned, trail-runner active (90) couple; plainly too little dog"
+    },
+    {
+     "id": "shih-tzu",
+     "reason": "energy 2, size 2 (small); seasoned, trail-runner active (90) couple; plainly too little dog"
+    },
+    {
+     "id": "maltese",
+     "reason": "energy 2, size 1 (small); seasoned, trail-runner active (90) couple; plainly too little dog"
+    },
+    {
+     "id": "chihuahua",
+     "reason": "energy 3, size 1 (small); seasoned, trail-runner active (90) couple; plainly too little dog"
+    },
+    {
+     "id": "pomeranian",
+     "reason": "energy 3, size 1 (small); seasoned, trail-runner active (90) couple; plainly too little dog"
+    },
+    {
+     "id": "yorkshire-terrier",
+     "reason": "energy 3, size 1 (small); seasoned, trail-runner active (90) couple; plainly too little dog"
+    },
+    {
+     "id": "cavalier-king-charles-spaniel",
+     "reason": "energy 3, size 2 (small); seasoned, trail-runner active (90) couple; plainly too little dog"
+    },
+    {
+     "id": "havanese",
+     "reason": "energy 3, size 2 (small); seasoned, trail-runner active (90) couple; plainly too little dog"
+    },
+    {
+     "id": "bichon-frise",
+     "reason": "energy 3, size 1 (small); seasoned, trail-runner active (90) couple; plainly too little dog"
+    },
+    {
+     "id": "cavapoo",
+     "reason": "energy 3, size 2 (small); seasoned, trail-runner active (90) couple; plainly too little dog"
+    },
+    {
+     "id": "boston-terrier",
+     "reason": "energy 3, size 2 (small); seasoned, trail-runner active (90) couple; plainly too little dog"
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "name": "26. First-time family, suburb with yard, medium, moderate energy",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "family",
+    "activity": 50,
+    "space": "house-yard",
+    "grooming": 50,
+    "experience": "first",
+    "size": "medium",
+    "kids": 70,
+    "allergy": "none"
+   },
+   "good": [
+    {
+     "id": "poodle",
+     "reason": "kids 5, experience 2, size 3 (medium); first-time family with kids, medium dog"
+    },
+    {
+     "id": "bulldog",
+     "reason": "kids 4, experience 1, size 3 (medium); first-time family with kids, medium dog"
+    },
+    {
+     "id": "basset-hound",
+     "reason": "kids 4, experience 2, size 3 (medium); first-time family with kids, medium dog"
+    },
+    {
+     "id": "goldendoodle",
+     "reason": "kids 5, experience 2, energy 4; first-time family with kids; the description notes it comes from mini to standard sizes, and medium ones sit in 25-60 lbs"
+    },
+    {
+     "id": "pembroke-welsh-corgi",
+     "reason": "kids 4, experience 2, energy 4; first-time family with kids, moderately active; adults are about 25-30 lbs, inside the 25-60 lb range"
+    },
+    {
+     "id": "cocker-spaniel",
+     "reason": "kids 4, experience 2, energy 3, grooming 4; first-time family with kids, some grooming OK; adults are about 20-30 lbs, on the small/medium line"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "border-collie",
+     "reason": "experience 5, kids 3; first-timers, kids pretty important"
+    },
+    {
+     "id": "rottweiler",
+     "reason": "experience 5, kids 3; first-timers, kids pretty important"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "experience 5; first-time owners"
+    },
+    {
+     "id": "australian-shepherd",
+     "reason": "experience 4, energy 5; moderately active (50) first-timers"
+    },
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "experience 4, energy 5; moderately active (50) first-timers"
+    },
+    {
+     "id": "brittany",
+     "reason": "experience 4, energy 5; moderately active (50) first-timers"
+    },
+    {
+     "id": "siberian-husky",
+     "reason": "experience 4, energy 5; moderately active (50) first-timers"
+    },
+    {
+     "id": "samoyed",
+     "reason": "experience 4, energy 4; moderately active (50) first-timers"
+    },
+    {
+     "id": "weimaraner",
+     "reason": "experience 4, size 4 (large); first-timers wanting a medium dog"
+    },
+    {
+     "id": "great-dane",
+     "reason": "experience 4, size 5 (xlarge); first-timers wanting a medium dog"
+    },
+    {
+     "id": "vizsla",
+     "reason": "energy 5, experience 3; moderately active (50) first-timers"
+    },
+    {
+     "id": "chihuahua",
+     "reason": "kids 2, size 1 (small); kids pretty important, medium dog wanted"
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "name": "27. Retiree, house without yard, low energy, loves grooming",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "solo",
+    "activity": 20,
+    "space": "house-no-yard",
+    "grooming": 100,
+    "experience": "some",
+    "size": "any",
+    "kids": 0,
+    "allergy": "none"
+   },
+   "good": [
+    {
+     "id": "shih-tzu",
+     "reason": "energy 2, grooming 4; low-energy retiree who loves grooming"
+    },
+    {
+     "id": "maltese",
+     "reason": "energy 2, grooming 4; low-energy retiree who loves grooming"
+    },
+    {
+     "id": "havanese",
+     "reason": "energy 3, grooming 4, space 5; low-energy retiree who loves grooming, no yard"
+    },
+    {
+     "id": "bichon-frise",
+     "reason": "energy 3, grooming 4, space 5; low-energy retiree who loves grooming, no yard"
+    },
+    {
+     "id": "yorkshire-terrier",
+     "reason": "energy 3, grooming 4, space 5; low-energy retiree who loves grooming, no yard"
+    },
+    {
+     "id": "cavalier-king-charles-spaniel",
+     "reason": "energy 3, space 5; low-energy retiree, no yard"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "border-collie",
+     "reason": "energy 5, space 1; couch-potato retiree (20), no yard"
+    },
+    {
+     "id": "australian-shepherd",
+     "reason": "energy 5, space 1; couch-potato retiree (20), no yard"
+    },
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "energy 5, space 1; couch-potato retiree (20), no yard"
+    },
+    {
+     "id": "brittany",
+     "reason": "energy 5, space 1; couch-potato retiree (20), no yard"
+    },
+    {
+     "id": "siberian-husky",
+     "reason": "energy 5, space 1; couch-potato retiree (20), no yard"
+    },
+    {
+     "id": "vizsla",
+     "reason": "energy 5, space 1; couch-potato retiree (20), no yard"
+    },
+    {
+     "id": "weimaraner",
+     "reason": "energy 5, space 1; couch-potato retiree (20), no yard"
+    },
+    {
+     "id": "samoyed",
+     "reason": "energy 4, space 1; couch-potato retiree (20), no yard"
+    },
+    {
+     "id": "rottweiler",
+     "reason": "experience 5; only some experience"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "experience 5; only some experience"
+    },
+    {
+     "id": "labrador-retriever",
+     "reason": "energy 4; couch-potato retiree (20)"
+    },
+    {
+     "id": "german-shepherd",
+     "reason": "energy 4; couch-potato retiree (20)"
+    },
+    {
+     "id": "beagle",
+     "reason": "energy 4; couch-potato retiree (20)"
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "name": "28. Experienced, rural, wants a guard-type large dog",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "couple",
+    "activity": 60,
+    "space": "rural",
+    "grooming": 30,
+    "experience": "seasoned",
+    "size": "large",
+    "kids": 0,
+    "allergy": "none"
+   },
+   "good": [
+    {
+     "id": "rottweiler",
+     "reason": "experience 5, grooming 2, size 5 (xlarge); seasoned rural couple wanting a large guardian; described as a guardian"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "experience 5, grooming 1, size 4 (large); seasoned rural couple wanting a large guardian; described as a guardian"
+    },
+    {
+     "id": "german-shepherd",
+     "reason": "experience 3, size 4 (large), energy 4; seasoned rural couple wanting a large guard-type working dog"
+    },
+    {
+     "id": "great-dane",
+     "reason": "energy 3, grooming 2, size 5 (xlarge), experience 4; seasoned rural couple, moderately active, occasional brushing, large dog"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "chihuahua",
+     "reason": "size 1 (small); large guard-type dog wanted"
+    },
+    {
+     "id": "maltese",
+     "reason": "size 1 (small); large guard-type dog wanted"
+    },
+    {
+     "id": "yorkshire-terrier",
+     "reason": "size 1 (small); large guard-type dog wanted"
+    },
+    {
+     "id": "pomeranian",
+     "reason": "size 1 (small); large guard-type dog wanted"
+    },
+    {
+     "id": "shih-tzu",
+     "reason": "size 2 (small); large guard-type dog wanted"
+    },
+    {
+     "id": "cavalier-king-charles-spaniel",
+     "reason": "size 2 (small); large guard-type dog wanted"
+    },
+    {
+     "id": "havanese",
+     "reason": "size 2 (small); large guard-type dog wanted"
+    },
+    {
+     "id": "bichon-frise",
+     "reason": "size 1 (small); large guard-type dog wanted"
+    },
+    {
+     "id": "cavapoo",
+     "reason": "size 2 (small); large guard-type dog wanted"
+    },
+    {
+     "id": "french-bulldog",
+     "reason": "size 2 (small); large guard-type dog wanted"
+    },
+    {
+     "id": "boston-terrier",
+     "reason": "size 2 (small); large guard-type dog wanted"
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "name": "29. Active couple, house with yard, some experience, any size",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "couple",
+    "activity": 80,
+    "space": "house-yard",
+    "grooming": 50,
+    "experience": "some",
+    "size": "any",
+    "kids": 0,
+    "allergy": "none"
+   },
+   "good": [
+    {
+     "id": "labrador-retriever",
+     "reason": "energy 4, experience 1; very active couple with a yard, some experience"
+    },
+    {
+     "id": "golden-retriever",
+     "reason": "energy 4, experience 1; very active couple with a yard, some experience"
+    },
+    {
+     "id": "boxer",
+     "reason": "energy 4, experience 2; very active couple with a yard, some experience"
+    },
+    {
+     "id": "vizsla",
+     "reason": "energy 5, experience 3, grooming 1; very active couple with a yard, some experience"
+    },
+    {
+     "id": "labradoodle",
+     "reason": "energy 4, experience 2, grooming 4; very active couple, some grooming OK"
+    },
+    {
+     "id": "goldendoodle",
+     "reason": "energy 4, experience 2, grooming 4; very active couple, some grooming OK"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "basset-hound",
+     "reason": "energy 1; very active couple (80)"
+    },
+    {
+     "id": "bulldog",
+     "reason": "energy 2; very active couple (80)"
+    },
+    {
+     "id": "french-bulldog",
+     "reason": "energy 2; very active couple (80)"
+    },
+    {
+     "id": "shih-tzu",
+     "reason": "energy 2; very active couple (80)"
+    },
+    {
+     "id": "maltese",
+     "reason": "energy 2; very active couple (80)"
+    },
+    {
+     "id": "border-collie",
+     "reason": "experience 5; only some experience"
+    },
+    {
+     "id": "doberman-pinscher",
+     "reason": "experience 5; only some experience"
+    },
+    {
+     "id": "rottweiler",
+     "reason": "experience 5, energy 3; some experience, very active couple"
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "name": "30. Family with a toddler, medium gentle dog",
+   "answers": {
+    "q1_mode": "none",
+    "q1_breed1": "",
+    "q1_breed2": "",
+    "who": "family",
+    "activity": 50,
+    "space": "house-yard",
+    "grooming": 50,
+    "experience": "some",
+    "size": "medium",
+    "kids": 100,
+    "allergy": "none"
+   },
+   "good": [
+    {
+     "id": "poodle",
+     "reason": "kids 5, size 3 (medium), experience 2; toddler non-negotiable, medium dog, some experience"
+    },
+    {
+     "id": "bulldog",
+     "reason": "kids 4, size 3 (medium), experience 1; toddler non-negotiable, medium dog, some experience"
+    },
+    {
+     "id": "basset-hound",
+     "reason": "kids 4, size 3 (medium), experience 2; toddler non-negotiable, medium dog, some experience"
+    },
+    {
+     "id": "goldendoodle",
+     "reason": "kids 5, experience 2; toddler non-negotiable, some experience; the description notes it comes from mini to standard sizes, and medium ones sit in 25-60 lbs"
+    },
+    {
+     "id": "beagle",
+     "reason": "kids 5, experience 3, grooming 2; toddler non-negotiable, some experience; 15-inch beagles are about 20-30 lbs, on the small/medium line"
+    },
+    {
+     "id": "cocker-spaniel",
+     "reason": "kids 4, experience 2, energy 3; toddler non-negotiable, moderately active; adults are about 20-30 lbs, on the small/medium line"
+    },
+    {
+     "id": "pembroke-welsh-corgi",
+     "reason": "kids 4, experience 2; toddler non-negotiable, some experience; adults are about 25-30 lbs, inside the 25-60 lb range"
+    }
+   ],
+   "wrong": [
+    {
+     "id": "border-collie",
+     "reason": "kids 3, experience 5; toddler non-negotiable"
+    },
+    {
+     "id": "rottweiler",
+     "reason": "kids 3, experience 5; toddler non-negotiable"
+    },
+    {
+     "id": "chihuahua",
+     "reason": "kids 2, size 1 (small); toddler non-negotiable, medium dog wanted"
+    },
+    {
+     "id": "maltese",
+     "reason": "kids 3, size 1 (small); toddler non-negotiable, medium dog wanted"
+    },
+    {
+     "id": "pomeranian",
+     "reason": "kids 3, size 1 (small); toddler non-negotiable, medium dog wanted"
+    },
+    {
+     "id": "dachshund",
+     "reason": "kids 3, size 2 (small); toddler non-negotiable, medium dog wanted"
+    },
+    {
+     "id": "australian-shepherd",
+     "reason": "energy 5, experience 4; moderately active (50) family with some experience"
+    },
+    {
+     "id": "german-shorthaired-pointer",
+     "reason": "energy 5, experience 4; moderately active (50) family with some experience"
+    },
+    {
+     "id": "brittany",
+     "reason": "energy 5, experience 4; moderately active (50) family with some experience"
+    },
+    {
+     "id": "siberian-husky",
+     "reason": "energy 5, experience 4; moderately active (50) family with some experience"
+    },
+    {
+     "id": "vizsla",
+     "reason": "energy 5, experience 3; moderately active (50) family with some experience"
+    },
+    {
+     "id": "weimaraner",
+     "reason": "energy 5, size 4 (large); moderately active family wanting a medium dog"
+    }
+   ]
+  }
+ ]
+}
