@@ -30,7 +30,9 @@ export const PENALTIES = {
   energyAbove: 0.30, // per step the dog's energy is ABOVE the household's
   energyBelow: 0.15, // per step the dog's energy is BELOW the household's
   spaceShort: 0.30, // per step the dog's apartment rating is under what the home needs
+  spaceOverkill: 0.10, // per step past OVERKILL_DEAD_ZONE that the dog needs LESS room than the home offers (2026-12-17)
   experienceOver: 0.35, // per step the dog needs more experience than the owner has
+  experienceOverkill: 0.10, // per step past OVERKILL_DEAD_ZONE that the dog needs LESS experience than the owner brings (2026-12-17)
   allergyMild: 0.30, // per shedding step above ALLERGY_FREE_SHEDDING.mild; was 0.20 (v2). Keep under 0.45 or a mild fit drops below a real one
   allergyReal: 0.30, // per shedding step above ALLERGY_FREE_SHEDDING.real
   groomingOver: 0.30, // per step the dog needs more grooming than offered
@@ -47,6 +49,26 @@ export const SPACE_MIN_RATING: Record<string, number> = {
 
 /** Highest `experience_level` (1-5) each owner can take without a penalty. */
 export const EXPERIENCE_MAX: Record<string, number> = { first: 2, some: 4, seasoned: 5 };
+
+/**
+ * Two-sided space and experience (2026-12-17). A dog that needs much LESS than the
+ * family offers loses a little: (gap - OVERKILL_DEAD_ZONE) steps x the *Overkill
+ * penalty, where gap = how far below the offer the dog's need sits. A gap inside
+ * the dead zone costs nothing. Never a rule-out. Grooming and allergy stay one-sided.
+ * Keep the most an overkill can cost (largest gap) well under ONE step of
+ * spaceShort / experienceOver: a dog needing more than the family has must always
+ * show a lower score than an otherwise-equal dog that fits (tested).
+ */
+export const OVERKILL_DEAD_ZONE = 1;
+/** The space each home offers, on the breed `space` scale (5 = fine in an apartment, 1 = needs the most room). */
+export const SPACE_OFFERED: Record<string, number> = {
+  apartment: 5,
+  'house-no-yard': 4,
+  'house-yard': 2,
+  rural: 1,
+};
+/** The experience each owner brings, on the breed `experience_level` scale. */
+export const EXPERIENCE_OFFERED: Record<string, number> = { first: 1, some: 3, seasoned: 5 };
 
 /** Size ranges on the breed `size_preference` scale (1 tiny - 5 very large). */
 export const SIZE_RANGES: Record<string, [number, number]> = {
@@ -263,6 +285,11 @@ function sizeStepsOutside(breed: Breed, answers: QuizAnswers): number {
   return 0;
 }
 
+/** Steps of "needs much less than offered" that count: the gap past the dead zone. */
+export function overkillSteps(gap: number): number {
+  return Math.max(0, gap - OVERKILL_DEAD_ZONE);
+}
+
 // ----- Step 1: rule-outs -----
 
 /** Every Step 1 rule this breed fails for these answers (before any loosening). */
@@ -292,13 +319,16 @@ export function factorFits(breed: Breed, answers: QuizAnswers): FactorFit[] {
   const gap = breed.activity_level - household;
   const energy = clamp01(1 - (gap > 0 ? gap * PENALTIES.energyAbove : -gap * PENALTIES.energyBelow));
 
-  // Space — limit: only a dog less apartment-friendly than the home needs loses points.
+  // Space — two-sided: a dog less apartment-friendly than the home needs loses the
+  // most; a dog needing much less room than the home offers loses a little.
   const need = SPACE_MIN_RATING[answers.space] ?? 1;
-  const space = clamp01(1 - Math.max(0, need - breed.space) * PENALTIES.spaceShort);
+  const space = clamp01(1 - Math.max(0, need - breed.space) * PENALTIES.spaceShort
+    - overkillSteps(breed.space - (SPACE_OFFERED[answers.space] ?? SPACE_OFFERED.rural)) * PENALTIES.spaceOverkill);
 
-  // Experience — limit.
+  // Experience — two-sided, the same way.
   const maxExp = EXPERIENCE_MAX[answers.experience] ?? EXPERIENCE_MAX.first;
-  const experience = clamp01(1 - Math.max(0, breed.experience_level - maxExp) * PENALTIES.experienceOver);
+  const experience = clamp01(1 - Math.max(0, breed.experience_level - maxExp) * PENALTIES.experienceOver
+    - overkillSteps((EXPERIENCE_OFFERED[answers.experience] ?? EXPERIENCE_OFFERED.first) - breed.experience_level) * PENALTIES.experienceOverkill);
 
   // Kids — strength: good-with-young-children 1 → 0, 5 → 1, weighted by the slider.
   const kids = clamp01((breed.good_with_kids - 1) / 4);

@@ -7,9 +7,21 @@
 // (old/matchingEngine.v2.ts, same breed data) with the current engine, and
 // checks were added for the tie-break, the mild-allergy lean and the toy line.
 // (old/matchingEngine.old.ts is the pre-v2 engine from 411f4cb, kept for history.)
+//
+// Two-sided fit, 2026-12-17 (later the same day): space and experience now also
+// cost a dog a little when it needs MUCH LESS than the family offers. The "before"
+// column is now the tuned engine as shipped that morning (old/matchingEngine.tuned.ts).
+// The old "more space / more experience never lowers a score" checks are replaced by:
+//   rule 1: more space or more experience never rules a dog out;
+//   rule 2: a dog needing more than the family has always shows a lower score than
+//           an otherwise-equal dog that fits.
+// "score-unchanged" now means: against the tuned engine, nothing moves except the
+// new overkill cost. The pressure test (pressure.ts) adds part A (answer key) and
+// part B (every breed wins its own family) as required checks; C and D are reported.
 import { writeFileSync } from 'node:fs';
 import * as NEW from '../../src/lib/matchingEngine';
-import * as OLD from './old/matchingEngine.v2';
+import * as OLD from './old/matchingEngine.tuned';
+import { partA, partB, partC, partD, loadKey } from './pressure';
 import type { Breed, QuizAnswers, Allergy } from '../../src/lib/matchingEngine';
 
 type Family = {
@@ -142,7 +154,7 @@ for (const f of FAMILIES) {
   }
   const tag = (m: any) => `${m.asked ? ' (asked' + (m.warning ? ', ⚠ ' + m.warning : '') + ')' : ''}${m.toyCaution ? ' (toy line)' : ''}`;
   const newCol = nr.matches.map((m) => `${fmt(m)}${tag(m)}`).join(' · ') + ` · wildcard ${fmt(nr.wildcard)}${nr.wildcard ? tag(nr.wildcard) : ''}`;
-  const oldCol = or.matches.map((m: any) => `${fmt(m)}${m.asked ? ' (asked' + (m.warning ? ', ⚠ ' + m.warning : '') + ')' : ''}`).join(' · ') + ` · wildcard ${fmt(or.wildcard as any)}`;
+  const oldCol = or.matches.map((m: any) => `${fmt(m)}${tag(m)}`).join(' · ') + ` · wildcard ${fmt(or.wildcard as any)}${or.wildcard ? tag(or.wildcard) : ''}`;
   rows.push(`| ${f.name} | ${oldCol} | ${newCol}${nr.relaxed ? ' (loosened)' : ''} |`);
 }
 
@@ -227,20 +239,32 @@ for (const size of SIZES) for (const kids of KIDS) for (const allergy of ALLERGI
   }
   for (const b of breeds) {
     const s = sc(b, a);
-    // Fix 1 and 3 never change a shown score: with no allergy or a real one, every score equals v2's.
-    // (A mild allergy changes scores by design: Fix 2.)
-    if (allergy !== 'mild' && OLD.scoreBreed(b as any, a as any) !== s) { bump('score-unchanged'); fail(`score changed vs v2: ${b.name} ${OLD.scoreBreed(b as any, a as any)} → ${s} ${JSON.stringify(a)}`); }
+    // Nothing moves but the new overkill cost: every factor fit equals the tuned
+    // engine's, except space and experience, which may only drop, and only when
+    // the dog needs much less than offered.
+    {
+      const nf = NEW.factorFits(b, a), of = OLD.factorFits(b as any, a as any);
+      const over = {
+        space: NEW.overkillSteps(b.space - NEW.SPACE_OFFERED[space]),
+        experience: NEW.overkillSteps(NEW.EXPERIENCE_OFFERED[experience] - b.experience_level),
+      } as Record<string, number>;
+      for (let i = 0; i < nf.length; i++) {
+        const k = nf[i].key, same = nf[i].fit === of[i].fit && nf[i].weight === of[i].weight;
+        const ok = k in over && over[k] > 0 ? nf[i].fit < of[i].fit && nf[i].weight === of[i].weight : same;
+        if (!ok) { bump('score-unchanged'); fail(`factor ${k} moved vs tuned: ${b.name} ${of[i].fit} → ${nf[i].fit} ${JSON.stringify(a)}`); }
+      }
+    }
     // A mild allergy never rules a breed out.
     if (allergy === 'mild' && NEW.failedRules(b, a).includes('allergy')) { bump('mild-ruleout'); fail(`mild allergy rules out ${b.name}`); }
     // Grooming more never lowers a score.
     const gi = GROOM.indexOf(grooming);
     if (gi < GROOM.length - 1 && sc(b, { ...a, grooming: GROOM[gi + 1] }) < s) { bump('grooming'); fail(`grooming: ${b.name} ${JSON.stringify(a)}`); }
-    // More experience never lowers a score.
+    // Rule 1: more experience, or more space (apartment → house without yard →
+    // house with yard → rural), never rules a dog out.
     const ei = EXPS.indexOf(experience);
-    if (ei < EXPS.length - 1 && sc(b, { ...a, experience: EXPS[ei + 1] }) < s) { bump('experience'); fail(`experience: ${b.name} ${JSON.stringify(a)}`); }
-    // Apartment → house without yard → house with yard (→ rural) never lowers a score.
+    if (ei < EXPS.length - 1 && !NEW.failedRules(b, { ...a, experience: EXPS[ei + 1] }).every((r) => NEW.failedRules(b, a).includes(r))) { bump('experience-ruleout'); fail(`more experience rules out ${b.name} ${JSON.stringify(a)}`); }
     const si = SPACES.indexOf(space);
-    if (si < SPACES.length - 1 && sc(b, { ...a, space: SPACES[si + 1] }) < s) { bump('space'); fail(`space: ${b.name} ${JSON.stringify(a)}`); }
+    if (si < SPACES.length - 1 && !NEW.failedRules(b, { ...a, space: SPACES[si + 1] }).every((r) => NEW.failedRules(b, a).includes(r))) { bump('space-ruleout'); fail(`more space rules out ${b.name} ${JSON.stringify(a)}`); }
     // Real → mild → none: the allergy fit never drops and the rule-outs never grow (required).
     const ai = ALLERGIES.indexOf(allergy);
     if (ai < ALLERGIES.length - 1) {
@@ -254,6 +278,38 @@ for (const size of SIZES) for (const kids of KIDS) for (const allergy of ALLERGI
     }
   }
 }
+
+// ----- 2b. Rule 2: needing more than the family has always shows a lower score -----
+// For every grid answer set and every breed, make copies of the breed that differ
+// ONLY in their space rating (1-5), then only in experience (1-5). Every copy that
+// needs more than the family has must show a lower score than every copy that fits,
+// including the copy that needs the least (the biggest overkill).
+for (const activity of ACT) for (const space of SPACES) for (const experience of EXPS)
+for (const size of SIZES) for (const kids of KIDS) for (const allergy of ALLERGIES) for (const grooming of GROOM) {
+  const a: QuizAnswers = { ...base, who: 'family', activity, space, experience, size, kids, allergy, grooming };
+  for (const b of breeds) {
+    for (const [field, short] of [
+      ['space', (v: number) => v < (NEW.SPACE_MIN_RATING[space] ?? 1)],
+      ['experience_level', (v: number) => v > (NEW.EXPERIENCE_MAX[experience] ?? 2)],
+    ] as const) {
+      let worstFit = Infinity, bestShort = -Infinity;
+      for (let v = 1; v <= 5; v++) {
+        const s = NEW.scoreBreed({ ...b, [field]: v } as Breed, a);
+        if (short(v)) bestShort = Math.max(bestShort, s); else worstFit = Math.min(worstFit, s);
+      }
+      if (bestShort >= worstFit) { bump(`needs-more-lower-${field === 'space' ? 'space' : 'experience'}`); fail(`rule 2 (${field}): ${b.name} needs-more copy ${bestShort} ≥ fitting copy ${worstFit} ${JSON.stringify(a)}`); }
+    }
+  }
+}
+
+// ----- 2c. Pressure test, parts A and B (required); C and D (reported) -----
+const key = loadKey();
+const A = partA(NEW, key), Aold = partA(OLD, key);
+for (const r of A) if (!r.pass) fail(`answer key: family ${r.name} top 3 ${r.top3.join(', ')}: ${r.good} good${r.wrongHits.length ? `, wrong: ${r.wrongHits.map((w) => `${w.id} (${w.reason})`).join('; ')}` : ''}`);
+const B = partB(NEW), Bold = partB(OLD);
+for (const r of B) if (r.rank > 3) fail(`own family: ${r.name} ranks #${r.rank} in its own ideal family (top 3: ${r.top3.join(', ')})`);
+const C = partC(NEW), Cold = partC(OLD);
+const D = partD(NEW);
 
 // ----- 3. Loosening: a synthetic breed list where the rules leave fewer than 4 -----
 {
@@ -304,16 +360,27 @@ for (const f of FAMILIES) {
 
 // ----- Output -----
 const md: string[] = [];
-md.push(`## Test families: before vs after the 2026-12-17 tuning`, '');
+md.push(`## Test families: before vs after the 2026-12-17 two-sided change`, '');
 md.push(`Scores are the 0-100 fit. "asked" = the breed typed in question 1; ⚠ = it failed a rule-out and shows a "Heads up" line.`, '');
-md.push(`| Family | Before (v2, 2026-12-15): top 3 · wildcard | After (tuning, 2026-12-17): top 3 · wildcard |`, `|---|---|---|`, ...rows, '');
+md.push(`| Family | Before (tuned, 2026-12-17 am): top 3 · wildcard | After (two-sided): top 3 · wildcard |`, `|---|---|---|`, ...rows, '');
 md.push(`## Fairness checks`, '');
 md.push(`Grid: ${combos} answer combinations × ${breeds.length} breeds.`, '');
 md.push(`| Check | Breaks |`, `|---|---|`);
-for (const k of ['grooming', 'experience', 'space', 'allergy-fit', 'allergy-ruleouts', 'allergy-top', 'allergy-top-asked', 'asked-rule-break', 'three-matches', 'three-matches-asked', 'score-unchanged', 'tie-order', 'mild-top3-shedding', 'mild-ruleout', 'toy-line']) md.push(`| ${k} | ${counts[k] ?? 0} |`);
+for (const k of ['grooming', 'experience-ruleout', 'space-ruleout', 'needs-more-lower-space', 'needs-more-lower-experience', 'allergy-fit', 'allergy-ruleouts', 'allergy-top', 'allergy-top-asked', 'asked-rule-break', 'three-matches', 'three-matches-asked', 'score-unchanged', 'tie-order', 'mild-top3-shedding', 'mild-ruleout', 'toy-line']) md.push(`| ${k} | ${counts[k] ?? 0} |`);
 md.push(`| allergy-score-literal (reported, see report) | ${counts['allergy-score-literal'] ?? 0} |`);
 md.push(`| relaxed-in-grid (how often rules had to loosen) | ${counts['relaxed-in-grid'] ?? 0} |`);
 md.push(`| answer sets still tied at the #3 cut after closeness (unrounded score, then file order, decides; reported) | ${tieAtCut} |`, '');
+md.push(`## Pressure test`, '');
+md.push(`### A. Answer key (required: every family passes)`, '', `Before: ${Aold.filter((r) => r.pass).length}/${A.length} pass. After: ${A.filter((r) => r.pass).length}/${A.length} pass.`, '');
+md.push(`| Family | Before top 3 | After top 3 | Good (after) | Result |`, `|---|---|---|---|---|`);
+for (let i = 0; i < A.length; i++) md.push(`| ${A[i].name} | ${Aold[i].top3.join(', ')} | ${A[i].top3.join(', ')} | ${A[i].good} | ${A[i].pass ? 'pass' : 'FAIL' + (A[i].wrongHits.length ? ': wrong ' + A[i].wrongHits.map((w) => w.id).join(', ') : ': under 2 good')} |`);
+md.push('', `### B. Every breed in its own ideal family's top 3 (required)`, '', `Before: ${Bold.filter((r) => r.rank <= 3).length}/40. After: ${B.filter((r) => r.rank <= 3).length}/40.`, '');
+for (const r of B.filter((x) => x.rank > 3)) md.push(`- ${r.name}: #${r.rank} (${r.fit}); beaten by ${r.beatenBy.map((x) => `${x.name} ${x.fit}: ${x.why}`).join('; ')}`);
+md.push('', `### C. Top-3 spread over ${C.n} answer sets (reported)`, '', `| Breed | Before | After |`, `|---|---|---|`);
+for (const [name, v] of Object.entries(C.top).sort((x, y) => y[1] - x[1])) md.push(`| ${name} | ${Cold.top[name]} (${(100 * Cold.top[name] / C.n).toFixed(1)}%) | ${v} (${(100 * v / C.n).toFixed(1)}%) |`);
+md.push('', `### D. Why #1 beat #4, 10 random answer sets (reported)`, '');
+for (const d of D) md.push(`- ${d.flagged ? '**FLAG** ' : ''}${d.sentence} _(${d.answers.space}, ${d.answers.experience}, activity ${d.answers.activity}, size ${d.answers.size}, kids ${d.answers.kids}, grooming ${d.answers.grooming}, allergy ${d.answers.allergy})_`);
+md.push('');
 md.push(`## Top-3 spread in the test grid (reported, not failed)`, '', `| Breed | Top-3 places | Share of ${combos} |`, `|---|---|---|`);
 for (const b of breeds.map((x) => x.name).sort((x, y) => (top3[y] ?? 0) - (top3[x] ?? 0))) md.push(`| ${b} | ${top3[b] ?? 0} | ${(100 * (top3[b] ?? 0) / combos).toFixed(1)}% |`);
 md.push('');
