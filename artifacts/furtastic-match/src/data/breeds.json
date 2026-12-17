@@ -1169,7 +1169,7 @@
       "#FFD8EC"
     ],
     "size": "small",
-    "activity_level": 4,
+    "activity_level": 3,
     "space": 5,
     "grooming": 1,
     "shedding": 2,
@@ -1223,22 +1223,22 @@
     "sponsored": false,
     "last_updated": "2026-05",
     "affiliate_link": "",
-    "description": "The original doodle — a smart, friendly Lab–Poodle cross with a low-shedding coat and a love of activity.",
+    "description": "The original doodle — a smart, friendly Lab–Poodle cross with a love of activity. How much it sheds varies by generation and parent.",
     "why_it_fits": {
       "family": "Patient, playful, and eager to please — a Labradoodle slots into a busy family that can give it real exercise.",
       "couple": "Great for an active couple who want a trainable adventure buddy for hikes, runs, and weekends outdoors.",
       "solo": "A devoted, highly trainable companion that keeps a solo owner moving and rarely leaves your side."
     },
     "meta_title": "Labradoodle: Is This the Right Dog for Your Family? | FurtasticMatch",
-    "meta_description": "Is a Labradoodle right for your family? Honest guide to the Lab–Poodle cross — temperament, low-shed coat, exercise needs, health, and cost.",
+    "meta_description": "Is a Labradoodle right for your family? Honest guide to the Lab–Poodle cross — temperament, shedding, exercise needs, health, and cost.",
     "breed_page_content": {
-      "intro": "As a mixed breed, individual Labradoodles can vary more than purebreds — coat type, energy, and size depend on which parent's genes dominate and the dog's generation (F1, F1b, F2). The traits below reflect F1b-typical dogs, which are the most predictable and most commonly bred. The Labradoodle pairs the Labrador's friendly, trainable nature with the Poodle's low-shedding coat. Originally bred in Australia as a hypoallergenic guide dog, it kicked off the entire doodle movement — and remains one of the most popular crosses for active families.",
+      "intro": "As a mixed breed, individual Labradoodles can vary more than purebreds — coat type, energy, and size depend on which parent's genes dominate and the dog's generation (F1, F1b, F2). The traits below reflect F1b-typical dogs, which are the most predictable and most commonly bred. The Labradoodle pairs the Labrador's friendly, trainable nature with the Poodle's coat, though how much it sheds varies by generation and parent. Originally bred in Australia as a guide dog for a blind woman whose husband was allergic to dogs, it kicked off the entire doodle movement — and remains one of the most popular crosses for active families.",
       "traits": "Friendly, intelligent, energetic, and people-oriented. F1b Labradoodles inherit strong Lab drive and Poodle smarts, making them quick to train but in need of a real outlet for their energy.",
       "family_fit": "Excellent with kids of all ages — affectionate and tolerant. Their size and energy mean supervision around toddlers, but the temperament is reliably gentle.",
-      "grooming": "The wavy-to-curly F1b coat sheds little but needs regular work: brushing several times a week to prevent matting, plus professional grooming every 6–8 weeks.",
+      "grooming": "Shedding varies by generation and parent, and there's no guarantee: some Labradoodles shed very little, others shed a lot. The wavy-to-curly coat needs regular work: brushing several times a week to prevent matting, plus professional grooming every 6–8 weeks.",
       "activity": "High energy — plan on 60–90 minutes of vigorous activity daily plus mental work. Under-exercised Labradoodles get restless and inventive.",
       "cost": "Purchase price: $1,500–$3,500. Annual costs: $1,500–$2,500.",
-      "fun_fact": "The Labradoodle was originally developed in Australia in the 1980s as a hypoallergenic guide dog — the breed that kicked off the entire doodle movement."
+      "fun_fact": "The Labradoodle was originally developed in Australia in the 1980s as a guide dog for a blind woman whose husband was allergic to dogs — the breed that kicked off the entire doodle movement."
     }
   },
   {
@@ -1272,12 +1272,12 @@
       "solo": "Affectionate and people-focused — a Goldendoodle thrives with an owner who's around and active."
     },
     "meta_title": "Goldendoodle: Is This the Right Dog for Your Family? | FurtasticMatch",
-    "meta_description": "Is a Goldendoodle right for your family? Honest guide to the Golden–Poodle cross — temperament, low-shed coat, size range, exercise, health, and cost.",
+    "meta_description": "Is a Goldendoodle right for your family? Honest guide to the Golden–Poodle cross — temperament, shedding, size range, exercise, health, and cost.",
     "breed_page_content": {
-      "intro": "As a mixed breed, individual Goldendoodles can vary more than purebreds — coat type, energy, and size depend on which parent's genes dominate and the dog's generation (F1, F1b, F2). The traits below reflect F1b-typical dogs, which are the most predictable and most commonly bred. The Goldendoodle blends the Golden Retriever's warmth with the Poodle's brains and low-shedding coat. It comes in a wider size range than almost any other cross, from 15-pound minis to 75-pound standards, all sharing the same friendly, trainable temperament.",
+      "intro": "As a mixed breed, individual Goldendoodles can vary more than purebreds — coat type, energy, and size depend on which parent's genes dominate and the dog's generation (F1, F1b, F2). The traits below reflect F1b-typical dogs, which are the most predictable and most commonly bred. The Goldendoodle blends the Golden Retriever's warmth with the Poodle's brains. How much it sheds varies by generation and parent. It comes in a wider size range than almost any other cross, from 15-pound minis to 75-pound standards, all sharing the same friendly, trainable temperament.",
       "traits": "Outgoing, gentle, intelligent, and eager to please. Goldendoodles are social to the core and bond hard to their people, which makes them a joy to train and prone to missing you when you're gone.",
       "family_fit": "Excellent. Tolerant and affectionate with kids, and friendly with other pets. Standards are big enough to need supervision with toddlers; the temperament itself is soft.",
-      "grooming": "The wavy F1b coat sheds little but mats easily — brush several times a week and book professional grooming every 6–8 weeks.",
+      "grooming": "Shedding varies by generation and parent, and there's no guarantee: some Goldendoodles shed very little, others shed a lot. The wavy coat mats easily — brush several times a week and book professional grooming every 6–8 weeks.",
       "activity": "High energy — 60–90 minutes of daily activity plus mental stimulation keeps a Goldendoodle balanced. Mini lines need a bit less than standards.",
       "cost": "Purchase price: $1,500–$4,000. Annual costs: $1,500–$2,500.",
       "fun_fact": "Goldendoodles come in a wider size range than almost any other \"breed\" — from 15-pound minis to 80-pound standards — all from the same cross."
@@ -1314,15 +1314,15 @@
       "solo": "A devoted lap dog that adapts to apartment life and loves being wherever you are."
     },
     "meta_title": "Cavapoo: Is This the Right Dog for Your Family? | FurtasticMatch",
-    "meta_description": "Is a Cavapoo right for you? Honest guide to the Cavalier–Poodle cross — gentle temperament, low-shed coat, apartment fit, the cardiac health to watch, and cost.",
+    "meta_description": "Is a Cavapoo right for you? Honest guide to the Cavalier–Poodle cross — gentle temperament, shedding, apartment fit, the cardiac health to watch, and cost.",
     "breed_page_content": {
-      "intro": "As a mixed breed, individual Cavapoos can vary more than purebreds — coat type, energy, and size depend on which parent's genes dominate and the dog's generation (F1, F1b, F2). The traits below reflect F1b-typical dogs, which are the most predictable and most commonly bred. The Cavapoo combines the Cavalier King Charles Spaniel's famously sweet temperament with the Poodle's low-shedding coat. Small, gentle, and adaptable, it has become one of the fastest-growing designer breeds in the US and UK.",
+      "intro": "As a mixed breed, individual Cavapoos can vary more than purebreds — coat type, energy, and size depend on which parent's genes dominate and the dog's generation (F1, F1b, F2). The traits below reflect F1b-typical dogs, which are the most predictable and most commonly bred. The Cavapoo combines the Cavalier King Charles Spaniel's famously sweet temperament with the Poodle's coat. Small, gentle, and adaptable, it has become one of the fastest-growing designer breeds in the US and UK.",
       "traits": "Gentle, affectionate, sociable, and people-oriented. Cavapoos are mild-mannered and trainable, with none of the high drive of the sporting doodles — a true companion dog.",
       "family_fit": "Excellent, including with young children — gentle and patient by nature. As with any small dog, supervise play with toddlers to protect the dog.",
-      "grooming": "The soft, low-shedding coat needs brushing several times a week to avoid mats, plus professional grooming every 6–8 weeks. Keep the ears clean and dry.",
+      "grooming": "Shedding varies by generation and parent, and there's no guarantee: both parents are light shedders, but some Cavapoos shed more than others. The soft coat needs brushing several times a week to avoid mats, plus professional grooming every 6–8 weeks. Keep the ears clean and dry.",
       "activity": "Moderate — about 30–45 minutes a day across walks and play is plenty. Happy to match a quiet routine or a more active one.",
       "cost": "Purchase price: $1,500–$3,500. Annual costs: $1,000–$1,800.",
-      "fun_fact": "The Cavalier parent's friendly temperament combined with the Poodle's low-shedding coat has made Cavapoos one of the fastest-growing designer breeds in the US and UK."
+      "fun_fact": "The Cavalier parent's friendly temperament combined with the Poodle's coat has made Cavapoos one of the fastest-growing designer breeds in the US and UK."
     }
   },
   {
@@ -1356,12 +1356,12 @@
       "solo": "Affectionate and adaptable, especially the smaller varieties — a great apartment-friendly sidekick."
     },
     "meta_title": "Cockapoo: Is This the Right Dog for Your Family? | FurtasticMatch",
-    "meta_description": "Is a Cockapoo right for you? Honest guide to the Cocker Spaniel–Poodle cross — temperament, low-shed coat, exercise needs, health, and cost.",
+    "meta_description": "Is a Cockapoo right for you? Honest guide to the Cocker Spaniel–Poodle cross — temperament, shedding, exercise needs, health, and cost.",
     "breed_page_content": {
-      "intro": "As a mixed breed, individual Cockapoos can vary more than purebreds — coat type, energy, and size depend on which parent's genes dominate and the dog's generation (F1, F1b, F2). The traits below reflect F1b-typical dogs, which are the most predictable and most commonly bred. The Cockapoo is one of the oldest designer breeds, intentionally bred since the 1960s — decades before the modern doodle craze. It pairs the Cocker Spaniel's affectionate nature with the Poodle's low-shedding coat in a compact, friendly package.",
+      "intro": "As a mixed breed, individual Cockapoos can vary more than purebreds — coat type, energy, and size depend on which parent's genes dominate and the dog's generation (F1, F1b, F2). The traits below reflect F1b-typical dogs, which are the most predictable and most commonly bred. The Cockapoo is one of the oldest designer breeds, intentionally bred since the 1960s — decades before the modern doodle craze. It pairs the Cocker Spaniel's affectionate nature with the Poodle's coat in a compact, friendly package. How much it sheds varies by generation and parent.",
       "traits": "Cheerful, affectionate, intelligent, and eager to please. Cockapoos are people-loving and trainable, with a playful streak that makes them fun without being demanding.",
       "family_fit": "Very good — friendly and playful with kids and other pets. A sensible choice for first-time owners who want an adaptable small dog.",
-      "grooming": "The low-shedding coat needs brushing several times a week and professional grooming every 6–8 weeks. Clean the ears regularly to head off infections.",
+      "grooming": "Shedding varies by generation and parent, and there's no guarantee: some Cockapoos shed very little, others shed about as much as a Cocker Spaniel. The coat needs brushing several times a week and professional grooming every 6–8 weeks. Clean the ears regularly to head off infections.",
       "activity": "Moderate to high — 30–60 minutes a day of walks and play. Smaller varieties need a bit less; all enjoy a game and a puzzle.",
       "cost": "Purchase price: $1,000–$2,500. Annual costs: $1,000–$1,800.",
       "fun_fact": "The Cockapoo is one of the oldest designer breeds — they've been intentionally bred since the 1960s, predating the modern doodle craze by decades."
@@ -1398,12 +1398,12 @@
       "solo": "Loyal and people-focused — best for a solo owner with room to spare and a flexible schedule."
     },
     "meta_title": "Bernedoodle: Is This the Right Dog for Your Family? | FurtasticMatch",
-    "meta_description": "Is a Bernedoodle right for your family? Honest guide to the Bernese–Poodle cross — gentle temperament, lower-shed coat, longer lifespan, health, and cost.",
+    "meta_description": "Is a Bernedoodle right for your family? Honest guide to the Bernese–Poodle cross — gentle temperament, shedding, longer lifespan, health, and cost.",
     "breed_page_content": {
       "intro": "As a mixed breed, individual Bernedoodles can vary more than purebreds — coat type, energy, and size depend on which parent's genes dominate and the dog's generation (F1, F1b, F2). The traits below reflect F1b-typical dogs, which are the most predictable and most commonly bred. The Bernedoodle crosses the gentle, devoted Bernese Mountain Dog with the Poodle. One of the main reasons the cross exists is the Berner's tragically short lifespan — the Poodle's genes significantly extend it, while keeping the Berner's calm, affectionate temperament.",
       "traits": "Gentle, affectionate, and loyal, with a calmer energy than most doodles. Highly trainable, though some inherit a touch of Berner stubbornness.",
       "family_fit": "Excellent — the Berner's gentleness plus the Poodle's trainability makes a patient, kid-friendly dog. Standards are large, so supervise with toddlers.",
-      "grooming": "The wavy, low-to-moderate-shedding coat needs brushing several times a week and professional grooming every 6–8 weeks to prevent mats.",
+      "grooming": "Shedding varies by generation and parent, and there's no guarantee: some Bernedoodles shed very little, others shed a lot. The coat needs brushing several times a week and professional grooming every 6–8 weeks to prevent mats.",
       "activity": "Moderate — 30–60 minutes a day suits most. Lower-key than the sporting doodles, but standards still need real daily exercise and space.",
       "cost": "Purchase price: $2,500–$5,000. Annual costs: $1,800–$3,000.",
       "fun_fact": "One of the primary motivations for breeding Bernedoodles was the Bernese Mountain Dog's tragically short lifespan — the Poodle cross significantly extends it."

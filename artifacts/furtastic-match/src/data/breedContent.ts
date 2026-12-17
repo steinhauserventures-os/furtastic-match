@@ -1201,7 +1201,7 @@ export const breedContent: Record<string, BreedLongForm> = {
       {
         h2: 'Exercise and energy needs',
         body: [
-          `Chihuahuas are lively: the American Kennel Club rates their energy high and says they love to run and play. But a dog this small burns off most of that energy in a very small space, so daily exercise needs are modest: 30 to 45 minutes of walking and play covers most Chihuahuas comfortably. Much of this can happen indoors — chasing a toy through an apartment is real exercise for a four-pound dog. That said, daily outdoor time is important for mental stimulation and socialization, and skipping it leads to excess energy expressed as anxiety and barking.`,
+          `Chihuahuas are lively and, in the American Kennel Club's words, love to run and play. But a dog this small burns off most of that energy in a very small space, so daily exercise needs are modest: 30 to 45 minutes of walking and play covers most Chihuahuas comfortably. Much of this can happen indoors — chasing a toy through an apartment is real exercise for a four-pound dog. That said, daily outdoor time is important for mental stimulation and socialization, and skipping it leads to excess energy expressed as anxiety and barking.`,
           `Despite their size, Chihuahuas enjoy and benefit from real training. They're intelligent and can learn a large vocabulary of commands, do well in trick training, and sometimes surprise owners in formal obedience competition. Training also gives a Chihuahua a framework for confident behavior in situations that might otherwise trigger fearfulness — a well-trained Chihuahua is a markedly calmer Chihuahua.`,
         ],
       },
