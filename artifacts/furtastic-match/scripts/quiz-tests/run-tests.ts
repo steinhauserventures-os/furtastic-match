@@ -7,9 +7,19 @@
 // (old/matchingEngine.v2.ts, same breed data) with the current engine, and
 // checks were added for the tie-break, the mild-allergy lean and the toy line.
 // (old/matchingEngine.old.ts is the pre-v2 engine from 411f4cb, kept for history.)
+//
+// Size, kids and popularity, 2026-12-17 (evening): the "before" column is now the
+// tuned engine as shipped that morning (old/matchingEngine.tuned.ts). New checks:
+// size-fit (full fit only inside the quiz's pound range, one step out is a partial
+// fit and never a rule-out), kids-middling (a kids-3 breed loses points only when
+// kids matter), popularity-ties (AKC popularity only reorders exact ties), and the
+// pressure test (pressure.ts): part B must stay 40/40 and no answer-key family that
+// passed on the morning engine may fail. "score-unchanged" now means: against the
+// morning engine, nothing moves but the size factor and the kids points.
 import { writeFileSync } from 'node:fs';
 import * as NEW from '../../src/lib/matchingEngine';
-import * as OLD from './old/matchingEngine.v2';
+import * as OLD from './old/matchingEngine.tuned';
+import { partA, partB, partC, partD, loadKey, explainGap } from './pressure';
 import type { Breed, QuizAnswers, Allergy } from '../../src/lib/matchingEngine';
 
 type Family = {
@@ -142,7 +152,7 @@ for (const f of FAMILIES) {
   }
   const tag = (m: any) => `${m.asked ? ' (asked' + (m.warning ? ', ⚠ ' + m.warning : '') + ')' : ''}${m.toyCaution ? ' (toy line)' : ''}`;
   const newCol = nr.matches.map((m) => `${fmt(m)}${tag(m)}`).join(' · ') + ` · wildcard ${fmt(nr.wildcard)}${nr.wildcard ? tag(nr.wildcard) : ''}`;
-  const oldCol = or.matches.map((m: any) => `${fmt(m)}${m.asked ? ' (asked' + (m.warning ? ', ⚠ ' + m.warning : '') + ')' : ''}`).join(' · ') + ` · wildcard ${fmt(or.wildcard as any)}`;
+  const oldCol = or.matches.map((m: any) => `${fmt(m)}${tag(m)}`).join(' · ') + ` · wildcard ${fmt(or.wildcard as any)}${or.wildcard ? tag(or.wildcard) : ''}`;
   rows.push(`| ${f.name} | ${oldCol} | ${newCol}${nr.relaxed ? ' (loosened)' : ''} |`);
 }
 
@@ -181,6 +191,22 @@ for (const size of SIZES) for (const kids of KIDS) for (const allergy of ALLERGI
   const r = NEW.runMatchingEngine(a);
   if (r.matches.length !== 3) { bump('three-matches'); fail(`3 matches: got ${r.matches.length} for ${JSON.stringify(a)}`); }
   if (r.relaxed) bump('relaxed-in-grid');
+  // Fix 3: popularity only reorders exact ties. With popularity switched off, every
+  // shown place must hold a breed with the same shown score, closeness and unrounded score.
+  {
+    const saved = { ...NEW.POPULARITY_RANK };
+    for (const k of Object.keys(NEW.POPULARITY_RANK)) delete NEW.POPULARITY_RANK[k];
+    const r0 = NEW.runMatchingEngine(a);
+    Object.assign(NEW.POPULARITY_RANK, saved);
+    const sig = (m: Breed | null) => m ? `${NEW.scoreBreed(m, a)}|${NEW.closenessGap(m, a)}|${NEW.rawScore(m, a)}` : '-';
+    const s1 = [...r.matches, r.wildcard].map(sig).join(' '), s0 = [...r0.matches, r0.wildcard].map(sig).join(' ');
+    if (s1 !== s0) { bump('popularity-ties'); fail(`popularity changed more than a tie: ${JSON.stringify(a)}`); }
+    // ...and among exact ties it does decide: the more popular breed comes first.
+    for (let i = 0; i + 1 < r.matches.length; i++) {
+      const x = r.matches[i], y = r.matches[i + 1];
+      if (sig(x) === sig(y) && NEW.popularityRank(x.id) > NEW.popularityRank(y.id)) { bump('popularity-ties'); fail(`exact tie not broken by popularity: ${x.name} before ${y.name}`); }
+    }
+  }
   for (const m of r.matches) top3[m.name] = (top3[m.name] ?? 0) + 1;
   // Fix 1: order is shown score, then closeness. Within the top 3, and between #3
   // and every breed left out that passes the rule-outs.
@@ -227,9 +253,40 @@ for (const size of SIZES) for (const kids of KIDS) for (const allergy of ALLERGI
   }
   for (const b of breeds) {
     const s = sc(b, a);
-    // Fix 1 and 3 never change a shown score: with no allergy or a real one, every score equals v2's.
-    // (A mild allergy changes scores by design: Fix 2.)
-    if (allergy !== 'mild' && OLD.scoreBreed(b as any, a as any) !== s) { bump('score-unchanged'); fail(`score changed vs v2: ${b.name} ${OLD.scoreBreed(b as any, a as any)} → ${s} ${JSON.stringify(a)}`); }
+    // Nothing moves but size and the kids points: every other factor fit equals the
+    // morning engine's, and the unrounded score is the weighted average less the kids points.
+    {
+      const nf = NEW.factorFits(b, a), of = OLD.factorFits(b as any, a as any);
+      for (let i = 0; i < nf.length; i++) {
+        if (nf[i].key === 'size' && size !== 'any') continue;
+        if (nf[i].fit !== of[i].fit || nf[i].weight !== of[i].weight) { bump('score-unchanged'); fail(`factor ${nf[i].key} moved: ${b.name} ${of[i].fit} → ${nf[i].fit} ${JSON.stringify(a)}`); }
+      }
+      const tot = nf.reduce((t, f) => t + f.weight, 0);
+      const want = Math.max(0, Math.min(100, (100 * nf.reduce((t, f) => t + f.weight * f.fit, 0)) / tot - NEW.kidsMiddlingPoints(b, a)));
+      if (Math.abs(NEW.rawScore(b, a) - want) > 1e-9) { bump('score-unchanged'); fail(`raw score off: ${b.name} ${JSON.stringify(a)}`); }
+    }
+    // Fix 1, size: a full fit only inside the quiz's pound range (SIZE_RANGES). A size
+    // the morning engine counted as a full fit, now one step outside, gets the edge
+    // value and is never ruled out. Every other size keeps the morning engine's size
+    // fit, and the size rule-outs never change.
+    if (size !== 'any') {
+      const steps = (r: [number, number]) => b.size_preference > r[1] ? b.size_preference - r[1] : b.size_preference < r[0] ? r[0] - b.size_preference : 0;
+      const sNew = steps(NEW.SIZE_RANGES[size]), sOld = steps(OLD.SIZE_RANGES[size]);
+      const sf = NEW.factorFits(b, a).find((f) => f.key === 'size')!.fit;
+      const of = OLD.factorFits(b as any, a as any).find((f) => f.key === 'size')!.fit;
+      const ruled = NEW.failedRules(b, a).includes('size'), ruledOld = OLD.failedRules(b as any, a as any).includes('size');
+      const ok = ruled === ruledOld && (sNew === 0 ? sf === 1
+        : sNew === 1 && sOld === 0 ? Math.abs(sf - (1 - NEW.PENALTIES.sizeEdge)) < 1e-12 && !ruled
+        : sf === of);
+      if (!ok) { bump('size-fit'); fail(`size fit ${sf} (was ${of}, ruled ${ruled}/${ruledOld}) for ${b.name} size ${b.size_preference}, picked ${size}`); }
+    }
+    // Fix 2, kids: a kids-3 breed loses points exactly when the slider is 60+, and
+    // the kids rule-out is unchanged.
+    {
+      const want = kids >= NEW.KIDS_MIDDLING.sliderAtLeast && b.good_with_kids === NEW.KIDS_MIDDLING.rating ? NEW.KIDS_MIDDLING.points : 0;
+      if (NEW.kidsMiddlingPoints(b, a) !== want) { bump('kids-middling'); fail(`kids points ${NEW.kidsMiddlingPoints(b, a)} for ${b.name} kids ${kids}`); }
+      if (NEW.failedRules(b, a).includes('kids') !== OLD.failedRules(b as any, a as any).includes('kids')) { bump('kids-middling'); fail(`kids rule-out changed for ${b.name}`); }
+    }
     // A mild allergy never rules a breed out.
     if (allergy === 'mild' && NEW.failedRules(b, a).includes('allergy')) { bump('mild-ruleout'); fail(`mild allergy rules out ${b.name}`); }
     // Grooming more never lowers a score.
@@ -253,6 +310,45 @@ for (const size of SIZES) for (const kids of KIDS) for (const allergy of ALLERGI
       if (sc(b, next) < s) bump('allergy-score-literal');
     }
   }
+}
+
+// ----- 2b. Mild allergy, fine kids grid (2026-12-17 evening) -----
+// The grid above samples the kids slider at 0/30/60/100 only. The size edge showed a
+// shedding-4 breed can reach a mild-allergy top 3 at kids values in between, so the
+// mild guarantee is also checked with the kids slider in steps of 10 (13,200 sets).
+for (const activity of ACT) for (const space of SPACES) for (const experience of EXPS)
+for (const size of SIZES) for (let kids = 0; kids <= 100; kids += 10) for (const grooming of GROOM) {
+  const a: QuizAnswers = { ...base, who: 'family', activity, space, experience, size, kids, allergy: 'mild', grooming };
+  for (const m of NEW.runMatchingEngine(a).matches) {
+    if (!m.asked && NEW.sheddingFor(m, 'mild') >= 4) { bump('mild-top3-shedding-fine'); fail(`mild allergy top 3 (fine grid) shows ${m.name}: ${JSON.stringify(a)}`); }
+  }
+}
+
+// ----- 2c. Pressure test -----
+const key = loadKey();
+const A = partA(NEW, key), Aold = partA(OLD, key);
+for (let i = 0; i < A.length; i++) if (Aold[i].pass && !A[i].pass) fail(`answer key: family ${A[i].name} passed this morning and fails now (top 3 ${A[i].top3.join(', ')})`);
+if (A.filter((r) => r.pass).length < Aold.filter((r) => r.pass).length) fail('answer key: fewer families pass than this morning');
+const B = partB(NEW), Bold = partB(OLD);
+for (const r of B) if (r.rank > 3) fail(`own family: ${r.name} ranks #${r.rank} in its own ideal family (top 3: ${r.top3.join(', ')})`);
+const C = partC(NEW), Cold = partC(OLD);
+const D = partD(NEW);
+// Where the key and the engine still disagree: for each failing family, the key's
+// reasons next to the engine's own reason for each good fit it left out.
+const disagree: string[] = [];
+for (const r of A.filter((x) => !x.pass)) {
+  const f = key.find((k) => k.id === r.id)!;
+  const res = NEW.runMatchingEngine(f.answers);
+  const third = res.matches[2];
+  const lines: string[] = [];
+  for (const w of r.wrongHits) lines.push(`  - **${NEW.getBreedById(w.id)!.name} is in the top 3.** Key: "${w.reason}". Engine: scores it ${NEW.scoreBreed(NEW.getBreedById(w.id)!, f.answers)}; no rule removes it.`);
+  for (const g of f.good.filter((g) => !r.top3.includes(g.id))) {
+    const b = NEW.getBreedById(g.id)!;
+    const ruled = NEW.failedRules(b, f.answers);
+    const eng = ruled.length ? `ruled out (${ruled.join(', ')})` : `scores ${NEW.scoreBreed(b, f.answers)} vs #3 ${third.name} ${third.fit}: ${explainGap(NEW, third, b, f.answers) || 'same factor scores; the tie-break put it lower'}`;
+    lines.push(`  - **${b.name}** (key: good). Key: "${g.reason}". Engine: ${eng}.`);
+  }
+  disagree.push(`- **${r.name}**: shown ${res.matches.map((m) => `${m.name} ${m.fit}`).join(', ')}`, ...lines);
 }
 
 // ----- 3. Loosening: a synthetic breed list where the rules leave fewer than 4 -----
@@ -304,16 +400,29 @@ for (const f of FAMILIES) {
 
 // ----- Output -----
 const md: string[] = [];
-md.push(`## Test families: before vs after the 2026-12-17 tuning`, '');
+md.push(`## Test families: before vs after the 2026-12-17 size, kids and popularity change`, '');
 md.push(`Scores are the 0-100 fit. "asked" = the breed typed in question 1; ⚠ = it failed a rule-out and shows a "Heads up" line.`, '');
-md.push(`| Family | Before (v2, 2026-12-15): top 3 · wildcard | After (tuning, 2026-12-17): top 3 · wildcard |`, `|---|---|---|`, ...rows, '');
+md.push(`| Family | Before (live, 2026-12-17 am): top 3 · wildcard | After: top 3 · wildcard |`, `|---|---|---|`, ...rows, '');
 md.push(`## Fairness checks`, '');
 md.push(`Grid: ${combos} answer combinations × ${breeds.length} breeds.`, '');
 md.push(`| Check | Breaks |`, `|---|---|`);
-for (const k of ['grooming', 'experience', 'space', 'allergy-fit', 'allergy-ruleouts', 'allergy-top', 'allergy-top-asked', 'asked-rule-break', 'three-matches', 'three-matches-asked', 'score-unchanged', 'tie-order', 'mild-top3-shedding', 'mild-ruleout', 'toy-line']) md.push(`| ${k} | ${counts[k] ?? 0} |`);
+for (const k of ['grooming', 'experience', 'space', 'allergy-fit', 'allergy-ruleouts', 'allergy-top', 'allergy-top-asked', 'asked-rule-break', 'three-matches', 'three-matches-asked', 'score-unchanged', 'tie-order', 'mild-top3-shedding', 'mild-top3-shedding-fine', 'mild-ruleout', 'toy-line', 'size-fit', 'kids-middling', 'popularity-ties']) md.push(`| ${k} | ${counts[k] ?? 0} |`);
 md.push(`| allergy-score-literal (reported, see report) | ${counts['allergy-score-literal'] ?? 0} |`);
 md.push(`| relaxed-in-grid (how often rules had to loosen) | ${counts['relaxed-in-grid'] ?? 0} |`);
 md.push(`| answer sets still tied at the #3 cut after closeness (unrounded score, then file order, decides; reported) | ${tieAtCut} |`, '');
+md.push(`## Pressure test`, '');
+md.push(`### A. Answer key`, '', `Before: ${Aold.filter((r) => r.pass).length}/${A.length} pass. After: ${A.filter((r) => r.pass).length}/${A.length} pass. (Required: no family that passed before fails now.)`, '');
+md.push(`| Family | Before top 3 | After top 3 | Good (after) | Before | After |`, `|---|---|---|---|---|---|`);
+const res = (r: any) => r.pass ? 'pass' : 'FAIL' + (r.wrongHits.length ? ': wrong ' + r.wrongHits.map((w: any) => w.id).join(', ') : ': under 2 good');
+for (let i = 0; i < A.length; i++) md.push(`| ${A[i].name} | ${Aold[i].top3.join(', ')} | ${A[i].top3.join(', ')} | ${A[i].good} | ${res(Aold[i])} | ${res(A[i])} |`);
+md.push('', `### Where the key and the engine still disagree`, '', ...disagree);
+md.push('', `### B. Every breed in its own ideal family's top 3 (required)`, '', `Before: ${Bold.filter((r) => r.rank <= 3).length}/40. After: ${B.filter((r) => r.rank <= 3).length}/40.`, '');
+for (const r of B.filter((x) => x.rank > 3)) md.push(`- ${r.name}: #${r.rank} (${r.fit}); beaten by ${r.beatenBy.map((x) => `${x.name} ${x.fit}: ${x.why}`).join('; ')}`);
+md.push('', `### C. Top-3 spread over ${C.n} answer sets (reported, not tuned)`, '', `| Breed | Before | After |`, `|---|---|---|`);
+for (const [name, v] of Object.entries(C.top).sort((x, y) => y[1] - x[1])) md.push(`| ${name} | ${Cold.top[name]} (${(100 * Cold.top[name] / C.n).toFixed(1)}%) | ${v} (${(100 * v / C.n).toFixed(1)}%) |`);
+md.push('', `### D. Why #1 beat #4, 10 random answer sets`, '');
+for (const d of D) md.push(`- ${d.flagged ? '**FLAG** ' : ''}${d.sentence} _(${d.answers.space}, ${d.answers.experience}, activity ${d.answers.activity}, size ${d.answers.size}, kids ${d.answers.kids}, grooming ${d.answers.grooming}, allergy ${d.answers.allergy})_`);
+md.push('');
 md.push(`## Top-3 spread in the test grid (reported, not failed)`, '', `| Breed | Top-3 places | Share of ${combos} |`, `|---|---|---|`);
 for (const b of breeds.map((x) => x.name).sort((x, y) => (top3[y] ?? 0) - (top3[x] ?? 0))) md.push(`| ${b} | ${top3[b] ?? 0} | ${(100 * (top3[b] ?? 0) / combos).toFixed(1)}% |`);
 md.push('');

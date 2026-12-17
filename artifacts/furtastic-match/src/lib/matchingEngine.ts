@@ -1,4 +1,5 @@
 import breedsData from '../data/breeds.json';
+import akcPopularity from '../data/akcPopularity.json';
 
 // FurtasticMatch matching method, version 2 (2026-12-15).
 // Spec: sv-os/businesses/furtasticmatch/research/fm-matching-method-v2.md
@@ -34,7 +35,8 @@ export const PENALTIES = {
   allergyMild: 0.30, // per shedding step above ALLERGY_FREE_SHEDDING.mild; was 0.20 (v2). Keep under 0.45 or a mild fit drops below a real one
   allergyReal: 0.30, // per shedding step above ALLERGY_FREE_SHEDDING.real
   groomingOver: 0.30, // per step the dog needs more grooming than offered
-  sizeOutside: 0.40, // per size step outside the chosen range
+  sizeOutside: 0.40, // per size step outside SIZE_RULE_RANGES, for a size 2+ steps outside SIZE_RANGES
+  sizeEdge: 0.13, // a size that was a full fit before 2026-12-17 but is one step outside the quiz's pound range (SIZE_RANGES): a partial fit, never a rule-out. Keep under sizeOutside
 } as const;
 
 /** Lowest `space` (apartment-friendliness, 1-5) each home can take without a penalty. */
@@ -48,13 +50,37 @@ export const SPACE_MIN_RATING: Record<string, number> = {
 /** Highest `experience_level` (1-5) each owner can take without a penalty. */
 export const EXPERIENCE_MAX: Record<string, number> = { first: 2, some: 4, seasoned: 5 };
 
-/** Size ranges on the breed `size_preference` scale (1 tiny - 5 very large). */
+/**
+ * Size ranges on the breed `size_preference` scale (1 tiny - 5 very large): a full
+ * fit only for sizes inside the quiz's own pound range (2026-12-17; was medium 2-4,
+ * large 3-5). Quiz wording: Small "under 25 lbs" -> 1-2 (toy, small);
+ * Medium "25-60 lbs" -> 3; Large "60+ lbs" -> 4-5 (large, very large).
+ */
 export const SIZE_RANGES: Record<string, [number, number]> = {
+  small: [1, 2],
+  medium: [3, 3],
+  large: [4, 5],
+  any: [1, 5],
+};
+
+/**
+ * The size ranges as they were before 2026-12-17. Rule-outs and any size two or more
+ * steps outside SIZE_RANGES still use these, so those cases behave exactly as before
+ * (the change only touches the edges of each range).
+ */
+export const SIZE_RULE_RANGES: Record<string, [number, number]> = {
   small: [1, 2],
   medium: [2, 4],
   large: [3, 5],
   any: [1, 5],
 };
+
+/** Kids (2026-12-17): when kids matter (slider at least this), a breed rated `rating` with young children loses `points` off its 0-100 score. Never a rule-out. */
+export const KIDS_MIDDLING = {
+  sliderAtLeast: 60,
+  rating: 3,
+  points: 3,
+} as const;
 
 /** Shedding (1-5) at or below this costs nothing, per allergy answer. */
 export const ALLERGY_FREE_SHEDDING = { mild: 2, real: 1 } as const;
@@ -250,13 +276,14 @@ export function sheddingFor(breed: Breed, allergy: Allergy): number {
   return breed.shedding;
 }
 
-function sizeRange(answers: QuizAnswers): [number, number] | null {
-  return answers.size && answers.size !== 'any' && answers.size in SIZE_RANGES ? SIZE_RANGES[answers.size] : null;
+function sizeRange(answers: QuizAnswers, ranges: Record<string, [number, number]> = SIZE_RANGES): [number, number] | null {
+  return answers.size && answers.size !== 'any' && answers.size in ranges ? ranges[answers.size] : null;
 }
 
-/** Signed size steps outside the chosen range: >0 bigger, <0 smaller, 0 inside or "any". */
-function sizeStepsOutside(breed: Breed, answers: QuizAnswers): number {
-  const r = sizeRange(answers);
+/** Signed size steps outside the chosen range: >0 bigger, <0 smaller, 0 inside or "any".
+ *  `ranges` defaults to the rule ranges (SIZE_RULE_RANGES), which rule-outs and warnings use. */
+function sizeStepsOutside(breed: Breed, answers: QuizAnswers, ranges: Record<string, [number, number]> = SIZE_RULE_RANGES): number {
+  const r = sizeRange(answers, ranges);
   if (!r) return 0;
   if (breed.size_preference > r[1]) return breed.size_preference - r[1];
   if (breed.size_preference < r[0]) return breed.size_preference - r[0];
@@ -317,9 +344,16 @@ export function factorFits(breed: Breed, answers: QuizAnswers): FactorFit[] {
   const offered = sliderToScale(answers.grooming);
   const grooming = clamp01(1 - Math.max(0, breed.grooming - offered) * PENALTIES.groomingOver);
 
-  // Size — target range. Weight 0 for "any size".
-  const steps = Math.abs(sizeStepsOutside(breed, answers));
-  const size = clamp01(1 - steps * PENALTIES.sizeOutside);
+  // Size — a full fit only inside SIZE_RANGES (the quiz's pound range). A size that
+  // used to count as a full fit but sits one step outside the pound range is now a
+  // partial fit (PENALTIES.sizeEdge). Everything else keeps the old result:
+  // PENALTIES.sizeOutside per step outside SIZE_RULE_RANGES. The change only ever
+  // tightens; it never makes a size fit better than before. Weight 0 for "any size".
+  const stepsFit = Math.abs(sizeStepsOutside(breed, answers, SIZE_RANGES));
+  const stepsRule = Math.abs(sizeStepsOutside(breed, answers, SIZE_RULE_RANGES));
+  const size = clamp01(stepsFit === 0 ? 1
+    : stepsRule === 0 && stepsFit === 1 ? 1 - PENALTIES.sizeEdge
+    : 1 - stepsRule * PENALTIES.sizeOutside);
   const sizeWeight = sizeRange(answers) ? WEIGHTS.size : 0;
 
   return [
@@ -333,13 +367,28 @@ export function factorFits(breed: Breed, answers: QuizAnswers): FactorFit[] {
   ];
 }
 
-/** 100 × the weighted average of the factor fits, unrounded (used to break ties). */
+/** Points a middling kids rating loses when kids matter (KIDS_MIDDLING); 0 otherwise. */
+export function kidsMiddlingPoints(breed: Breed, answers: QuizAnswers): number {
+  return answers.kids >= KIDS_MIDDLING.sliderAtLeast && breed.good_with_kids === KIDS_MIDDLING.rating ? KIDS_MIDDLING.points : 0;
+}
+
+/** 100 × the weighted average of the factor fits, less any kids points, unrounded (used to break ties). */
 export function rawScore(breed: Breed, answers: QuizAnswers): number {
   const fits = factorFits(breed, answers);
   const total = fits.reduce((s, f) => s + f.weight, 0);
   if (total <= 0) return 0;
   const sum = fits.reduce((s, f) => s + f.weight * f.fit, 0);
-  return Math.max(0, Math.min(100, (100 * sum) / total));
+  return Math.max(0, Math.min(100, (100 * sum) / total - kidsMiddlingPoints(breed, answers)));
+}
+
+/**
+ * AKC popularity rank (src/data/akcPopularity.json: the AKC's 2025 list). Used only
+ * as the last tie-break before file order; never part of the score, never shown.
+ * Breeds the AKC doesn't rank (mixes) come after every ranked breed.
+ */
+export const POPULARITY_RANK: Record<string, number> = { ...(akcPopularity as { rank: Record<string, number> }).rank };
+export function popularityRank(id: string): number {
+  return POPULARITY_RANK[id] ?? Number.POSITIVE_INFINITY;
 }
 
 /** Tie-break gap: how far the breed's needs sit from what the family offers (smaller = closer). */
@@ -494,9 +543,12 @@ export function runMatchingEngine(answers: QuizAnswers, breedList?: Breed[]): Ma
   });
   // Sort by fit (the shown score), highest first. Equal shown scores go to the
   // breed closest to what the family offers (closenessGap, 2026-12-17), then to
-  // the higher unrounded score, then to the data file's order.
+  // the higher unrounded score, then to the more popular breed (AKC rank), then
+  // to the data file's order (the sort is stable).
   const gap = new Map(breeds.map((b) => [b.id, closenessGap(b, answers)]));
-  scored.sort((a, b) => b.fit - a.fit || gap.get(a.id)! - gap.get(b.id)! || raw.get(b.id)! - raw.get(a.id)!);
+  const pop = (id: string) => popularityRank(id);
+  scored.sort((a, b) => b.fit - a.fit || gap.get(a.id)! - gap.get(b.id)! || raw.get(b.id)! - raw.get(a.id)!
+    || (pop(a.id) === pop(b.id) ? 0 : pop(a.id) < pop(b.id) ? -1 : 1));
   const pool = scored.filter(passes);
 
   // Asked-about breeds always stay in the top 3, even one that fails a
